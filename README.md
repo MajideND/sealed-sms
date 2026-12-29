@@ -1,5 +1,7 @@
 # Sealed
 
+[Open Sealed](https://majidend.github.io/sealed-sms/) · [Build and deployment](https://github.com/MajideND/sealed-sms/actions/workflows/pages.yml)
+
 **Your words. Only theirs.** A standalone browser app by [Majid Jalilian](https://majid.at) for encrypting short messages and carrying them over SMS or any messenger.
 
 No account, application backend, tracking, CDN, or runtime dependency download. Native JavaScript modules, CSS, Web Crypto, and IndexedDB. Public-key QR generation uses the bundled Project Nayuki QR library with its MIT notice retained.
