@@ -278,18 +278,7 @@ test('local preferences persist only supported values and recover from unavailab
   );
 });
 
-test('QR import uses native support only and validates public keys rather than opening arbitrary contents', async () => {
-  await assert.rejects(createQrReader(undefined), /no native QR reader/);
-  await assert.rejects(
-    createQrReader(
-      class {
-        static async getSupportedFormats() {
-          return ['ean_13'];
-        }
-      },
-    ),
-    /no native QR reader/,
-  );
+test('QR import validates public keys rather than opening arbitrary contents', async () => {
   class Detector {
     static async getSupportedFormats() {
       return ['qr_code'];

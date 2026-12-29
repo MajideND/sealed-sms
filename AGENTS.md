@@ -21,17 +21,25 @@ Applies to this standalone repository, including scripts, tests, documentation, 
 - Format authored JS, HTML, CSS, JSON, and Markdown consistently. Do not reformat or modify vendored implementations. Explain non-obvious intent in comments; do not narrate obvious code.
 - Use semantic HTML, real buttons, labelled inputs, native dialogs, appropriate live regions, keyboard support, and visible focus indicators. Use `textContent` for user content; never render it as HTML. No inline event handlers, `eval`, or executable string construction.
 - Use responsive CSS, logical directions, reduced-motion support, and system fonts. Check long translated text at narrow widths. Keep keys, fingerprints, and compact ciphertext left-to-right even in RTL interfaces.
-- Add packages only when an established platform API cannot meet the need. Pin and verify a new vendor version, archive integrity, license, and provenance. Explain the dependency in the review. No runtime CDN or remote executable assets. QR decoding must remain native-browser-only unless the user approves a change.
+- Add packages only when an established platform API cannot meet the need. Pin and verify a new vendor version, archive integrity, license, and provenance. Explain the dependency in the review. No runtime CDN or remote executable assets. The user approved a bundled offline QR fallback. Preserve native detection plus pinned jsQR fallback; never send camera frames or chosen images to a server.
 
 ## Privacy and protocol invariants
 
 - Use Web Crypto and the bundled, established library APIs. Do not invent cryptographic primitives or add unauthenticated encryption modes. No claims that more choices automatically mean more security.
 - Preserve v1/v2 envelope bytes and derivation contexts, MJP1 public keys, and the English/Persian transport dictionaries. New profiles need explicit versions, compatibility documentation, capability handling, and functional interoperability tests.
-- Preserve the existing database namespace. Migrate local data without replacing identities, losing history, or silently overwriting concurrent changes. Keep private and contact-storage keys non-exportable. Persist ciphertext, not message plaintext.
+- Preserve the existing database namespace. Migrate local data without replacing identities, losing history, or silently overwriting concurrent changes. Keep active private and contact-storage CryptoKeys non-exportable. The user-approved recovery vault may encode new private scalars as BIP39 words and persist only password-wrapped scalars; never store raw recovery words or private scalars. Persist ciphertext, not message plaintext. Preserve the legacy database separately: non-exportable old keys cannot be upgraded into recoverable keys.
 - Export from validated encrypted envelopes, not editable fields or message drafts. SMS links must validate the international recipient and include only ciphertext. Never truncate ciphertext or send automatically. Keep clipboard and sharing actions tied to user interaction.
 - Keep `connect-src 'none'` and no analytics, fingerprinting, remote translation, or cloud APIs. Android detection uses only basic local platform hints. Cameras require a user action and stop on close/hide/timeout.
-- Clearly distinguish encrypted message contents from public keys, routing numbers, normal hosting requests, and local metadata. Contact encryption is not a password lock or protection against same-origin scripts. Do not promise anonymity, forward secrecy, recovery, secure deletion, or an audit.
+- Clearly distinguish encrypted message contents from public keys, routing numbers, normal hosting requests, and local metadata. Legacy contact encryption is not a password lock. The new vault protects stored data but cannot protect an unlocked app from same-origin scripts. Describe exactly what recovery words and backup files restore. Do not promise anonymity, forward secrecy, guaranteed secure deletion, or an audit.
 - Never commit credentials, private data, browser storage dumps, secret-bearing URLs, or generated test identities. Use synthetic fixtures; keep tests outside `site/`.
+
+## Offline app and recovery invariants
+
+- Build the complete versioned precache list. Never cache messages, backup exports, private data, or cross-origin responses in the service worker. Keep the scope relative for GitHub Pages project paths.
+- Do not force service-worker updates into an active conversation. Test offline reload by stopping the preview server, then restore the preview afterward.
+- A recovery phrase represents a new Sealed identity only; it is not a cryptocurrency wallet. Do not change BIP39 encoding, the key mapping, vault context strings, backup format, or password derivation settings without explicit versioning and compatibility tests.
+- Failed password/recovery/backup operations must preserve current data. Use atomic revision checks to avoid overwriting concurrent changes; merge only same-identity backups. Do not silently replace any legacy or protected identity.
+- Maintain clear setup, lock, background timeout, backup, recovery, and legacy-workspace instructions in all seven languages. Never claim universal install support or permanent browser retention.
 
 ## Languages
 
@@ -48,7 +56,7 @@ node scripts/build.mjs
 node scripts/serve.mjs --storage-test
 ```
 
-Open `/__sealed_storage_test__/` on the local server for isolated IndexedDB migration and concurrency checks. This route is opt-in and not published. Test only functional correctness and interoperability; tests are not a security audit.
+Open `/__sealed_storage_test__/` and `/__sealed_vault_test__/` on the local server for isolated IndexedDB migration and concurrency checks. This route is opt-in and not published. Test only functional correctness and interoperability; tests are not a security audit.
 
 Use small, meaningful commits with an imperative subject, for example:
 

@@ -360,4 +360,118 @@ export default {
     'The action could not be completed. Check your input and try again.',
   'This browser cannot use AES-192-GCM. Ask your contact to use another profile.':
     'This browser cannot use AES-192-GCM. Ask your contact to use another profile.',
+  'Sealed: End-to-End SMS Messages | Offline Encrypted Messenger':
+    'Sealed: End-to-End SMS Messages | Offline Encrypted Messenger',
+  '24 recovery words': '24 recovery words',
+  'Change password': 'Change password',
+  Close: 'Close',
+  'Confirm new password': 'Confirm new password',
+  'Create a protected space': 'Create a protected space',
+  'Create a recoverable identity': 'Create a recoverable identity',
+  'Current password': 'Current password',
+  'Desktop & other browsers': 'Desktop & other browsers',
+  'Download encrypted backup': 'Download encrypted backup',
+  'Encrypted backup file (optional)': 'Encrypted backup file (optional)',
+  'Backup password (if not using recovery words)': 'Backup password (if not using recovery words)',
+  'Forgot password? Use recovery words': 'Forgot password? Use recovery words',
+  'Import encrypted backup': 'Import encrypted backup',
+  'Install Sealed': 'Install Sealed',
+  'Install app': 'Install app',
+  'Lock now': 'Lock now',
+  'New password': 'New password',
+  'ON YOUR DEVICE': 'ON YOUR DEVICE',
+  'Open older workspace': 'Open older workspace',
+  'Open protected space': 'Open protected space',
+  Password: 'Password',
+  'Preparing offline access…': 'Preparing offline access…',
+  'Ready offline': 'Ready offline',
+  'Recover access': 'Recover access',
+  'Recovery words': 'Recovery words',
+  'Request persistent storage': 'Request persistent storage',
+  Restore: 'Restore',
+  'Restore a private space': 'Restore a private space',
+  'Restore with words or backup': 'Restore with words or backup',
+  'Save my private space': 'Save my private space',
+  'Save password': 'Save password',
+  'Sealed, anywhere.': 'Sealed, anywhere.',
+  'Storage & recovery': 'Storage & recovery',
+  Unlock: 'Unlock',
+  'Unlock your private space': 'Unlock your private space',
+  'Unlock your private space first.': 'Unlock your private space first.',
+  'Word 20': 'Word 20',
+  'Word 4': 'Word 4',
+  Android: 'Android',
+  'iPhone & iPad': 'iPhone & iPad',
+  'The passwords do not match.': 'The passwords do not match.',
+  'Enter all 24 recovery words in the original order.':
+    'Enter all 24 recovery words in the original order.',
+  'Choose a valid Sealed encrypted backup file under 32 MB.':
+    'Choose a valid Sealed encrypted backup file under 32 MB.',
+  'The password or recovery words are incorrect, or this backup is damaged.':
+    'The password or recovery words are incorrect, or this backup is damaged.',
+  'Use a password of at least 12 characters. A long, unique passphrase is best.':
+    'Use a password of at least 12 characters. A long, unique passphrase is best.',
+  'Write down the words, then confirm word 4 and word 20.':
+    'Write down the words, then confirm word 4 and word 20.',
+  'I wrote down my recovery words and will keep them private.':
+    'I wrote down my recovery words and will keep them private.',
+  'Use only the recovery words from this app. They are never uploaded.':
+    'Use only the recovery words from this app. They are never uploaded.',
+  'Your protected space is ready. Keep your recovery words safe.':
+    'Your protected space is ready. Keep your recovery words safe.',
+  'Backup merged. Existing conversations were kept.':
+    'Backup merged. Existing conversations were kept.',
+  'Password changed. Older backup files keep their original password.':
+    'Password changed. Older backup files keep their original password.',
+  'Encrypted backup downloaded. Store it separately from your recovery words.':
+    'Encrypted backup downloaded. Store it separately from your recovery words.',
+  'A private space already exists. Unlock it before importing a backup.':
+    'A private space already exists. Unlock it before importing a backup.',
+  'This backup belongs to a different identity. Use a separate browser profile to restore it.':
+    'This backup belongs to a different identity. Use a separate browser profile to restore it.',
+  'Offline setup failed. Reconnect and reload to try again.':
+    'Offline setup failed. Reconnect and reload to try again.',
+  'Sealed is running as an installed app.': 'Sealed is running as an installed app.',
+  'Install Sealed for a private space on your home screen.':
+    'Install Sealed for a private space on your home screen.',
+  'Persistent storage granted. Keep an encrypted backup too.':
+    'Persistent storage granted. Keep an encrypted backup too.',
+  'The browser controls storage persistence. Keep an encrypted backup.':
+    'The browser controls storage persistence. Keep an encrypted backup.',
+  'No account. A local password, 24 recovery words, and your own private space.':
+    'No account. A local password, 24 recovery words, and your own private space.',
+  'An update is ready. Save your work, then close every Sealed tab and app window and reopen.':
+    'An update is ready. Save your work, then close every Sealed tab and app window and reopen.',
+  'Browsers can clear local data. Keep recovery words and an encrypted backup. Some devices keep installed-app data separate from browser tabs; restore your backup there if needed.':
+    'Browsers can clear local data. Keep recovery words and an encrypted backup. Some devices keep installed-app data separate from browser tabs; restore your backup there if needed.',
+  'In Chrome, use Install app or Add to Home screen from the browser menu. Other browsers may offer a similar option.':
+    'In Chrome, use Install app or Add to Home screen from the browser menu. Other browsers may offer a similar option.',
+  'New private spaces use a password and recovery words. Download encrypted backups from Storage & recovery before clearing browser data.':
+    'New private spaces use a password and recovery words. Download encrypted backups from Storage & recovery before clearing browser data.',
+  'Older keys stay in their original workspace. They cannot be exported or protected by this new password. Creating a protected space makes a different public key; share that new key with your contacts.':
+    'Older keys stay in their original workspace. They cannot be exported or protected by this new password. Creating a protected space makes a different public key; share that new key with your contacts.',
+  'Open in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if offered.':
+    'Open in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if offered.',
+  'QR scanning stays on your device. A bundled offline decoder handles images and camera frames when native scanning fails. Camera access is optional and stops when the scanner closes.':
+    'QR scanning stays on your device. A bundled offline decoder handles images and camera frames when native scanning fails. Camera access is optional and stops when the scanner closes.',
+  'Recovery words can unlock your backups. Losing both your password and recovery words means losing access. Clearing browser data also removes conversations unless you saved a backup.':
+    'Recovery words can unlock your backups. Losing both your password and recovery words means losing access. Clearing browser data also removes conversations unless you saved a backup.',
+  'Sealed is unaudited and has no forward secrecy or cloud sync. Recovery words restore new identities. Anyone with your words, or access to your unlocked app, can read your messages.':
+    'Sealed is unaudited and has no forward secrecy or cloud sync. Recovery words restore new identities. Anyone with your words, or access to your unlocked app, can read your messages.',
+  'The words restore your identity. To restore conversations and contacts, keep an encrypted backup file too.':
+    'The words restore your identity. To restore conversations and contacts, keep an encrypted backup file too.',
+  'Use Storage & recovery to lock your protected space, change its password, or save an encrypted backup. Older workspaces keep their original, non-recoverable keys.':
+    'Use Storage & recovery to lock your protected space, change its password, or save an encrypted backup. Older workspaces keep their original, non-recoverable keys.',
+  'Use the install icon or app option in your browser menu. If installation is unavailable, bookmark this page; offline access still works in supported browsers.':
+    'Use the install icon or app option in your browser menu. If installation is unavailable, bookmark this page; offline access still works in supported browsers.',
+  'Wait for “Ready offline” before disconnecting. All languages, QR scanning, and messaging then work without internet. Installation does not send SMS for you.':
+    'Wait for “Ready offline” before disconnecting. All languages, QR scanning, and messaging then work without internet. Installation does not send SMS for you.',
+  'Write these 24 words on paper, in order. They are your private key. Never send them to anyone or use an existing cryptocurrency wallet phrase.':
+    'Write these 24 words on paper, in order. They are your private key. Never send them to anyone or use an existing cryptocurrency wallet phrase.',
+  'You can restore an encrypted file with its password or your 24 words. Without a file, words restore the identity with an empty conversation list.':
+    'You can restore an encrypted file with its password or your 24 words. Without a file, words restore the identity with an empty conversation list.',
+  'Your keys, contacts, and chat history are encrypted at rest. Lock now when sharing your device. Sealed locks after one minute in the background; the privacy curtain hides messages immediately.':
+    'Your keys, contacts, and chat history are encrypted at rest. Lock now when sharing your device. Sealed locks after one minute in the background; the privacy curtain hides messages immediately.',
+  'A public key to share. A private key under your control.':
+    'A public key to share. A private key under your control.',
 };

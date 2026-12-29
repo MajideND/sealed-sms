@@ -365,4 +365,119 @@ export default {
     'L’action a échoué. Vérifiez votre saisie et réessayez.',
   'This browser cannot use AES-192-GCM. Ask your contact to use another profile.':
     'Ce navigateur ne prend pas en charge AES-192-GCM. Demandez à votre contact de choisir un autre profil.',
+  'Sealed: End-to-End SMS Messages | Offline Encrypted Messenger':
+    'Sealed : SMS chiffrés de bout en bout | Messagerie hors ligne',
+  '24 recovery words': '24 mots de récupération',
+  'Change password': 'Changer le mot de passe',
+  Close: 'Fermer',
+  'Confirm new password': 'Confirmer le nouveau mot de passe',
+  'Create a protected space': 'Créer un espace protégé',
+  'Create a recoverable identity': 'Créer une identité récupérable',
+  'Current password': 'Mot de passe actuel',
+  'Desktop & other browsers': 'Ordinateur et autres navigateurs',
+  'Download encrypted backup': 'Télécharger la sauvegarde chiffrée',
+  'Encrypted backup file (optional)': 'Fichier de sauvegarde chiffré (facultatif)',
+  'Backup password (if not using recovery words)':
+    'Mot de passe de la sauvegarde (sans mots de récupération)',
+  'Forgot password? Use recovery words': 'Mot de passe oublié ? Utiliser les mots de récupération',
+  'Import encrypted backup': 'Importer une sauvegarde chiffrée',
+  'Install Sealed': 'Installer Sealed',
+  'Install app': 'Installer l’application',
+  'Lock now': 'Verrouiller maintenant',
+  'New password': 'Nouveau mot de passe',
+  'ON YOUR DEVICE': 'SUR VOTRE APPAREIL',
+  'Open older workspace': 'Ouvrir l’ancien espace',
+  'Open protected space': 'Ouvrir l’espace protégé',
+  Password: 'Mot de passe',
+  'Preparing offline access…': 'Préparation de l’accès hors ligne…',
+  'Ready offline': 'Prêt hors ligne',
+  'Recover access': 'Récupérer l’accès',
+  'Recovery words': 'Mots de récupération',
+  'Request persistent storage': 'Demander un stockage persistant',
+  Restore: 'Restaurer',
+  'Restore a private space': 'Restaurer un espace privé',
+  'Restore with words or backup': 'Restaurer avec les mots ou une sauvegarde',
+  'Save my private space': 'Enregistrer mon espace privé',
+  'Save password': 'Enregistrer le mot de passe',
+  'Sealed, anywhere.': 'Sealed, partout.',
+  'Storage & recovery': 'Stockage et récupération',
+  Unlock: 'Déverrouiller',
+  'Unlock your private space': 'Déverrouiller votre espace privé',
+  'Unlock your private space first.': 'Déverrouillez d’abord votre espace privé.',
+  'Word 20': 'Mot 20',
+  'Word 4': 'Mot 4',
+  Android: 'Android',
+  'iPhone & iPad': 'iPhone et iPad',
+  'The passwords do not match.': 'Les mots de passe ne correspondent pas.',
+  'Enter all 24 recovery words in the original order.':
+    'Saisissez les 24 mots de récupération dans leur ordre d’origine.',
+  'Choose a valid Sealed encrypted backup file under 32 MB.':
+    'Choisissez une sauvegarde chiffrée Sealed valide de moins de 32 Mo.',
+  'The password or recovery words are incorrect, or this backup is damaged.':
+    'Le mot de passe ou les mots de récupération sont incorrects, ou la sauvegarde est endommagée.',
+  'Use a password of at least 12 characters. A long, unique passphrase is best.':
+    'Utilisez au moins 12 caractères. Une longue phrase de passe unique est préférable.',
+  'Write down the words, then confirm word 4 and word 20.':
+    'Notez les mots, puis confirmez le mot 4 et le mot 20.',
+  'I wrote down my recovery words and will keep them private.':
+    'J’ai noté mes mots de récupération et je les garderai secrets.',
+  'Use only the recovery words from this app. They are never uploaded.':
+    'Utilisez uniquement les mots de récupération de cette application. Ils ne sont jamais envoyés en ligne.',
+  'Your protected space is ready. Keep your recovery words safe.':
+    'Votre espace protégé est prêt. Gardez vos mots de récupération en lieu sûr.',
+  'Backup merged. Existing conversations were kept.':
+    'Sauvegarde fusionnée. Les conversations existantes ont été conservées.',
+  'Password changed. Older backup files keep their original password.':
+    'Mot de passe modifié. Les anciennes sauvegardes conservent leur mot de passe d’origine.',
+  'Encrypted backup downloaded. Store it separately from your recovery words.':
+    'Sauvegarde chiffrée téléchargée. Conservez-la séparément de vos mots de récupération.',
+  'A private space already exists. Unlock it before importing a backup.':
+    'Un espace privé existe déjà. Déverrouillez-le avant d’importer une sauvegarde.',
+  'This backup belongs to a different identity. Use a separate browser profile to restore it.':
+    'Cette sauvegarde appartient à une autre identité. Restaurez-la dans un profil de navigateur distinct.',
+  'Offline setup failed. Reconnect and reload to try again.':
+    'La préparation hors ligne a échoué. Reconnectez-vous et rechargez la page.',
+  'Sealed is running as an installed app.': 'Sealed fonctionne comme une application installée.',
+  'Install Sealed for a private space on your home screen.':
+    'Installez Sealed pour retrouver votre espace privé sur l’écran d’accueil.',
+  'Persistent storage granted. Keep an encrypted backup too.':
+    'Stockage persistant accordé. Conservez aussi une sauvegarde chiffrée.',
+  'The browser controls storage persistence. Keep an encrypted backup.':
+    'Le navigateur décide de la persistance du stockage. Gardez une sauvegarde chiffrée.',
+  'No account. A local password, 24 recovery words, and your own private space.':
+    'Sans compte. Un mot de passe local, 24 mots de récupération et votre espace privé.',
+  'An update is ready. Save your work, then close every Sealed tab and app window and reopen.':
+    'Une mise à jour est prête. Enregistrez votre travail, fermez tous les onglets et fenêtres Sealed, puis rouvrez l’application.',
+  'Browsers can clear local data. Keep recovery words and an encrypted backup. Some devices keep installed-app data separate from browser tabs; restore your backup there if needed.':
+    'Le navigateur peut effacer les données locales. Gardez vos mots de récupération et une sauvegarde chiffrée. Certains appareils séparent les données de l’application installée de celles des onglets ; restaurez-y votre sauvegarde si nécessaire.',
+  'In Chrome, use Install app or Add to Home screen from the browser menu. Other browsers may offer a similar option.':
+    'Dans le menu de Chrome, choisissez Installer l’application ou Ajouter à l’écran d’accueil. D’autres navigateurs proposent parfois une option similaire.',
+  'New private spaces use a password and recovery words. Download encrypted backups from Storage & recovery before clearing browser data.':
+    'Les nouveaux espaces privés utilisent un mot de passe et des mots de récupération. Téléchargez une sauvegarde chiffrée dans Stockage et récupération avant d’effacer les données du navigateur.',
+  'Older keys stay in their original workspace. They cannot be exported or protected by this new password. Creating a protected space makes a different public key; share that new key with your contacts.':
+    'Les anciennes clés restent dans leur espace d’origine. Elles ne peuvent pas être exportées ni protégées par ce nouveau mot de passe. Un espace protégé crée une nouvelle clé publique ; partagez-la avec vos contacts.',
+  'Open in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if offered.':
+    'Ouvrez dans Safari, touchez Partager, puis Sur l’écran d’accueil. Activez Ouvrir comme app web si cette option est proposée.',
+  'QR scanning stays on your device. A bundled offline decoder handles images and camera frames when native scanning fails. Camera access is optional and stops when the scanner closes.':
+    'La lecture QR reste sur votre appareil. Un décodeur hors ligne intégré traite les images et la caméra si la lecture native échoue. L’accès à la caméra est facultatif et s’arrête à la fermeture du lecteur.',
+  'Recovery words can unlock your backups. Losing both your password and recovery words means losing access. Clearing browser data also removes conversations unless you saved a backup.':
+    'Les mots de récupération déverrouillent vos sauvegardes. Perdre à la fois le mot de passe et les mots signifie perdre l’accès. Effacer les données du navigateur supprime aussi les conversations sans sauvegarde.',
+  'Sealed is unaudited and has no forward secrecy or cloud sync. Recovery words restore new identities. Anyone with your words, or access to your unlocked app, can read your messages.':
+    'Sealed n’a pas été audité et n’offre ni confidentialité persistante ni synchronisation cloud. Les mots de récupération restaurent les nouvelles identités. Quiconque possède vos mots ou accède à l’application déverrouillée peut lire vos messages.',
+  'The words restore your identity. To restore conversations and contacts, keep an encrypted backup file too.':
+    'Les mots restaurent votre identité. Pour retrouver les conversations et les contacts, gardez aussi un fichier de sauvegarde chiffré.',
+  'Use Storage & recovery to lock your protected space, change its password, or save an encrypted backup. Older workspaces keep their original, non-recoverable keys.':
+    'Utilisez Stockage et récupération pour verrouiller l’espace, changer son mot de passe ou enregistrer une sauvegarde chiffrée. Les anciens espaces gardent leurs clés d’origine non récupérables.',
+  'Use the install icon or app option in your browser menu. If installation is unavailable, bookmark this page; offline access still works in supported browsers.':
+    'Utilisez l’icône d’installation ou l’option d’application du navigateur. Si l’installation n’est pas disponible, ajoutez cette page aux favoris ; l’accès hors ligne fonctionne dans les navigateurs compatibles.',
+  'Wait for “Ready offline” before disconnecting. All languages, QR scanning, and messaging then work without internet. Installation does not send SMS for you.':
+    'Attendez « Prêt hors ligne » avant de vous déconnecter. Toutes les langues, la lecture QR et la messagerie fonctionnent alors sans internet. L’installation n’envoie pas les SMS à votre place.',
+  'Write these 24 words on paper, in order. They are your private key. Never send them to anyone or use an existing cryptocurrency wallet phrase.':
+    'Écrivez ces 24 mots sur papier, dans l’ordre. Ils constituent votre clé privée. Ne les envoyez à personne et n’utilisez jamais la phrase d’un portefeuille de cryptomonnaie existant.',
+  'You can restore an encrypted file with its password or your 24 words. Without a file, words restore the identity with an empty conversation list.':
+    'Restaurez un fichier chiffré avec son mot de passe ou vos 24 mots. Sans fichier, les mots restaurent l’identité avec une liste de conversations vide.',
+  'Your keys, contacts, and chat history are encrypted at rest. Lock now when sharing your device. Sealed locks after one minute in the background; the privacy curtain hides messages immediately.':
+    'Vos clés, contacts et conversations sont chiffrés au repos. Verrouillez avant de prêter votre appareil. Sealed se verrouille après une minute en arrière-plan ; le rideau de confidentialité masque immédiatement les messages.',
+  'A public key to share. A private key under your control.':
+    'Une clé publique à partager. Une clé privée sous votre contrôle.',
 };

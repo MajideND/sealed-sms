@@ -1,8 +1,8 @@
 {
   "name": "sealed-sms",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
-  "description": "A browser-only workspace for end-to-end encrypted messages, ready for GitHub Pages.",
+  "description": "Sealed: end-to-end encrypted SMS messages with offline PWA access, QR key exchange, password-protected local storage and recovery words.",
   "type": "module",
   "engines": {
     "node": ">=22"

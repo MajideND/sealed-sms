@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Sealed: End-to-End SMS Messages",
+  "short_name": "Sealed",
+  "description": "Encrypt messages offline, exchange public keys, and carry ciphertext over SMS. A password-protected private space with recovery words.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5fb",
+  "theme_color": "#6c4ce4",
+  "categories": ["utilities", "communication"],
+  "icons": [
+    {"src": "./pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "./pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

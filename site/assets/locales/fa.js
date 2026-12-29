@@ -356,4 +356,119 @@ export default {
     'عملیات انجام نشد. ورودی را بررسی و دوباره امتحان کنید.',
   'This browser cannot use AES-192-GCM. Ask your contact to use another profile.':
     'این مرورگر از AES-192-GCM پشتیبانی نمی‌کند. از مخاطبتان بخواهید روش دیگری انتخاب کند.',
+  'Sealed: End-to-End SMS Messages | Offline Encrypted Messenger':
+    'Sealed: پیامک با رمزگذاری سرتاسری | پیام‌رسان رمزگذاری‌شدهٔ آفلاین',
+  '24 recovery words': '۲۴ کلمهٔ بازیابی',
+  'Change password': 'تغییر گذرواژه',
+  Close: 'بستن',
+  'Confirm new password': 'تکرار گذرواژهٔ جدید',
+  'Create a protected space': 'ساخت فضای محافظت‌شده',
+  'Create a recoverable identity': 'ساخت هویت قابل بازیابی',
+  'Current password': 'گذرواژهٔ فعلی',
+  'Desktop & other browsers': 'رایانه و مرورگرهای دیگر',
+  'Download encrypted backup': 'دانلود پشتیبان رمزگذاری‌شده',
+  'Encrypted backup file (optional)': 'فایل پشتیبان رمزگذاری‌شده (اختیاری)',
+  'Backup password (if not using recovery words)':
+    'گذرواژهٔ پشتیبان (اگر از کلمات بازیابی استفاده نمی‌کنید)',
+  'Forgot password? Use recovery words':
+    'گذرواژه را فراموش کرده‌اید؟ از کلمات بازیابی استفاده کنید',
+  'Import encrypted backup': 'وارد کردن پشتیبان رمزگذاری‌شده',
+  'Install Sealed': 'نصب Sealed',
+  'Install app': 'نصب برنامه',
+  'Lock now': 'اکنون قفل کن',
+  'New password': 'گذرواژهٔ جدید',
+  'ON YOUR DEVICE': 'روی دستگاه شما',
+  'Open older workspace': 'باز کردن فضای قبلی',
+  'Open protected space': 'باز کردن فضای محافظت‌شده',
+  Password: 'گذرواژه',
+  'Preparing offline access…': 'در حال آماده‌سازی دسترسی آفلاین…',
+  'Ready offline': 'آمادهٔ استفادهٔ آفلاین',
+  'Recover access': 'بازیابی دسترسی',
+  'Recovery words': 'کلمات بازیابی',
+  'Request persistent storage': 'درخواست نگهداری دائمی داده‌ها',
+  Restore: 'بازیابی',
+  'Restore a private space': 'بازیابی فضای خصوصی',
+  'Restore with words or backup': 'بازیابی با کلمات یا فایل پشتیبان',
+  'Save my private space': 'ذخیرهٔ فضای خصوصی من',
+  'Save password': 'ذخیرهٔ گذرواژه',
+  'Sealed, anywhere.': 'Sealed، همه‌جا.',
+  'Storage & recovery': 'ذخیره‌سازی و بازیابی',
+  Unlock: 'باز کردن قفل',
+  'Unlock your private space': 'قفل فضای خصوصی‌تان را باز کنید',
+  'Unlock your private space first.': 'ابتدا قفل فضای خصوصی را باز کنید.',
+  'Word 20': 'کلمهٔ ۲۰',
+  'Word 4': 'کلمهٔ ۴',
+  Android: 'اندروید',
+  'iPhone & iPad': 'آیفون و آیپد',
+  'The passwords do not match.': 'گذرواژه‌ها یکسان نیستند.',
+  'Enter all 24 recovery words in the original order.':
+    'هر ۲۴ کلمهٔ بازیابی را به ترتیب اصلی وارد کنید.',
+  'Choose a valid Sealed encrypted backup file under 32 MB.':
+    'یک فایل پشتیبان رمزگذاری‌شدهٔ معتبر Sealed با حجم کمتر از ۳۲ مگابایت انتخاب کنید.',
+  'The password or recovery words are incorrect, or this backup is damaged.':
+    'گذرواژه یا کلمات بازیابی نادرست است، یا فایل پشتیبان آسیب دیده است.',
+  'Use a password of at least 12 characters. A long, unique passphrase is best.':
+    'گذرواژه‌ای با حداقل ۱۲ نویسه انتخاب کنید. یک عبارت طولانی و منحصربه‌فرد بهتر است.',
+  'Write down the words, then confirm word 4 and word 20.':
+    'کلمات را یادداشت کنید، سپس کلمهٔ ۴ و کلمهٔ ۲۰ را تأیید کنید.',
+  'I wrote down my recovery words and will keep them private.':
+    'کلمات بازیابی را یادداشت کرده‌ام و آن‌ها را محرمانه نگه می‌دارم.',
+  'Use only the recovery words from this app. They are never uploaded.':
+    'فقط کلمات بازیابی همین برنامه را وارد کنید. این کلمات هرگز بارگذاری نمی‌شوند.',
+  'Your protected space is ready. Keep your recovery words safe.':
+    'فضای محافظت‌شدهٔ شما آماده است. کلمات بازیابی را در جای امن نگه دارید.',
+  'Backup merged. Existing conversations were kept.': 'پشتیبان ادغام شد. گفتگوهای موجود حفظ شدند.',
+  'Password changed. Older backup files keep their original password.':
+    'گذرواژه تغییر کرد. فایل‌های پشتیبان قبلی همچنان با گذرواژهٔ قبلی باز می‌شوند.',
+  'Encrypted backup downloaded. Store it separately from your recovery words.':
+    'پشتیبان رمزگذاری‌شده دانلود شد. آن را جدا از کلمات بازیابی نگه دارید.',
+  'A private space already exists. Unlock it before importing a backup.':
+    'فضای خصوصی از قبل وجود دارد. پیش از وارد کردن پشتیبان، قفل آن را باز کنید.',
+  'This backup belongs to a different identity. Use a separate browser profile to restore it.':
+    'این پشتیبان متعلق به هویت دیگری است. برای بازیابی آن از نمایهٔ جداگانهٔ مرورگر استفاده کنید.',
+  'Offline setup failed. Reconnect and reload to try again.':
+    'آماده‌سازی آفلاین ناموفق بود. دوباره به اینترنت وصل شوید و صفحه را بارگذاری کنید.',
+  'Sealed is running as an installed app.': 'Sealed به‌صورت برنامهٔ نصب‌شده در حال اجراست.',
+  'Install Sealed for a private space on your home screen.':
+    'Sealed را نصب کنید تا فضای خصوصی‌تان روی صفحهٔ اصلی در دسترس باشد.',
+  'Persistent storage granted. Keep an encrypted backup too.':
+    'مجوز نگهداری دائمی داده‌ها داده شد. همچنان پشتیبان رمزگذاری‌شده نگه دارید.',
+  'The browser controls storage persistence. Keep an encrypted backup.':
+    'مدت نگهداری داده‌ها را مرورگر تعیین می‌کند. پشتیبان رمزگذاری‌شده نگه دارید.',
+  'No account. A local password, 24 recovery words, and your own private space.':
+    'بدون حساب کاربری. یک گذرواژهٔ محلی، ۲۴ کلمهٔ بازیابی و فضای خصوصی خودتان.',
+  'An update is ready. Save your work, then close every Sealed tab and app window and reopen.':
+    'به‌روزرسانی آماده است. کارتان را ذخیره کنید، همهٔ تب‌ها و پنجره‌های Sealed را ببندید و دوباره باز کنید.',
+  'Browsers can clear local data. Keep recovery words and an encrypted backup. Some devices keep installed-app data separate from browser tabs; restore your backup there if needed.':
+    'مرورگر ممکن است داده‌های محلی را پاک کند. کلمات بازیابی و پشتیبان رمزگذاری‌شده را نگه دارید. در بعضی دستگاه‌ها دادهٔ برنامهٔ نصب‌شده از تب مرورگر جداست؛ در صورت نیاز پشتیبان را آنجا بازیابی کنید.',
+  'In Chrome, use Install app or Add to Home screen from the browser menu. Other browsers may offer a similar option.':
+    'در منوی Chrome گزینهٔ «نصب برنامه» یا «افزودن به صفحهٔ اصلی» را بزنید. مرورگرهای دیگر ممکن است گزینه‌ای مشابه داشته باشند.',
+  'New private spaces use a password and recovery words. Download encrypted backups from Storage & recovery before clearing browser data.':
+    'فضاهای خصوصی جدید با گذرواژه و کلمات بازیابی کار می‌کنند. پیش از پاک کردن داده‌های مرورگر، از بخش «ذخیره‌سازی و بازیابی» پشتیبان رمزگذاری‌شده بگیرید.',
+  'Older keys stay in their original workspace. They cannot be exported or protected by this new password. Creating a protected space makes a different public key; share that new key with your contacts.':
+    'کلیدهای قبلی در فضای اصلی خود باقی می‌مانند. نمی‌توان آن‌ها را صادر کرد یا با این گذرواژهٔ جدید محافظت کرد. ساخت فضای محافظت‌شده، کلید عمومی تازه‌ای می‌سازد؛ آن را به مخاطبانتان بدهید.',
+  'Open in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if offered.':
+    'در Safari باز کنید، «اشتراک‌گذاری» و سپس «افزودن به صفحهٔ اصلی» را بزنید. اگر گزینهٔ «باز کردن به‌عنوان برنامهٔ وب» نمایش داده شد، آن را فعال کنید.',
+  'QR scanning stays on your device. A bundled offline decoder handles images and camera frames when native scanning fails. Camera access is optional and stops when the scanner closes.':
+    'اسکن QR روی دستگاه شما انجام می‌شود. اگر اسکنر مرورگر کار نکند، رمزگشای آفلاینِ همراه برنامه تصویر و دوربین را می‌خواند. استفاده از دوربین اختیاری است و با بستن اسکنر متوقف می‌شود.',
+  'Recovery words can unlock your backups. Losing both your password and recovery words means losing access. Clearing browser data also removes conversations unless you saved a backup.':
+    'کلمات بازیابی می‌توانند پشتیبان‌هایتان را باز کنند. اگر هم گذرواژه و هم کلمات را از دست بدهید، دسترسی را از دست می‌دهید. پاک کردن دادهٔ مرورگر نیز گفتگوها را حذف می‌کند، مگر اینکه پشتیبان داشته باشید.',
+  'Sealed is unaudited and has no forward secrecy or cloud sync. Recovery words restore new identities. Anyone with your words, or access to your unlocked app, can read your messages.':
+    'Sealed ممیزی امنیتی نشده و محرمانگی پیشرو یا همگام‌سازی ابری ندارد. کلمات بازیابی هویت‌های جدید را برمی‌گردانند. هرکس کلمات شما یا دسترسی به برنامهٔ بازشده داشته باشد، می‌تواند پیام‌ها را بخواند.',
+  'The words restore your identity. To restore conversations and contacts, keep an encrypted backup file too.':
+    'کلمات، هویت شما را بازیابی می‌کنند. برای بازیابی گفتگوها و مخاطبان، فایل پشتیبان رمزگذاری‌شده را هم نگه دارید.',
+  'Use Storage & recovery to lock your protected space, change its password, or save an encrypted backup. Older workspaces keep their original, non-recoverable keys.':
+    'از بخش «ذخیره‌سازی و بازیابی» برای قفل کردن فضا، تغییر گذرواژه یا ذخیرهٔ پشتیبان رمزگذاری‌شده استفاده کنید. فضاهای قبلی کلیدهای اصلیِ غیرقابل‌بازیابی خود را حفظ می‌کنند.',
+  'Use the install icon or app option in your browser menu. If installation is unavailable, bookmark this page; offline access still works in supported browsers.':
+    'از نماد نصب یا گزینهٔ برنامه در منوی مرورگر استفاده کنید. اگر نصب در دسترس نبود، این صفحه را نشانک کنید؛ دسترسی آفلاین در مرورگرهای پشتیبانی‌شده همچنان کار می‌کند.',
+  'Wait for “Ready offline” before disconnecting. All languages, QR scanning, and messaging then work without internet. Installation does not send SMS for you.':
+    'پیش از قطع اینترنت، منتظر «آمادهٔ استفادهٔ آفلاین» بمانید. پس از آن همهٔ زبان‌ها، اسکن QR و پیام‌رسانی بدون اینترنت کار می‌کنند. نصب برنامه پیامک را خودکار ارسال نمی‌کند.',
+  'Write these 24 words on paper, in order. They are your private key. Never send them to anyone or use an existing cryptocurrency wallet phrase.':
+    'این ۲۴ کلمه را به ترتیب روی کاغذ بنویسید. آن‌ها کلید خصوصی شما هستند. هرگز برای کسی نفرستید و از عبارت بازیابی کیف پول رمزارزی موجود استفاده نکنید.',
+  'You can restore an encrypted file with its password or your 24 words. Without a file, words restore the identity with an empty conversation list.':
+    'می‌توانید فایل رمزگذاری‌شده را با گذرواژهٔ آن یا ۲۴ کلمهٔ خود بازیابی کنید. بدون فایل، کلمات فقط هویت را با فهرست گفتگوی خالی برمی‌گردانند.',
+  'Your keys, contacts, and chat history are encrypted at rest. Lock now when sharing your device. Sealed locks after one minute in the background; the privacy curtain hides messages immediately.':
+    'کلیدها، مخاطبان و تاریخچهٔ گفتگوی شما هنگام ذخیره رمزگذاری می‌شوند. هنگام دادن دستگاه به دیگران، آن را قفل کنید. Sealed پس از یک دقیقه در پس‌زمینه قفل می‌شود؛ پردهٔ حریم خصوصی پیام‌ها را فوراً پنهان می‌کند.',
+  'A public key to share. A private key under your control.':
+    'یک کلید عمومی برای اشتراک‌گذاری و کلید خصوصی تحت کنترل شما.',
 };

@@ -5,15 +5,210 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'none'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'none'; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="theme-color" content="#f6f5fb" />
     <meta
       name="description"
-      content="A private space for your words. Create keys, exchange public keys, and encrypt messages entirely in your browser. Share over SMS or any messenger."
+      content="Sealed is a free, open-source end-to-end SMS encryption app. Encrypt messages offline, scan public-key QR codes, and protect local chats with a password and recovery words."
     />
-    <title>Sealed — Your words. Only theirs.</title>
+    <title>Sealed: End-to-End SMS Messages | Offline Encrypted Messenger</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./pwa/icon-180.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Sealed" />
+    <meta property="og:title" content="Sealed: End-to-End SMS Messages" />
+    <meta
+      property="og:description"
+      content="A free, open-source encrypted messenger. Offline, password protected, and entirely on your device."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://majidend.github.io/sealed-sms/" />
+    <meta property="og:image" content="https://majidend.github.io/sealed-sms/pwa/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-640x1136.png"
+      media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-1136x640.png"
+      media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-750x1334.png"
+      media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-1334x750.png"
+      media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-1242x2208.png"
+      media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-2208x1242.png"
+      media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-1125x2436.png"
+      media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-2436x1125.png"
+      media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-828x1792.png"
+      media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-1792x828.png"
+      media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-1170x2532.png"
+      media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-2532x1170.png"
+      media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-1179x2556.png"
+      media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-2556x1179.png"
+      media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-1206x2622.png"
+      media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-2622x1206.png"
+      media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-1284x2778.png"
+      media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-2778x1284.png"
+      media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-1290x2796.png"
+      media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-2796x1290.png"
+      media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-1320x2868.png"
+      media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-2868x1320.png"
+      media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-1536x2048.png"
+      media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-2048x1536.png"
+      media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-1620x2160.png"
+      media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-2160x1620.png"
+      media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-1640x2360.png"
+      media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-2360x1640.png"
+      media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-1668x2388.png"
+      media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-2388x1668.png"
+      media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-1668x2420.png"
+      media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-2420x1668.png"
+      media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-2048x2732.png"
+      media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-2732x2048.png"
+      media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-2064x2752.png"
+      media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="./pwa/startup-2752x2064.png"
+      media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+    />
+
     <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
     <link rel="stylesheet" href="./assets/app.css" />
     <script type="module" src="./assets/sms-tool.js"></script>
@@ -36,7 +231,7 @@
         >
         <div class="sidebar-label">
           <span data-i18n="YOUR PRIVATE SPACE">YOUR PRIVATE SPACE</span>
-          <span class="version-tag">v1.1</span>
+          <span class="version-tag">v1.2</span>
         </div>
         <div class="sidebar-intro" id="sidebar-intro">
           <div class="sidebar-lock" aria-hidden="true">⌘</div>
@@ -108,6 +303,17 @@
           </p>
         </div>
         <div class="sidebar-bottom">
+          <button
+            type="button"
+            id="open-vault"
+            class="nav-button"
+            data-i18n="Storage &amp; recovery"
+          >
+            Storage &amp; recovery</button
+          ><button type="button" id="open-install" class="nav-button" data-i18n="Install app">
+            Install app
+          </button>
+          <p class="sidebar-note" id="offline-status" role="status"></p>
           <button type="button" id="open-guide" class="nav-button">
             <span aria-hidden="true">?</span
             ><span data-i18n="How Sealed works">How Sealed works</span>
@@ -231,11 +437,19 @@
                   Try a local demo
                 </button>
               </div>
+              <button
+                type="button"
+                id="restore-space"
+                class="text-button"
+                data-i18n="Restore with words or backup"
+              >
+                Restore with words or backup
+              </button>
               <p
                 class="setup-note"
-                data-i18n="Ready in a moment. No email, password, or phone number."
+                data-i18n="No account. A local password, 24 recovery words, and your own private space."
               >
-                Ready in a moment. No email, password, or phone number.
+                No account. A local password, 24 recovery words, and your own private space.
               </p>
               <div class="welcome-illustration" aria-hidden="true">
                 <span class="floating-label label-you"
@@ -272,8 +486,8 @@
                 <span class="step-icon">✳</span>
                 <div>
                   <h2 data-i18n="Make your keys">Make your keys</h2>
-                  <p data-i18n="A public key to share. A private key that stays in your browser.">
-                    A public key to share. A private key that stays in your browser.
+                  <p data-i18n="A public key to share. A private key under your control.">
+                    A public key to share. A private key under your control.
                   </p>
                 </div>
               </div>
@@ -302,10 +516,10 @@
                 </svg>
                 <strong data-i18n="Your browser is the home.">Your browser is the home.</strong>
                 <p
-                  data-i18n="Keys and encrypted data stay in this browser. Clearing site data removes them permanently. No password or recovery."
+                  data-i18n="New private spaces use a password and recovery words. Download encrypted backups from Storage &amp; recovery before clearing browser data."
                 >
-                  Keys and encrypted data stay in this browser. Clearing site data removes them
-                  permanently. No password or recovery.
+                  New private spaces use a password and recovery words. Download encrypted backups
+                  from Storage &amp; recovery before clearing browser data.
                 </p>
                 <button
                   id="welcome-privacy"
@@ -923,10 +1137,10 @@
         <h3 data-i18n="Browser storage">Browser storage</h3>
         <p
           class="field-note"
-          data-i18n="Private keys cannot be exported by this tool. Clearing this site’s data makes old messages unreadable. There is no recovery service or cloud backup."
+          data-i18n="Use Storage &amp; recovery to lock your protected space, change its password, or save an encrypted backup. Older workspaces keep their original, non-recoverable keys."
         >
-          Private keys cannot be exported by this tool. Clearing this site’s data makes old messages
-          unreadable. There is no recovery service or cloud backup.
+          Use Storage &amp; recovery to lock your protected space, change its password, or save an
+          encrypted backup. Older workspaces keep their original, non-recoverable keys.
         </p>
         <button
           class="secondary wide"
@@ -989,11 +1203,11 @@
         </p>
         <h3 data-i18n="Know the boundaries">Know the boundaries</h3>
         <p
-          data-i18n="Sealed is unaudited. It uses Web Crypto for ECDH, HKDF and AES-GCM, plus a pinned Noble library for authenticated ChaCha profiles. There is no forward secrecy, account recovery or device sync. Anyone using your unlocked browser may read your messages."
+          data-i18n="Sealed is unaudited and has no forward secrecy or cloud sync. Recovery words restore new identities. Anyone with your words, or access to your unlocked app, can read your messages."
         >
-          Sealed is unaudited. It uses Web Crypto for ECDH, HKDF and AES-GCM, plus a pinned Noble
-          library for authenticated ChaCha profiles. There is no forward secrecy, account recovery
-          or device sync. Anyone using your unlocked browser may read your messages.
+          Sealed is unaudited and has no forward secrecy or cloud sync. Recovery words restore new
+          identities. Anyone with your words, or access to your unlocked app, can read your
+          messages.
         </p>
         <p
           data-i18n="Browser storage is tied to the site origin. Other code hosted on the same origin can access its storage. On GitHub Pages, project paths under the same username share an origin. The “Hide chat” curtain only hides the screen; it does not prevent someone using your browser from reopening it."
@@ -1021,11 +1235,11 @@
         </p>
         <h3 data-i18n="QR scanning">QR scanning</h3>
         <p
-          data-i18n="QR generation works locally. Reading QR images or camera frames uses native browser support where available. If your browser doesn’t support it, paste the public key instead. Camera access is optional and stops when the scanner closes."
+          data-i18n="QR scanning stays on your device. A bundled offline decoder handles images and camera frames when native scanning fails. Camera access is optional and stops when the scanner closes."
         >
-          QR generation works locally. Reading QR images or camera frames uses native browser
-          support where available. If your browser doesn’t support it, paste the public key instead.
-          Camera access is optional and stops when the scanner closes.
+          QR scanning stays on your device. A bundled offline decoder handles images and camera
+          frames when native scanning fails. Camera access is optional and stops when the scanner
+          closes.
         </p>
       </div>
     </dialog>
@@ -1168,6 +1382,286 @@ Hello from the other side. سلام! 👋</textarea>
         </button>
       </div>
       <p id="confirm-status" class="status" role="status"></p>
+    </dialog>
+    <dialog id="vault-dialog" aria-labelledby="vault-title">
+      <div class="dialog-header">
+        <div>
+          <span class="eyebrow" data-i18n="ON YOUR DEVICE">ON YOUR DEVICE</span>
+          <h2 id="vault-title" tabindex="-1"></h2>
+        </div>
+        <button
+          type="button"
+          id="vault-dialog-close"
+          class="icon-button"
+          aria-label="Close"
+          data-i18n-aria-label="Close"
+        >
+          ×
+        </button>
+      </div>
+      <p
+        id="vault-legacy-note"
+        class="vault-notice"
+        hidden
+        data-i18n="Older keys stay in their original workspace. They cannot be exported or protected by this new password. Creating a protected space makes a different public key; share that new key with your contacts."
+      >
+        Older keys stay in their original workspace. They cannot be exported or protected by this
+        new password. Creating a protected space makes a different public key; share that new key
+        with your contacts.
+      </p>
+      <form id="vault-form" novalidate>
+        <div data-vault-modes="create">
+          <p
+            data-i18n="Write these 24 words on paper, in order. They are your private key. Never send them to anyone or use an existing cryptocurrency wallet phrase."
+          >
+            Write these 24 words on paper, in order. They are your private key. Never send them to
+            anyone or use an existing cryptocurrency wallet phrase.
+          </p>
+          <ol
+            id="recovery-word-list"
+            class="recovery-words"
+            dir="ltr"
+            aria-label="Recovery words"
+            data-i18n-aria-label="Recovery words"
+          ></ol>
+          <p
+            data-i18n="The words restore your identity. To restore conversations and contacts, keep an encrypted backup file too."
+          >
+            The words restore your identity. To restore conversations and contacts, keep an
+            encrypted backup file too.
+          </p>
+          <div class="vault-two-fields">
+            <label for="confirm-word-four" data-i18n="Word 4">Word 4</label
+            ><input
+              id="confirm-word-four"
+              type="text"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              dir="ltr"
+            /><label for="confirm-word-twenty" data-i18n="Word 20">Word 20</label
+            ><input
+              id="confirm-word-twenty"
+              type="text"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              dir="ltr"
+            />
+          </div>
+          <label class="check-label"
+            ><input id="vault-words-saved" type="checkbox" /><span
+              data-i18n="I wrote down my recovery words and will keep them private."
+              >I wrote down my recovery words and will keep them private.</span
+            ></label
+          >
+        </div>
+        <div data-vault-modes="restore recover">
+          <label for="vault-recovery-input" data-i18n="24 recovery words">24 recovery words</label
+          ><textarea
+            id="vault-recovery-input"
+            rows="3"
+            autocomplete="off"
+            autocapitalize="none"
+            spellcheck="false"
+            dir="ltr"
+            maxlength="512"
+          ></textarea>
+          <p data-i18n="Use only the recovery words from this app. They are never uploaded.">
+            Use only the recovery words from this app. They are never uploaded.
+          </p>
+        </div>
+        <div data-vault-modes="restore">
+          <label for="vault-restore-file" data-i18n="Encrypted backup file (optional)"
+            >Encrypted backup file (optional)</label
+          ><input id="vault-restore-file" type="file" accept=".json,application/json" /><label
+            for="vault-backup-password"
+            data-i18n="Backup password (if not using recovery words)"
+            >Backup password (if not using recovery words)</label
+          ><input
+            id="vault-backup-password"
+            type="password"
+            autocomplete="current-password"
+            maxlength="1024"
+          />
+          <p
+            data-i18n="You can restore an encrypted file with its password or your 24 words. Without a file, words restore the identity with an empty conversation list."
+          >
+            You can restore an encrypted file with its password or your 24 words. Without a file,
+            words restore the identity with an empty conversation list.
+          </p>
+        </div>
+        <div data-vault-modes="change">
+          <label for="vault-current-password" data-i18n="Current password">Current password</label
+          ><input
+            id="vault-current-password"
+            type="password"
+            autocomplete="current-password"
+            maxlength="1024"
+          />
+        </div>
+        <div data-vault-modes="create unlock recover restore change">
+          <label id="vault-password-label" for="vault-password"></label
+          ><input
+            id="vault-password"
+            type="password"
+            maxlength="1024"
+            autocomplete="new-password"
+          />
+        </div>
+        <div data-vault-modes="create recover restore change">
+          <label for="vault-confirm-password" data-i18n="Confirm new password"
+            >Confirm new password</label
+          ><input
+            id="vault-confirm-password"
+            type="password"
+            autocomplete="new-password"
+            maxlength="1024"
+          />
+          <p
+            data-i18n="Use a password of at least 12 characters. A long, unique passphrase is best."
+          >
+            Use a password of at least 12 characters. A long, unique passphrase is best.
+          </p>
+        </div>
+        <div id="vault-manage-protected" hidden>
+          <p
+            data-i18n="Your keys, contacts, and chat history are encrypted at rest. Lock now when sharing your device. Sealed locks after one minute in the background; the privacy curtain hides messages immediately."
+          >
+            Your keys, contacts, and chat history are encrypted at rest. Lock now when sharing your
+            device. Sealed locks after one minute in the background; the privacy curtain hides
+            messages immediately.
+          </p>
+          <div class="vault-actions">
+            <button
+              type="button"
+              id="vault-export"
+              class="secondary"
+              data-i18n="Download encrypted backup"
+            >
+              Download encrypted backup</button
+            ><button
+              type="button"
+              id="vault-import"
+              class="secondary"
+              data-i18n="Import encrypted backup"
+            >
+              Import encrypted backup</button
+            ><button
+              type="button"
+              id="vault-change-password"
+              class="secondary"
+              data-i18n="Change password"
+            >
+              Change password</button
+            ><button type="button" id="vault-lock" class="secondary" data-i18n="Lock now">
+              Lock now
+            </button>
+          </div>
+          <input id="vault-import-file" type="file" accept=".json,application/json" hidden />
+          <p
+            data-i18n="Recovery words can unlock your backups. Losing both your password and recovery words means losing access. Clearing browser data also removes conversations unless you saved a backup."
+          >
+            Recovery words can unlock your backups. Losing both your password and recovery words
+            means losing access. Clearing browser data also removes conversations unless you saved a
+            backup.
+          </p>
+        </div>
+        <button type="submit" id="vault-submit" class="primary wide"></button>
+      </form>
+      <div class="vault-actions">
+        <button
+          type="button"
+          id="vault-recover-button"
+          class="text-button"
+          data-i18n="Forgot password? Use recovery words"
+        >
+          Forgot password? Use recovery words</button
+        ><button
+          type="button"
+          id="vault-create-new"
+          class="secondary"
+          data-i18n="Create a recoverable identity"
+        >
+          Create a recoverable identity</button
+        ><button
+          type="button"
+          id="vault-switch-protected"
+          class="secondary"
+          data-i18n="Open protected space"
+        >
+          Open protected space</button
+        ><button
+          type="button"
+          id="vault-open-legacy"
+          class="text-button"
+          data-i18n="Open older workspace"
+        >
+          Open older workspace
+        </button>
+      </div>
+      <p id="vault-status" class="status" role="status"></p>
+    </dialog>
+    <dialog id="install-dialog" aria-labelledby="install-title">
+      <div class="dialog-header">
+        <h2 id="install-title" data-i18n="Sealed, anywhere.">Sealed, anywhere.</h2>
+        <button class="icon-button" type="button" data-close-dialog data-i18n="Close">Close</button>
+      </div>
+      <p id="install-state"></p>
+      <button type="button" id="install-action" class="primary wide" data-i18n="Install Sealed">
+        Install Sealed
+      </button>
+      <div class="install-guide">
+        <h3 data-i18n="iPhone &amp; iPad">iPhone &amp; iPad</h3>
+        <p
+          data-i18n="Open in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if offered."
+        >
+          Open in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if offered.
+        </p>
+        <h3 data-i18n="Android">Android</h3>
+        <p
+          data-i18n="In Chrome, use Install app or Add to Home screen from the browser menu. Other browsers may offer a similar option."
+        >
+          In Chrome, use Install app or Add to Home screen from the browser menu. Other browsers may
+          offer a similar option.
+        </p>
+        <h3 data-i18n="Desktop &amp; other browsers">Desktop &amp; other browsers</h3>
+        <p
+          data-i18n="Use the install icon or app option in your browser menu. If installation is unavailable, bookmark this page; offline access still works in supported browsers."
+        >
+          Use the install icon or app option in your browser menu. If installation is unavailable,
+          bookmark this page; offline access still works in supported browsers.
+        </p>
+      </div>
+      <p
+        data-i18n="Wait for “Ready offline” before disconnecting. All languages, QR scanning, and messaging then work without internet. Installation does not send SMS for you."
+      >
+        Wait for “Ready offline” before disconnecting. All languages, QR scanning, and messaging
+        then work without internet. Installation does not send SMS for you.
+      </p>
+      <p
+        data-i18n="Browsers can clear local data. Keep recovery words and an encrypted backup. Some devices keep installed-app data separate from browser tabs; restore your backup there if needed."
+      >
+        Browsers can clear local data. Keep recovery words and an encrypted backup. Some devices
+        keep installed-app data separate from browser tabs; restore your backup there if needed.
+      </p>
+      <button
+        type="button"
+        id="persist-storage"
+        class="secondary"
+        data-i18n="Request persistent storage"
+      >
+        Request persistent storage
+      </button>
+      <p id="install-storage" class="status" role="status"></p>
+      <p
+        id="install-update"
+        hidden
+        class="vault-notice"
+        data-i18n="An update is ready. Save your work, then close every Sealed tab and app window and reopen."
+      >
+        An update is ready. Save your work, then close every Sealed tab and app window and reopen.
+      </p>
     </dialog>
   </body>
 </html>

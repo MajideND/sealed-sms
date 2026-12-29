@@ -359,4 +359,119 @@ export default {
     'Не удалось выполнить действие. Проверьте ввод и повторите попытку.',
   'This browser cannot use AES-192-GCM. Ask your contact to use another profile.':
     'Браузер не поддерживает AES-192-GCM. Попросите собеседника выбрать другой профиль.',
+  'Sealed: End-to-End SMS Messages | Offline Encrypted Messenger':
+    'Sealed: SMS со сквозным шифрованием | Офлайн-мессенджер',
+  '24 recovery words': '24 слова восстановления',
+  'Change password': 'Изменить пароль',
+  Close: 'Закрыть',
+  'Confirm new password': 'Повторите новый пароль',
+  'Create a protected space': 'Создать защищённое пространство',
+  'Create a recoverable identity': 'Создать восстанавливаемую личность',
+  'Current password': 'Текущий пароль',
+  'Desktop & other browsers': 'Компьютер и другие браузеры',
+  'Download encrypted backup': 'Скачать зашифрованную резервную копию',
+  'Encrypted backup file (optional)': 'Файл зашифрованной копии (необязательно)',
+  'Backup password (if not using recovery words)':
+    'Пароль резервной копии (если не используете слова восстановления)',
+  'Forgot password? Use recovery words': 'Забыли пароль? Используйте слова восстановления',
+  'Import encrypted backup': 'Импортировать зашифрованную копию',
+  'Install Sealed': 'Установить Sealed',
+  'Install app': 'Установить приложение',
+  'Lock now': 'Заблокировать',
+  'New password': 'Новый пароль',
+  'ON YOUR DEVICE': 'НА ВАШЕМ УСТРОЙСТВЕ',
+  'Open older workspace': 'Открыть прежнее пространство',
+  'Open protected space': 'Открыть защищённое пространство',
+  Password: 'Пароль',
+  'Preparing offline access…': 'Подготовка офлайн-доступа…',
+  'Ready offline': 'Готово к работе офлайн',
+  'Recover access': 'Восстановить доступ',
+  'Recovery words': 'Слова восстановления',
+  'Request persistent storage': 'Запросить постоянное хранение',
+  Restore: 'Восстановить',
+  'Restore a private space': 'Восстановить личное пространство',
+  'Restore with words or backup': 'Восстановить по словам или копии',
+  'Save my private space': 'Сохранить моё пространство',
+  'Save password': 'Сохранить пароль',
+  'Sealed, anywhere.': 'Sealed — всегда с вами.',
+  'Storage & recovery': 'Хранение и восстановление',
+  Unlock: 'Разблокировать',
+  'Unlock your private space': 'Разблокируйте личное пространство',
+  'Unlock your private space first.': 'Сначала разблокируйте личное пространство.',
+  'Word 20': 'Слово 20',
+  'Word 4': 'Слово 4',
+  Android: 'Android',
+  'iPhone & iPad': 'iPhone и iPad',
+  'The passwords do not match.': 'Пароли не совпадают.',
+  'Enter all 24 recovery words in the original order.':
+    'Введите все 24 слова восстановления в исходном порядке.',
+  'Choose a valid Sealed encrypted backup file under 32 MB.':
+    'Выберите действительный файл зашифрованной копии Sealed размером менее 32 МБ.',
+  'The password or recovery words are incorrect, or this backup is damaged.':
+    'Неверный пароль или слова восстановления, либо резервная копия повреждена.',
+  'Use a password of at least 12 characters. A long, unique passphrase is best.':
+    'Используйте не менее 12 символов. Лучше выбрать длинную уникальную парольную фразу.',
+  'Write down the words, then confirm word 4 and word 20.':
+    'Запишите слова, затем подтвердите слова 4 и 20.',
+  'I wrote down my recovery words and will keep them private.':
+    'Я записал слова восстановления и буду хранить их в тайне.',
+  'Use only the recovery words from this app. They are never uploaded.':
+    'Используйте только слова восстановления этого приложения. Они никогда не отправляются на сервер.',
+  'Your protected space is ready. Keep your recovery words safe.':
+    'Защищённое пространство готово. Храните слова восстановления в безопасном месте.',
+  'Backup merged. Existing conversations were kept.':
+    'Копия объединена с данными. Существующие беседы сохранены.',
+  'Password changed. Older backup files keep their original password.':
+    'Пароль изменён. Старые резервные копии по-прежнему используют прежний пароль.',
+  'Encrypted backup downloaded. Store it separately from your recovery words.':
+    'Зашифрованная копия скачана. Храните её отдельно от слов восстановления.',
+  'A private space already exists. Unlock it before importing a backup.':
+    'Личное пространство уже существует. Разблокируйте его перед импортом копии.',
+  'This backup belongs to a different identity. Use a separate browser profile to restore it.':
+    'Эта копия принадлежит другой личности. Для восстановления используйте отдельный профиль браузера.',
+  'Offline setup failed. Reconnect and reload to try again.':
+    'Не удалось настроить офлайн-доступ. Подключитесь к сети и обновите страницу.',
+  'Sealed is running as an installed app.': 'Sealed запущен как установленное приложение.',
+  'Install Sealed for a private space on your home screen.':
+    'Установите Sealed, чтобы открыть личное пространство с главного экрана.',
+  'Persistent storage granted. Keep an encrypted backup too.':
+    'Постоянное хранение разрешено. Всё равно сохраняйте зашифрованную копию.',
+  'The browser controls storage persistence. Keep an encrypted backup.':
+    'Постоянством хранения управляет браузер. Сохраняйте зашифрованную копию.',
+  'No account. A local password, 24 recovery words, and your own private space.':
+    'Без аккаунта. Локальный пароль, 24 слова восстановления и ваше личное пространство.',
+  'An update is ready. Save your work, then close every Sealed tab and app window and reopen.':
+    'Обновление готово. Сохраните работу, закройте все вкладки и окна Sealed и откройте приложение снова.',
+  'Browsers can clear local data. Keep recovery words and an encrypted backup. Some devices keep installed-app data separate from browser tabs; restore your backup there if needed.':
+    'Браузер может удалить локальные данные. Храните слова восстановления и зашифрованную копию. На некоторых устройствах данные установленного приложения отделены от вкладок браузера; при необходимости восстановите там копию.',
+  'In Chrome, use Install app or Add to Home screen from the browser menu. Other browsers may offer a similar option.':
+    'В меню Chrome выберите «Установить приложение» или «Добавить на главный экран». В других браузерах может быть похожая функция.',
+  'New private spaces use a password and recovery words. Download encrypted backups from Storage & recovery before clearing browser data.':
+    'Новые личные пространства используют пароль и слова восстановления. Перед очисткой данных браузера скачайте зашифрованную копию в разделе «Хранение и восстановление».',
+  'Older keys stay in their original workspace. They cannot be exported or protected by this new password. Creating a protected space makes a different public key; share that new key with your contacts.':
+    'Старые ключи остаются в прежнем пространстве. Их нельзя экспортировать или защитить новым паролем. Защищённое пространство создаёт другой открытый ключ; передайте его своим контактам.',
+  'Open in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if offered.':
+    'Откройте в Safari, нажмите «Поделиться», затем «На экран Домой». Если доступно, включите открытие как веб-приложение.',
+  'QR scanning stays on your device. A bundled offline decoder handles images and camera frames when native scanning fails. Camera access is optional and stops when the scanner closes.':
+    'QR-коды считываются на устройстве. Встроенный офлайн-декодер обрабатывает изображения и кадры камеры, если встроенное сканирование браузера не работает. Доступ к камере необязателен и прекращается при закрытии сканера.',
+  'Recovery words can unlock your backups. Losing both your password and recovery words means losing access. Clearing browser data also removes conversations unless you saved a backup.':
+    'Слова восстановления открывают резервные копии. Потеря и пароля, и слов означает потерю доступа. Очистка данных браузера также удаляет беседы, если у вас нет резервной копии.',
+  'Sealed is unaudited and has no forward secrecy or cloud sync. Recovery words restore new identities. Anyone with your words, or access to your unlocked app, can read your messages.':
+    'Sealed не проходил аудит, не обеспечивает прямую секретность и облачную синхронизацию. Слова восстановления возвращают новые личности. Любой, у кого есть ваши слова или доступ к разблокированному приложению, может читать сообщения.',
+  'The words restore your identity. To restore conversations and contacts, keep an encrypted backup file too.':
+    'Слова восстанавливают вашу личность. Для восстановления бесед и контактов нужен также файл зашифрованной копии.',
+  'Use Storage & recovery to lock your protected space, change its password, or save an encrypted backup. Older workspaces keep their original, non-recoverable keys.':
+    'В разделе «Хранение и восстановление» можно заблокировать пространство, сменить пароль или сохранить зашифрованную копию. Прежние пространства сохраняют исходные невосстанавливаемые ключи.',
+  'Use the install icon or app option in your browser menu. If installation is unavailable, bookmark this page; offline access still works in supported browsers.':
+    'Используйте значок установки или пункт приложения в меню браузера. Если установка недоступна, добавьте страницу в закладки; офлайн-доступ работает в поддерживаемых браузерах.',
+  'Wait for “Ready offline” before disconnecting. All languages, QR scanning, and messaging then work without internet. Installation does not send SMS for you.':
+    'Перед отключением сети дождитесь надписи «Готово к работе офлайн». После этого все языки, сканирование QR и работа с сообщениями доступны без интернета. Установка приложения не отправляет SMS за вас.',
+  'Write these 24 words on paper, in order. They are your private key. Never send them to anyone or use an existing cryptocurrency wallet phrase.':
+    'Запишите эти 24 слова на бумаге по порядку. Это ваш закрытый ключ. Никому их не отправляйте и не используйте фразу существующего криптовалютного кошелька.',
+  'You can restore an encrypted file with its password or your 24 words. Without a file, words restore the identity with an empty conversation list.':
+    'Зашифрованный файл можно восстановить с помощью его пароля или 24 слов. Без файла слова восстановят личность с пустым списком бесед.',
+  'Your keys, contacts, and chat history are encrypted at rest. Lock now when sharing your device. Sealed locks after one minute in the background; the privacy curtain hides messages immediately.':
+    'Ключи, контакты и история бесед хранятся зашифрованными. Блокируйте приложение, передавая устройство другому человеку. Sealed блокируется после минуты в фоне; шторка приватности скрывает сообщения сразу.',
+  'A public key to share. A private key under your control.':
+    'Открытый ключ для обмена. Закрытый ключ под вашим контролем.',
 };

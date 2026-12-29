@@ -19,6 +19,7 @@ const mime = {
   '.css': 'text/css; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.webmanifest': 'application/manifest+json',
 };
 const server = createServer(async (request, response) => {
   response.setHeader('X-Content-Type-Options', 'nosniff');
@@ -36,14 +37,21 @@ const server = createServer(async (request, response) => {
     response.writeHead(400);
     return response.end('Invalid path');
   }
-  if (
-    storageTests &&
-    ['/__sealed_storage_test__/', '/__sealed_storage_test__/storage-browser.mjs'].includes(pathname)
-  ) {
-    const script = pathname.endsWith('.mjs');
-    const body = await readFile(
-      path.join(testsRoot, script ? 'storage-browser.mjs' : 'storage-browser.html'),
-    );
+  const fixtures = new Map([
+    ['/__sealed_storage_test__/', 'storage-browser.html'],
+    ['/__sealed_storage_test__/storage-browser.mjs', 'storage-browser.mjs'],
+    ['/__sealed_vault_test__/', 'vault-browser.html'],
+    ['/__sealed_vault_test__/vault-browser.mjs', 'vault-browser.mjs'],
+  ]);
+  if (storageTests && fixtures.has(pathname)) {
+    const name = fixtures.get(pathname),
+      script = name.endsWith('.mjs');
+    let body = await readFile(path.join(testsRoot, name), 'utf8');
+    if (script && process.argv.includes('--dist')) {
+      const built = await readFile(path.join(root, 'index.html'), 'utf8');
+      const directory = built.match(/\.\/(assets-[a-f0-9]{16})\//)?.[1];
+      body = body.replaceAll('/sealed-sms/assets/', `/sealed-sms/${directory}/`);
+    }
     response.writeHead(200, {
       'Content-Type': script ? 'text/javascript; charset=utf-8' : 'text/html; charset=utf-8',
     });

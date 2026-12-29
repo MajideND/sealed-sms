@@ -46,3 +46,26 @@ const assets = await readdir(path.join(output, assetDirectory));
 console.log(
   `Built dist/ with ${assets.length} local assets. No dependency installation or server required.`,
 );
+
+// Precache the complete release, including every language, decoder and startup asset.
+async function listFiles(directory, relative = '') {
+  const files = [];
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const name = path.posix.join(relative, entry.name);
+    if (entry.isDirectory())
+      files.push(...(await listFiles(path.join(directory, entry.name), name)));
+    else if (!name.startsWith('.') && name !== 'sw.js') files.push(name);
+  }
+  return files.sort();
+}
+const files = await listFiles(output);
+const shellHash = createHash('sha256');
+for (const file of files) shellHash.update(file).update(await readFile(path.join(output, file)));
+const worker = await readFile(path.join(site, 'sw.js'), 'utf8');
+shellHash.update(worker);
+await writeFile(
+  path.join(output, 'sw.js'),
+  worker
+    .replace('__SEALED_VERSION__', shellHash.digest('hex').slice(0, 20))
+    .replace('__SEALED_FILES__', JSON.stringify(files)),
+);

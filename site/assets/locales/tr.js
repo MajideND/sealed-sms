@@ -361,4 +361,119 @@ export default {
     'İşlem tamamlanamadı. Girdinizi kontrol edip yeniden deneyin.',
   'This browser cannot use AES-192-GCM. Ask your contact to use another profile.':
     'Bu tarayıcı AES-192-GCM kullanamıyor. Kişinizden başka bir profil seçmesini isteyin.',
+  'Sealed: End-to-End SMS Messages | Offline Encrypted Messenger':
+    'Sealed: Uçtan Uca Şifreli SMS | Çevrimdışı Mesajlaşma',
+  '24 recovery words': '24 kurtarma kelimesi',
+  'Change password': 'Parolayı değiştir',
+  Close: 'Kapat',
+  'Confirm new password': 'Yeni parolayı doğrula',
+  'Create a protected space': 'Korumalı alan oluştur',
+  'Create a recoverable identity': 'Kurtarılabilir kimlik oluştur',
+  'Current password': 'Mevcut parola',
+  'Desktop & other browsers': 'Bilgisayar ve diğer tarayıcılar',
+  'Download encrypted backup': 'Şifreli yedeği indir',
+  'Encrypted backup file (optional)': 'Şifreli yedek dosyası (isteğe bağlı)',
+  'Backup password (if not using recovery words)':
+    'Yedek parolası (kurtarma kelimeleri kullanılmıyorsa)',
+  'Forgot password? Use recovery words': 'Parolanızı mı unuttunuz? Kurtarma kelimelerini kullanın',
+  'Import encrypted backup': 'Şifreli yedeği içe aktar',
+  'Install Sealed': 'Sealed uygulamasını yükle',
+  'Install app': 'Uygulamayı yükle',
+  'Lock now': 'Şimdi kilitle',
+  'New password': 'Yeni parola',
+  'ON YOUR DEVICE': 'CİHAZINIZDA',
+  'Open older workspace': 'Eski çalışma alanını aç',
+  'Open protected space': 'Korumalı alanı aç',
+  Password: 'Parola',
+  'Preparing offline access…': 'Çevrimdışı erişim hazırlanıyor…',
+  'Ready offline': 'Çevrimdışı kullanıma hazır',
+  'Recover access': 'Erişimi kurtar',
+  'Recovery words': 'Kurtarma kelimeleri',
+  'Request persistent storage': 'Kalıcı depolama iste',
+  Restore: 'Geri yükle',
+  'Restore a private space': 'Özel alanı geri yükle',
+  'Restore with words or backup': 'Kelimelerle veya yedekle geri yükle',
+  'Save my private space': 'Özel alanımı kaydet',
+  'Save password': 'Parolayı kaydet',
+  'Sealed, anywhere.': 'Sealed, her yerde.',
+  'Storage & recovery': 'Depolama ve kurtarma',
+  Unlock: 'Kilidi aç',
+  'Unlock your private space': 'Özel alanınızın kilidini açın',
+  'Unlock your private space first.': 'Önce özel alanınızın kilidini açın.',
+  'Word 20': '20. kelime',
+  'Word 4': '4. kelime',
+  Android: 'Android',
+  'iPhone & iPad': 'iPhone ve iPad',
+  'The passwords do not match.': 'Parolalar eşleşmiyor.',
+  'Enter all 24 recovery words in the original order.':
+    '24 kurtarma kelimesinin tamamını doğru sırayla girin.',
+  'Choose a valid Sealed encrypted backup file under 32 MB.':
+    '32 MB’tan küçük geçerli bir Sealed şifreli yedek dosyası seçin.',
+  'The password or recovery words are incorrect, or this backup is damaged.':
+    'Parola veya kurtarma kelimeleri yanlış ya da bu yedek bozulmuş.',
+  'Use a password of at least 12 characters. A long, unique passphrase is best.':
+    'En az 12 karakterli bir parola kullanın. Uzun ve benzersiz bir parola cümlesi tercih edin.',
+  'Write down the words, then confirm word 4 and word 20.':
+    'Kelimeleri yazın, ardından 4. ve 20. kelimeyi doğrulayın.',
+  'I wrote down my recovery words and will keep them private.':
+    'Kurtarma kelimelerimi yazdım ve gizli tutacağım.',
+  'Use only the recovery words from this app. They are never uploaded.':
+    'Yalnızca bu uygulamanın kurtarma kelimelerini kullanın. Hiçbir zaman yüklenmezler.',
+  'Your protected space is ready. Keep your recovery words safe.':
+    'Korumalı alanınız hazır. Kurtarma kelimelerinizi güvende tutun.',
+  'Backup merged. Existing conversations were kept.':
+    'Yedek birleştirildi. Mevcut konuşmalar korundu.',
+  'Password changed. Older backup files keep their original password.':
+    'Parola değiştirildi. Eski yedek dosyaları eski parolalarını kullanmaya devam eder.',
+  'Encrypted backup downloaded. Store it separately from your recovery words.':
+    'Şifreli yedek indirildi. Kurtarma kelimelerinizden ayrı saklayın.',
+  'A private space already exists. Unlock it before importing a backup.':
+    'Özel bir alan zaten var. Yedek içe aktarmadan önce kilidini açın.',
+  'This backup belongs to a different identity. Use a separate browser profile to restore it.':
+    'Bu yedek başka bir kimliğe ait. Geri yüklemek için ayrı bir tarayıcı profili kullanın.',
+  'Offline setup failed. Reconnect and reload to try again.':
+    'Çevrimdışı kurulum başarısız oldu. Yeniden bağlanıp sayfayı yenileyin.',
+  'Sealed is running as an installed app.': 'Sealed yüklü bir uygulama olarak çalışıyor.',
+  'Install Sealed for a private space on your home screen.':
+    'Özel alanınıza ana ekranınızdan ulaşmak için Sealed uygulamasını yükleyin.',
+  'Persistent storage granted. Keep an encrypted backup too.':
+    'Kalıcı depolama izni verildi. Yine de şifreli bir yedek saklayın.',
+  'The browser controls storage persistence. Keep an encrypted backup.':
+    'Depolamanın kalıcılığını tarayıcı belirler. Şifreli bir yedek saklayın.',
+  'No account. A local password, 24 recovery words, and your own private space.':
+    'Hesap yok. Yerel bir parola, 24 kurtarma kelimesi ve size özel bir alan.',
+  'An update is ready. Save your work, then close every Sealed tab and app window and reopen.':
+    'Güncelleme hazır. Çalışmanızı kaydedin, tüm Sealed sekmelerini ve pencerelerini kapatıp yeniden açın.',
+  'Browsers can clear local data. Keep recovery words and an encrypted backup. Some devices keep installed-app data separate from browser tabs; restore your backup there if needed.':
+    'Tarayıcı yerel verileri silebilir. Kurtarma kelimelerini ve şifreli yedeği saklayın. Bazı cihazlar yüklü uygulama verilerini tarayıcı sekmelerinden ayrı tutar; gerekirse yedeğinizi orada geri yükleyin.',
+  'In Chrome, use Install app or Add to Home screen from the browser menu. Other browsers may offer a similar option.':
+    'Chrome menüsünden Uygulamayı yükle veya Ana ekrana ekle seçeneğini kullanın. Diğer tarayıcılar benzer seçenekler sunabilir.',
+  'New private spaces use a password and recovery words. Download encrypted backups from Storage & recovery before clearing browser data.':
+    'Yeni özel alanlar parola ve kurtarma kelimeleri kullanır. Tarayıcı verilerini silmeden önce Depolama ve kurtarma bölümünden şifreli yedek indirin.',
+  'Older keys stay in their original workspace. They cannot be exported or protected by this new password. Creating a protected space makes a different public key; share that new key with your contacts.':
+    'Eski anahtarlar kendi çalışma alanlarında kalır. Dışa aktarılamaz ve yeni parolayla korunamazlar. Korumalı alan oluşturmak farklı bir açık anahtar üretir; yeni anahtarı kişilerinizle paylaşın.',
+  'Open in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if offered.':
+    'Safari’de açın, Paylaş’a ve ardından Ana Ekrana Ekle’ye dokunun. Sunulursa Web Uygulaması Olarak Aç seçeneğini etkinleştirin.',
+  'QR scanning stays on your device. A bundled offline decoder handles images and camera frames when native scanning fails. Camera access is optional and stops when the scanner closes.':
+    'QR taraması cihazınızda yapılır. Yerel tarama başarısız olursa uygulamadaki çevrimdışı çözücü görüntüleri ve kamera karelerini okur. Kamera kullanımı isteğe bağlıdır ve tarayıcı kapatılınca durur.',
+  'Recovery words can unlock your backups. Losing both your password and recovery words means losing access. Clearing browser data also removes conversations unless you saved a backup.':
+    'Kurtarma kelimeleri yedeklerinizin kilidini açabilir. Hem parolayı hem kelimeleri kaybederseniz erişimi kaybedersiniz. Yedeğiniz yoksa tarayıcı verilerini silmek konuşmaları da siler.',
+  'Sealed is unaudited and has no forward secrecy or cloud sync. Recovery words restore new identities. Anyone with your words, or access to your unlocked app, can read your messages.':
+    'Sealed güvenlik denetiminden geçmemiştir; ileri gizlilik ve bulut eşitlemesi sunmaz. Kurtarma kelimeleri yeni kimlikleri geri getirir. Kelimelerinizi bilen veya açık uygulamanıza erişen biri mesajlarınızı okuyabilir.',
+  'The words restore your identity. To restore conversations and contacts, keep an encrypted backup file too.':
+    'Kelimeler kimliğinizi geri getirir. Konuşmaları ve kişileri geri yüklemek için şifreli bir yedek dosyası da saklayın.',
+  'Use Storage & recovery to lock your protected space, change its password, or save an encrypted backup. Older workspaces keep their original, non-recoverable keys.':
+    'Korumalı alanı kilitlemek, parolayı değiştirmek veya şifreli yedek kaydetmek için Depolama ve kurtarma bölümünü kullanın. Eski alanlar kurtarılamayan özgün anahtarlarını korur.',
+  'Use the install icon or app option in your browser menu. If installation is unavailable, bookmark this page; offline access still works in supported browsers.':
+    'Tarayıcı menüsündeki yükleme simgesini veya uygulama seçeneğini kullanın. Yükleme yoksa sayfayı yer imlerine ekleyin; desteklenen tarayıcılarda çevrimdışı erişim yine çalışır.',
+  'Wait for “Ready offline” before disconnecting. All languages, QR scanning, and messaging then work without internet. Installation does not send SMS for you.':
+    'Bağlantıyı kesmeden önce “Çevrimdışı kullanıma hazır” yazısını bekleyin. Ardından tüm diller, QR taraması ve mesajlaşma internetsiz çalışır. Uygulamayı yüklemek SMS’leri sizin yerinize göndermez.',
+  'Write these 24 words on paper, in order. They are your private key. Never send them to anyone or use an existing cryptocurrency wallet phrase.':
+    'Bu 24 kelimeyi sırayla kâğıda yazın. Bunlar özel anahtarınızdır. Kimseye göndermeyin ve mevcut bir kripto para cüzdanının ifadesini kullanmayın.',
+  'You can restore an encrypted file with its password or your 24 words. Without a file, words restore the identity with an empty conversation list.':
+    'Şifreli dosyayı parolasıyla veya 24 kelimenizle geri yükleyebilirsiniz. Dosya olmadan kelimeler kimliği boş bir konuşma listesiyle geri getirir.',
+  'Your keys, contacts, and chat history are encrypted at rest. Lock now when sharing your device. Sealed locks after one minute in the background; the privacy curtain hides messages immediately.':
+    'Anahtarlarınız, kişileriniz ve sohbet geçmişiniz depoda şifrelidir. Cihazınızı paylaşırken kilitleyin. Sealed arka planda bir dakika sonra kilitlenir; gizlilik perdesi mesajları hemen gizler.',
+  'A public key to share. A private key under your control.':
+    'Paylaşılacak bir açık anahtar. Sizin kontrolünüzde bir özel anahtar.',
 };

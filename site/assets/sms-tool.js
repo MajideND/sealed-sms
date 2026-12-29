@@ -1,5 +1,4 @@
 import {
-  generateIdentity,
   parsePublicKey,
   fingerprintText,
   verificationCode,
@@ -14,7 +13,9 @@ import {
   MAX_MESSAGE_BYTES,
 } from './sms-crypto.js';
 import { isAndroid, normalizePhone, encryptedShareText, androidSmsLink } from './sms-sharing.js';
-import { openSmsStore } from './sms-store.js';
+import { openWorkspaceStore } from './workspace-store.js';
+import { setupVault } from './vault-controller.js';
+import { setupPwa } from './pwa-controller.js';
 import { QrCode } from './qrcodegen-1.8.0.js';
 import {
   DEFAULT_PREFERENCES,
@@ -50,7 +51,7 @@ const channel =
         `sealed-sms-local-changes-v1:${new URL('../', import.meta.url).pathname}`,
       )
     : null;
-const announceChange = () => channel?.postMessage('changed');
+const announceChange = (message = 'changed') => channel?.postMessage(message);
 const node = (tag, className = '', text = '') => {
   const element = document.createElement(tag);
   element.className = className;
@@ -74,6 +75,10 @@ function resetWorkspace() {
   state.render++;
   $('chat-log').replaceChildren();
   $('contact-list').replaceChildren();
+  $('contact-title').textContent = '';
+  $('contact-avatar').textContent = '';
+  $('rename-input').value = '';
+  $('rename-phone').value = '';
   $('plain-message').value = '';
   $('received-message').value = '';
   $('encrypted-output').value = '';
@@ -153,7 +158,8 @@ function fillSettings() {
   $('setting-timestamps').checked = preferences.showTimestamps;
   $('setting-compact').checked = preferences.compactChat;
   $('setting-enter').checked = preferences.enterToEncrypt;
-  $('setting-hide').checked = preferences.hideOnLeave;
+  $('setting-hide').checked = state.store?.kind === 'vault' || preferences.hideOnLeave;
+  $('setting-hide').disabled = state.store?.kind === 'vault';
   $('setting-verified').checked = preferences.requireVerified;
 }
 $('open-settings').addEventListener('click', () => {
@@ -211,12 +217,13 @@ async function initialize() {
       preferences.algorithm = 'aes-256-gcm';
       applyPreferences();
     }
-    state.store = await openSmsStore();
+    state.store = await openWorkspaceStore();
     $('open-erase').disabled = false;
     state.identity = await state.store.identity();
     if (!state.identity) {
       resetWorkspace();
       report('');
+      await vaultController.startup();
       return;
     }
     if (
@@ -443,23 +450,8 @@ $('plain-message').addEventListener('keydown', (event) => {
   }
 });
 
-$('create-keys').addEventListener('click', async () => {
-  if (state.busy || !state.store) return;
-  state.busy = true;
-  $('create-keys').disabled = true;
-  report('Creating your keys on this device…');
-  try {
-    state.identity = await state.store.createIdentity(await generateIdentity());
-    await activateIdentity();
-    announceChange();
-    report('Keys saved locally. Share your public key to start.');
-    await showPublicKey();
-  } catch (error) {
-    report(errorText(error), true);
-    $('create-keys').disabled = false;
-  } finally {
-    state.busy = false;
-  }
+$('create-keys').addEventListener('click', () => {
+  if (!state.busy && state.store) vaultController.create();
 });
 async function showPublicKey() {
   if (!state.identity) return;
@@ -816,8 +808,17 @@ $('confirm-action').addEventListener('click', async () => {
     state.busy = false;
   }
 });
-channel?.addEventListener('message', async () => {
-  if (!state.store || state.busy) return;
+channel?.addEventListener('message', async (event) => {
+  if (event.data === 'locked') {
+    await vaultController.lock();
+    return;
+  }
+  if (
+    !state.store ||
+    state.busy ||
+    (state.store.kind === 'vault' && !state.store.vault.isUnlocked())
+  )
+    return;
   try {
     const saved = await state.store.identity();
     if (!saved) {
@@ -843,6 +844,10 @@ channel?.addEventListener('message', async () => {
       await renderConversation();
     }
   } catch (error) {
+    if (state.store.kind === 'vault' && !state.store.vault.isUnlocked()) {
+      resetWorkspace();
+      await vaultController.startup();
+    }
     report(errorText(error), true);
   }
 });
@@ -979,9 +984,27 @@ $('curtain-dialog').addEventListener('close', () => {
   renderConversation().catch((error) => report(errorText(error), true));
 });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && preferences.hideOnLeave) hideWorkspace();
+  if (
+    document.hidden &&
+    (preferences.hideOnLeave || (state.store?.kind === 'vault' && state.store.vault.isUnlocked()))
+  )
+    hideWorkspace();
 });
 
+const vaultController = setupVault({
+  $,
+  getStore: () => state.store,
+  resetWorkspace,
+  openDialog,
+  report,
+  announce: announceChange,
+  stopCamera: stopQrCamera,
+  activate: async () => {
+    state.identity = await state.store.identity();
+    if (state.identity) await activateIdentity();
+  },
+});
+const pwaController = setupPwa({ $, openDialog });
 setupDemo({ $, report, openDialog });
 setSidebar(false);
 updateMessageSize();
@@ -1003,6 +1026,8 @@ $('language-choice').addEventListener('change', async (event) => {
   applyPreferences();
   updateMessageSize();
   qrController.refreshLanguage();
+  vaultController.refreshLanguage();
+  pwaController.refreshLanguage();
   for (const element of document.querySelectorAll('.status[data-message]')) {
     element.textContent = t(element.dataset.message);
   }

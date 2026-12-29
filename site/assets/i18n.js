@@ -54,7 +54,7 @@ export function setLanguage(code, persist = true) {
     document.documentElement.lang = language;
     document.documentElement.dir = ['fa', 'ar'].includes(language) ? 'rtl' : 'ltr';
     applyLanguage();
-    document.title = t('Sealed — Your words. Only theirs.');
+    document.title = t('Sealed: End-to-End SMS Messages | Offline Encrypted Messenger');
     document.getElementById('language-choice').value = language;
   }
   if (persist) {

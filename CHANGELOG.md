@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.2.0 — 2026-12-29 (unreleased)
+
+### Added
+
+- Password-protected local vaults, 24-word BIP39 identity recovery, explicit lock, one-minute background auto-lock, and password changes/recovery.
+- Encrypted JSON backup export, password/word restoration, and same-identity merge without duplicate messages. Contacts and chat metadata are encrypted with the new vault.
+- Installable offline PWA with complete release precaching, all-language offline access, install guidance, persistent-storage request, Android maskable icons, and iPhone/iPad startup artwork.
+- Updated search/social title: **Sealed: End-to-End SMS Messages**.
+- Translated new flows in all seven languages and functional/browser tests for QR, recovery, backups, locking, and concurrency.
+
+### Fixed
+
+- Mobile/native `BarcodeDetector.detect()` failures fall back to locally bundled jsQR for camera frames and QR images. A browser image-element fallback handles failed bitmap decoding.
+
+### Compatibility and privacy
+
+- Existing non-exportable identities and histories are preserved in the legacy workspace. New protected identities have different public keys; no old identity is silently replaced or falsely claimed to be recoverable/password-protected.
+- Existing message envelope versions, public keys, and transport dictionaries are unchanged.
+- Recovery words restore an identity; an encrypted file is also needed to restore saved conversations. No remote recovery or cloud sync is introduced.
+- Installation and persistent storage remain subject to browser/platform support. Physical Android/iOS hardware checks are still recommended before release.
+
 ## 1.1.0 — 2026-12-29
 
 ### Added

@@ -351,4 +351,118 @@ export default {
     'تعذر إكمال العملية. راجع الإدخال وأعد المحاولة.',
   'This browser cannot use AES-192-GCM. Ask your contact to use another profile.':
     'هذا المتصفح لا يدعم AES-192-GCM. اطلب من جهة اتصالك استخدام نمط آخر.',
+  'Sealed: End-to-End SMS Messages | Offline Encrypted Messenger':
+    'Sealed: رسائل SMS مشفرة من طرف إلى طرف | مراسلة دون اتصال',
+  '24 recovery words': '24 كلمة استرداد',
+  'Change password': 'تغيير كلمة المرور',
+  Close: 'إغلاق',
+  'Confirm new password': 'تأكيد كلمة المرور الجديدة',
+  'Create a protected space': 'إنشاء مساحة محمية',
+  'Create a recoverable identity': 'إنشاء هوية قابلة للاسترداد',
+  'Current password': 'كلمة المرور الحالية',
+  'Desktop & other browsers': 'الكمبيوتر والمتصفحات الأخرى',
+  'Download encrypted backup': 'تنزيل نسخة احتياطية مشفرة',
+  'Encrypted backup file (optional)': 'ملف النسخة الاحتياطية المشفرة (اختياري)',
+  'Backup password (if not using recovery words)':
+    'كلمة مرور النسخة الاحتياطية (إن لم تستخدم كلمات الاسترداد)',
+  'Forgot password? Use recovery words': 'نسيت كلمة المرور؟ استخدم كلمات الاسترداد',
+  'Import encrypted backup': 'استيراد نسخة احتياطية مشفرة',
+  'Install Sealed': 'تثبيت Sealed',
+  'Install app': 'تثبيت التطبيق',
+  'Lock now': 'القفل الآن',
+  'New password': 'كلمة مرور جديدة',
+  'ON YOUR DEVICE': 'على جهازك',
+  'Open older workspace': 'فتح مساحة العمل القديمة',
+  'Open protected space': 'فتح المساحة المحمية',
+  Password: 'كلمة المرور',
+  'Preparing offline access…': 'جارٍ تجهيز الوصول دون اتصال…',
+  'Ready offline': 'جاهز للعمل دون اتصال',
+  'Recover access': 'استعادة الوصول',
+  'Recovery words': 'كلمات الاسترداد',
+  'Request persistent storage': 'طلب تخزين دائم',
+  Restore: 'استعادة',
+  'Restore a private space': 'استعادة مساحة خاصة',
+  'Restore with words or backup': 'الاستعادة بالكلمات أو نسخة احتياطية',
+  'Save my private space': 'حفظ مساحتي الخاصة',
+  'Save password': 'حفظ كلمة المرور',
+  'Sealed, anywhere.': 'Sealed، أينما كنت.',
+  'Storage & recovery': 'التخزين والاسترداد',
+  Unlock: 'فتح القفل',
+  'Unlock your private space': 'افتح قفل مساحتك الخاصة',
+  'Unlock your private space first.': 'افتح قفل مساحتك الخاصة أولاً.',
+  'Word 20': 'الكلمة 20',
+  'Word 4': 'الكلمة 4',
+  Android: 'أندرويد',
+  'iPhone & iPad': 'آيفون وآيباد',
+  'The passwords do not match.': 'كلمتا المرور غير متطابقتين.',
+  'Enter all 24 recovery words in the original order.':
+    'أدخل كلمات الاسترداد الـ24 بالترتيب الأصلي.',
+  'Choose a valid Sealed encrypted backup file under 32 MB.':
+    'اختر ملف نسخة احتياطية مشفرة صالحاً من Sealed بحجم أقل من 32 ميغابايت.',
+  'The password or recovery words are incorrect, or this backup is damaged.':
+    'كلمة المرور أو كلمات الاسترداد غير صحيحة، أو النسخة الاحتياطية تالفة.',
+  'Use a password of at least 12 characters. A long, unique passphrase is best.':
+    'استخدم كلمة مرور من 12 محرفاً على الأقل. يُفضّل اختيار عبارة طويلة وفريدة.',
+  'Write down the words, then confirm word 4 and word 20.': 'دوّن الكلمات، ثم أكّد الكلمتين 4 و20.',
+  'I wrote down my recovery words and will keep them private.':
+    'دوّنت كلمات الاسترداد وسأحتفظ بها سراً.',
+  'Use only the recovery words from this app. They are never uploaded.':
+    'استخدم فقط كلمات الاسترداد من هذا التطبيق. لا تُرفع إلى الإنترنت أبداً.',
+  'Your protected space is ready. Keep your recovery words safe.':
+    'مساحتك المحمية جاهزة. احتفظ بكلمات الاسترداد في مكان آمن.',
+  'Backup merged. Existing conversations were kept.':
+    'تم دمج النسخة الاحتياطية مع الاحتفاظ بالمحادثات الحالية.',
+  'Password changed. Older backup files keep their original password.':
+    'تم تغيير كلمة المرور. تحتفظ ملفات النسخ الاحتياطية القديمة بكلمة مرورها الأصلية.',
+  'Encrypted backup downloaded. Store it separately from your recovery words.':
+    'تم تنزيل النسخة الاحتياطية المشفرة. احفظها منفصلة عن كلمات الاسترداد.',
+  'A private space already exists. Unlock it before importing a backup.':
+    'توجد مساحة خاصة بالفعل. افتح قفلها قبل استيراد نسخة احتياطية.',
+  'This backup belongs to a different identity. Use a separate browser profile to restore it.':
+    'تخص هذه النسخة هوية أخرى. استخدم ملفاً شخصياً منفصلاً في المتصفح لاستعادتها.',
+  'Offline setup failed. Reconnect and reload to try again.':
+    'تعذّر تجهيز العمل دون اتصال. أعد الاتصال وحمّل الصفحة مجدداً.',
+  'Sealed is running as an installed app.': 'يعمل Sealed كتطبيق مثبّت.',
+  'Install Sealed for a private space on your home screen.':
+    'ثبّت Sealed لتصل إلى مساحتك الخاصة من الشاشة الرئيسية.',
+  'Persistent storage granted. Keep an encrypted backup too.':
+    'تم السماح بالتخزين الدائم. احتفظ أيضاً بنسخة احتياطية مشفرة.',
+  'The browser controls storage persistence. Keep an encrypted backup.':
+    'يتحكم المتصفح في دوام التخزين. احتفظ بنسخة احتياطية مشفرة.',
+  'No account. A local password, 24 recovery words, and your own private space.':
+    'بلا حساب. كلمة مرور محلية و24 كلمة استرداد ومساحة خاصة بك.',
+  'An update is ready. Save your work, then close every Sealed tab and app window and reopen.':
+    'يتوفر تحديث. احفظ عملك، ثم أغلق كل علامات تبويب Sealed ونوافذه وأعد فتحه.',
+  'Browsers can clear local data. Keep recovery words and an encrypted backup. Some devices keep installed-app data separate from browser tabs; restore your backup there if needed.':
+    'قد يمحو المتصفح البيانات المحلية. احتفظ بكلمات الاسترداد ونسخة احتياطية مشفرة. تفصل بعض الأجهزة بيانات التطبيق المثبّت عن علامات تبويب المتصفح؛ استعد نسختك هناك عند الحاجة.',
+  'In Chrome, use Install app or Add to Home screen from the browser menu. Other browsers may offer a similar option.':
+    'من قائمة Chrome، اختر تثبيت التطبيق أو الإضافة إلى الشاشة الرئيسية. قد توفر متصفحات أخرى خياراً مشابهاً.',
+  'New private spaces use a password and recovery words. Download encrypted backups from Storage & recovery before clearing browser data.':
+    'تستخدم المساحات الخاصة الجديدة كلمة مرور وكلمات استرداد. نزّل نسخة احتياطية مشفرة من التخزين والاسترداد قبل مسح بيانات المتصفح.',
+  'Older keys stay in their original workspace. They cannot be exported or protected by this new password. Creating a protected space makes a different public key; share that new key with your contacts.':
+    'تبقى المفاتيح القديمة في مساحتها الأصلية. لا يمكن تصديرها أو حمايتها بكلمة المرور الجديدة. إنشاء مساحة محمية يولّد مفتاحاً عاماً مختلفاً؛ شاركه مع جهات اتصالك.',
+  'Open in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if offered.':
+    'افتح في Safari، واضغط على مشاركة، ثم إضافة إلى الشاشة الرئيسية. فعّل الفتح كتطبيق ويب إذا ظهر الخيار.',
+  'QR scanning stays on your device. A bundled offline decoder handles images and camera frames when native scanning fails. Camera access is optional and stops when the scanner closes.':
+    'يبقى مسح QR على جهازك. يقرأ مفكك رموز مدمج يعمل دون اتصال الصور وإطارات الكاميرا عند فشل المسح الأصلي. الوصول إلى الكاميرا اختياري ويتوقف عند إغلاق الماسح.',
+  'Recovery words can unlock your backups. Losing both your password and recovery words means losing access. Clearing browser data also removes conversations unless you saved a backup.':
+    'يمكن لكلمات الاسترداد فتح نسخك الاحتياطية. فقدان كلمة المرور والكلمات معاً يعني فقدان الوصول. يؤدي مسح بيانات المتصفح أيضاً إلى حذف المحادثات ما لم تحفظ نسخة احتياطية.',
+  'Sealed is unaudited and has no forward secrecy or cloud sync. Recovery words restore new identities. Anyone with your words, or access to your unlocked app, can read your messages.':
+    'لم يخضع Sealed لتدقيق أمني، ولا يوفر سرية مستقبلية أو مزامنة سحابية. تستعيد كلمات الاسترداد الهويات الجديدة. يستطيع من يملك كلماتك أو يصل إلى التطبيق المفتوح قراءة رسائلك.',
+  'The words restore your identity. To restore conversations and contacts, keep an encrypted backup file too.':
+    'تستعيد الكلمات هويتك. لاستعادة المحادثات وجهات الاتصال، احتفظ أيضاً بملف نسخة احتياطية مشفرة.',
+  'Use Storage & recovery to lock your protected space, change its password, or save an encrypted backup. Older workspaces keep their original, non-recoverable keys.':
+    'استخدم التخزين والاسترداد لقفل المساحة المحمية أو تغيير كلمة المرور أو حفظ نسخة احتياطية مشفرة. تحتفظ المساحات القديمة بمفاتيحها الأصلية غير القابلة للاسترداد.',
+  'Use the install icon or app option in your browser menu. If installation is unavailable, bookmark this page; offline access still works in supported browsers.':
+    'استخدم رمز التثبيت أو خيار التطبيق في قائمة المتصفح. إذا لم يتوفر التثبيت، أضف الصفحة إلى المفضلة؛ يظل الوصول دون اتصال متاحاً في المتصفحات المدعومة.',
+  'Wait for “Ready offline” before disconnecting. All languages, QR scanning, and messaging then work without internet. Installation does not send SMS for you.':
+    'انتظر ظهور «جاهز للعمل دون اتصال» قبل قطع الإنترنت. بعدها تعمل جميع اللغات ومسح QR والمراسلة دون إنترنت. تثبيت التطبيق لا يرسل رسائل SMS نيابةً عنك.',
+  'Write these 24 words on paper, in order. They are your private key. Never send them to anyone or use an existing cryptocurrency wallet phrase.':
+    'اكتب هذه الكلمات الـ24 على ورقة بالترتيب. إنها مفتاحك الخاص. لا ترسلها لأحد، ولا تستخدم عبارة محفظة عملات رقمية موجودة.',
+  'You can restore an encrypted file with its password or your 24 words. Without a file, words restore the identity with an empty conversation list.':
+    'يمكنك استعادة ملف مشفر بكلمة مروره أو كلماتك الـ24. دون ملف، تستعيد الكلمات الهوية مع قائمة محادثات فارغة.',
+  'Your keys, contacts, and chat history are encrypted at rest. Lock now when sharing your device. Sealed locks after one minute in the background; the privacy curtain hides messages immediately.':
+    'تُشفّر مفاتيحك وجهات اتصالك وسجل محادثاتك عند التخزين. اقفل التطبيق عند مشاركة جهازك. يُقفل Sealed بعد دقيقة في الخلفية؛ وتخفي ستارة الخصوصية الرسائل فوراً.',
+  'A public key to share. A private key under your control.':
+    'مفتاح عام للمشاركة ومفتاح خاص تحت سيطرتك.',
 };

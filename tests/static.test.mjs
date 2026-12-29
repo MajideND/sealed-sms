@@ -9,9 +9,13 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const html = await readFile(new URL('../site/index.html', import.meta.url), 'utf8');
 const script = (
   await Promise.all(
-    ['sms-tool.js', 'demo-controller.js', 'qr-controller.js'].map((file) =>
-      readFile(new URL(`../site/assets/${file}`, import.meta.url), 'utf8'),
-    ),
+    [
+      'sms-tool.js',
+      'demo-controller.js',
+      'qr-controller.js',
+      'vault-controller.js',
+      'pwa-controller.js',
+    ].map((file) => readFile(new URL(`../site/assets/${file}`, import.meta.url), 'utf8')),
   )
 ).join('\n');
 
@@ -41,7 +45,9 @@ test('message workspace has restrictive local-only policy and accurate privacy b
   assert.match(html, /no forward secrecy/);
   assert.match(html, /share an origin/);
   assert.match(html, /not a password lock/);
-  assert.match(html, /Clearing site data removes them permanently/);
+  assert.match(html, /Recovery words restore new identities/);
+  assert.match(html, /manifest-src 'self'/);
+  assert.match(html, /worker-src 'self'/);
 });
 
 test('build emits only static assets and supports a GitHub Pages project subdirectory', async () => {
