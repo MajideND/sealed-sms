@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, access } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import path from 'node:path';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const html = await readFile(new URL('../site/index.html', import.meta.url), 'utf8');
+const script = await readFile(new URL('../site/assets/sms-tool.js', import.meta.url), 'utf8');
+
+test('all controller elements exist once and static assets resolve below a Pages project path', async () => {
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(new Set(ids).size, ids.length, 'Duplicate HTML ids');
+  for (const [, id] of script.matchAll(/\$\('([^']+)'\)/g)) assert.ok(ids.includes(id), `Missing #${id}`);
+  for (const [, link] of html.matchAll(/(?:src|href)="(\.\/assets\/[^"]+)"/g)) {
+    await access(path.join(root, 'site', link));
+    assert.ok(new URL(link, 'https://someone.github.io/a-different-project/').pathname.startsWith('/a-different-project/assets/'));
+  }
+  assert.doesNotMatch(html, /(?:src|href)="\/assets\//);
+  assert.doesNotMatch(html, /<script[^>]+src="https?:/);
+  assert.doesNotMatch(html, /<link[^>]+href="https?:/);
+});
+
+test('message workspace has restrictive local-only policy and accurate privacy boundaries', () => {
+  assert.match(html, /connect-src 'none'/);
+  assert.match(html, /form-action 'none'/);
+  assert.match(html, /script-src 'self'/);
+  assert.doesNotMatch(html, /unsafe-inline|unsafe-eval|\bonclick=/);
+  assert.match(html, /no forward secrecy/);
+  assert.match(html, /share an origin/);
+  assert.match(html, /not a password lock/);
+  assert.match(html, /Clearing site data removes them permanently/);
+});
+
+test('build emits only static assets and supports a GitHub Pages project subdirectory', async () => {
+  const result = spawnSync(process.execPath, ['scripts/build.mjs'], { cwd: root, encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(await readFile(path.join(root, 'dist/index.html'), 'utf8'), html);
+  await access(path.join(root, 'dist/.nojekyll'));
+  await assert.rejects(access(path.join(root, 'dist/.github')));
+  await assert.rejects(access(path.join(root, 'dist/tests')));
+  await assert.rejects(access(path.join(root, 'dist/README.md')));
+});
