@@ -12,6 +12,8 @@
 
 ### Changed
 
+- Content-versioned deployment assets prevent browsers from mixing old scripts with a new interface.
+
 - New preferences require verification of the contact's shared code before encrypting. Existing saved preferences are preserved.
 - Export actions derive their content from the encrypted envelope rather than a displayed textarea. Overlong SMS links fall back to copying ciphertext.
 - QR scanning and the temporary demo have separate controllers. Application code and HTML are formatted for review.

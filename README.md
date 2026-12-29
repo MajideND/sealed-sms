@@ -72,7 +72,7 @@ node scripts/build.mjs
 node scripts/serve.mjs --dist
 ```
 
-The build copies only `site/` into `dist/` and adds `.nojekyll`. Tests, contributor documentation, tooling, and repository configuration are not published as app files. The browser storage integration test is opt-in and uses an isolated test database:
+The build copies only `site/` into `dist/` and adds `.nojekyll`. A content-versioned asset directory prevents cached scripts from mixing between releases while preserving the browser storage namespace. Tests, contributor documentation, tooling, and repository configuration are not published as app files. The browser storage integration test is opt-in and uses an isolated test database:
 
 ```sh
 node scripts/serve.mjs --storage-test

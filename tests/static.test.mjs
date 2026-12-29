@@ -50,7 +50,23 @@ test('build emits only static assets and supports a GitHub Pages project subdire
     encoding: 'utf8',
   });
   assert.equal(result.status, 0, result.stderr);
-  assert.equal(await readFile(path.join(root, 'dist/index.html'), 'utf8'), html);
+  const built = await readFile(path.join(root, 'dist/index.html'), 'utf8');
+  const assetDirectory = built.match(/\.\/(assets-[a-f0-9]{16})\//)?.[1];
+  assert.ok(assetDirectory, 'Built assets need a content-versioned directory');
+  assert.equal(built.replaceAll(`./${assetDirectory}/`, './assets/'), html);
+  for (const file of [
+    'sms-tool.js',
+    'sms-crypto.js',
+    'locales/fa.js',
+    'vendor/noble-ciphers/chacha.js',
+  ]) {
+    await access(path.join(root, 'dist', assetDirectory, file));
+  }
+  assert.equal(
+    new URL('../', `https://someone.github.io/sealed-sms/${assetDirectory}/sms-store.js`).pathname,
+    '/sealed-sms/',
+  );
+  await assert.rejects(access(path.join(root, 'dist/assets')));
   await access(path.join(root, 'dist/.nojekyll'));
   await assert.rejects(access(path.join(root, 'dist/.github')));
   await assert.rejects(access(path.join(root, 'dist/tests')));
