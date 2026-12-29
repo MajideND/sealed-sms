@@ -1,0 +1,66 @@
+# Sealed: contributor and AI working agreement
+
+Applies to this standalone repository, including scripts, tests, documentation, and GitHub Pages deployment. Do not change the separate majid.at application while working here.
+
+## Confirm, document, review, then publish
+
+1. **Confirm scope first.** A clear user request authorizes implementation within that scope; restate the intended changes before starting. Clarify material ambiguity before dependent work. Do not repeatedly ask for routine, reversible implementation choices already authorized.
+2. Inspect the current branch, working tree, sibling modules, tests, and this guide. Preserve unrelated work. Use a `codex/` branch for agent changes.
+3. Implement a coherent, reviewable change. Keep behavior and privacy claims accurate. Never use real private keys, contact data, phone numbers, or messages as test fixtures.
+4. **Update README.md and CHANGELOG.md before committing or publishing behavior changes.** Update this guide if the workflow or architecture changes. Document compatibility, migrations, privacy boundaries, and new dependencies. Keep the live demo and public repository links prominent in the README.
+5. Run relevant functional tests and the build. For UI changes, check mobile, keyboard navigation, dialogs, both text directions, and all affected languages. For storage changes, run the isolated browser storage test. State what could not be verified.
+6. Present the concrete changes, preview address, test results, and remaining limitations for review. A local commit on the feature branch is allowed after documentation and checks; it does not authorize publishing.
+7. **Obtain explicit user confirmation before any new push, merge to main, release, or deployment.** Approval for an earlier release does not authorize a later one. Do not push merely to make a review possible: share the local preview or diff first. A push to `main` publishes through GitHub Actions.
+8. After approval, publish only the reviewed changes, monitor CI/Pages to completion, and verify the actual live page and its assets. Report the verified commit and live URL. Never describe a local preview as the published version.
+
+## Structure and code quality
+
+- Keep JavaScript as native ES modules. No framework, bundler, dependency manager, or backend is needed at runtime.
+- Separate cryptographic protocol operations, browser storage, contact privacy, sharing, translation, and feature controllers. Keep UI orchestration out of pure helpers. Reuse existing modules before introducing new ones.
+- Use descriptive names, explicit state ownership, small functions, and early validation. Prefer `const`, use `let` only for reassignment, and avoid implicit globals. Prefer braces for new control flow. Handle asynchronous failures and release cameras, timers, object URLs, and database handles.
+- Format authored JS, HTML, CSS, JSON, and Markdown consistently. Do not reformat or modify vendored implementations. Explain non-obvious intent in comments; do not narrate obvious code.
+- Use semantic HTML, real buttons, labelled inputs, native dialogs, appropriate live regions, keyboard support, and visible focus indicators. Use `textContent` for user content; never render it as HTML. No inline event handlers, `eval`, or executable string construction.
+- Use responsive CSS, logical directions, reduced-motion support, and system fonts. Check long translated text at narrow widths. Keep keys, fingerprints, and compact ciphertext left-to-right even in RTL interfaces.
+- Add packages only when an established platform API cannot meet the need. Pin and verify a new vendor version, archive integrity, license, and provenance. Explain the dependency in the review. No runtime CDN or remote executable assets. QR decoding must remain native-browser-only unless the user approves a change.
+
+## Privacy and protocol invariants
+
+- Use Web Crypto and the bundled, established library APIs. Do not invent cryptographic primitives or add unauthenticated encryption modes. No claims that more choices automatically mean more security.
+- Preserve v1/v2 envelope bytes and derivation contexts, MJP1 public keys, and the English/Persian transport dictionaries. New profiles need explicit versions, compatibility documentation, capability handling, and functional interoperability tests.
+- Preserve the existing database namespace. Migrate local data without replacing identities, losing history, or silently overwriting concurrent changes. Keep private and contact-storage keys non-exportable. Persist ciphertext, not message plaintext.
+- Export from validated encrypted envelopes, not editable fields or message drafts. SMS links must validate the international recipient and include only ciphertext. Never truncate ciphertext or send automatically. Keep clipboard and sharing actions tied to user interaction.
+- Keep `connect-src 'none'` and no analytics, fingerprinting, remote translation, or cloud APIs. Android detection uses only basic local platform hints. Cameras require a user action and stop on close/hide/timeout.
+- Clearly distinguish encrypted message contents from public keys, routing numbers, normal hosting requests, and local metadata. Contact encryption is not a password lock or protection against same-origin scripts. Do not promise anonymity, forward secrecy, recovery, secure deletion, or an audit.
+- Never commit credentials, private data, browser storage dumps, secret-bearing URLs, or generated test identities. Use synthetic fixtures; keep tests outside `site/`.
+
+## Languages
+
+- Maintain all seven catalogs: `en`, `fa`, `fr`, `ar`, `tr`, `es`, `ru`. English source phrases are stable message keys.
+- Translate the entire user-facing flow: labels, ARIA text, help, statuses, validation, and confirmation dialogs. Preserve placeholders and technical algorithm names. Avoid assembling translated sentences from fragments.
+- Persian and Arabic use RTL. Do not translate names, user messages, public keys, verification values, or encoded transport words. Preserve drafts when switching language. Use locale-aware numbers and dates.
+- Tests enforce catalog and placeholder completeness; visual inspection is still required. Do not claim native-speaker review unless it occurred.
+
+## Checks and commits
+
+```sh
+node --test tests/*.test.mjs
+node scripts/build.mjs
+node scripts/serve.mjs --storage-test
+```
+
+Open `/__sealed_storage_test__/` on the local server for isolated IndexedDB migration and concurrency checks. This route is opt-in and not published. Test only functional correctness and interoperability; tests are not a security audit.
+
+Use small, meaningful commits with an imperative subject, for example:
+
+- `feat(privacy): encrypt saved contact details`
+- `feat(i18n): add seven-language interface`
+- `fix(sharing): reject oversized SMS drafts`
+- `docs: explain local storage and publishing workflow`
+
+Stage specific paths, inspect the staged diff, and keep unrelated changes out. Avoid messages such as “update”, “fix stuff”, or unverified claims. Do not rewrite published history or force-push without explicit authorization.
+
+## Project addresses
+
+- Live app: https://majidend.github.io/sealed-sms/
+- Repository: https://github.com/MajideND/sealed-sms
+- Local default: http://127.0.0.1:4178/sealed-sms/

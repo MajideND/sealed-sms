@@ -1,0 +1,363 @@
+export default {
+  'Skip to workspace': 'Skip to workspace',
+  'Contacts and identity': 'Contacts and identity',
+  'Sealed home': 'Sealed home',
+  'YOUR PRIVATE SPACE': 'YOUR PRIVATE SPACE',
+  'Small app.': 'Small app.',
+  'Personal conversations.': 'Personal conversations.',
+  'No account. No inbox server.': 'No account. No inbox server.',
+  'Just you and your keys.': 'Just you and your keys.',
+  'Browser only': 'Browser only',
+  '7 languages': '7 languages',
+  ME: 'ME',
+  'My public key': 'My public key',
+  Conversations: 'Conversations',
+  'Add a contact': 'Add a contact',
+  'Find a contact': 'Find a contact',
+  'Saved contacts': 'Saved contacts',
+  'Your people will appear here. Add a public key to start a conversation.':
+    'Your people will appear here. Add a public key to start a conversation.',
+  'No matching contacts.': 'No matching contacts.',
+  'How Sealed works': 'How Sealed works',
+  Settings: 'Settings',
+  'Saved on this browser': 'Saved on this browser',
+  'Made by Majid Jalilian': 'Made by Majid Jalilian',
+  'Open contacts': 'Open contacts',
+  'A little space for private words': 'A little space for private words',
+  'On your device': 'On your device',
+  'Hide chat': 'Hide chat',
+  Language: 'Language',
+  'Color theme': 'Color theme',
+  'Auto theme': 'Auto theme',
+  Light: 'Light',
+  Dark: 'Dark',
+  'PRIVATE BY DESIGN. PERSONAL BY NATURE.': 'PRIVATE BY DESIGN. PERSONAL BY NATURE.',
+  'Your words.': 'Your words.',
+  'Only theirs.': 'Only theirs.',
+  'Encrypt a message for your contact. Copy it, send it yourself, and open their reply here.':
+    'Encrypt a message for your contact. Copy it, send it yourself, and open their reply here.',
+  'Create my private space': 'Create my private space',
+  'Try a local demo': 'Try a local demo',
+  'Ready in a moment. No email, password, or phone number.':
+    'Ready in a moment. No email, password, or phone number.',
+  You: 'You',
+  'Your person': 'Your person',
+  'A message. A pair of keys. No middleman.': 'A message. A pair of keys. No middleman.',
+  'THE SIMPLE VERSION': 'THE SIMPLE VERSION',
+  'Make your keys': 'Make your keys',
+  'A public key to share. A private key that stays in your browser.':
+    'A public key to share. A private key that stays in your browser.',
+  'Find your person': 'Find your person',
+  'Swap public keys by text or QR. Compare your shared code.':
+    'Swap public keys by text or QR. Compare your shared code.',
+  'Seal. Copy. Send.': 'Seal. Copy. Send.',
+  'Send the encrypted text yourself. Paste a reply here to open it.':
+    'Send the encrypted text yourself. Paste a reply here to open it.',
+  'Your browser is the home.': 'Your browser is the home.',
+  'Keys and encrypted data stay in this browser. Clearing site data removes them permanently. No password or recovery.':
+    'Keys and encrypted data stay in this browser. Clearing site data removes them permanently. No password or recovery.',
+  'Read the privacy details': 'Read the privacy details',
+  'Encrypted message workspace': 'Encrypted message workspace',
+  'YOU’VE GOT YOUR HALF': 'YOU’VE GOT YOUR HALF',
+  'Good conversations': 'Good conversations',
+  'start with a key.': 'start with a key.',
+  'Send your public key to someone you trust. Add theirs here, compare the code, and you’re ready.':
+    'Send your public key to someone you trust. Add theirs here, compare the code, and you’re ready.',
+  'Add their public key': 'Add their public key',
+  'Share mine': 'Share mine',
+  '✓ Your keys are ready': '✓ Your keys are ready',
+  'Next: exchange public keys': 'Next: exchange public keys',
+  'Conversation options': 'Conversation options',
+  'Edit contact': 'Edit contact',
+  'View public keys': 'View public keys',
+  'Clear this history': 'Clear this history',
+  'Remove contact': 'Remove contact',
+  'Local conversation': 'Local conversation',
+  'Message action': 'Message action',
+  'Write a message': 'Write a message',
+  'Open a received message': 'Open a received message',
+  'Your message': 'Your message',
+  'A few words, just between you two…': 'A few words, just between you two…',
+  'Seal message': 'Seal message',
+  'Received encrypted message': 'Received encrypted message',
+  'Paste the whole encrypted message. Compact text, English words, or Persian words all work.':
+    'Paste the whole encrypted message. Compact text, English words, or Persian words all work.',
+  'Paste from clipboard': 'Paste from clipboard',
+  'Open message': 'Open message',
+  'Messages are saved here, not delivered. Copy the sealed text to send it yourself.':
+    'Messages are saved here, not delivered. Copy the sealed text to send it yourself.',
+  'NO ACCOUNTS. NO MESSAGE SERVER.': 'NO ACCOUNTS. NO MESSAGE SERVER.',
+  'Privacy & how it works': 'Privacy & how it works',
+  'Close contacts': 'Close contacts',
+  'SEALED ON YOUR DEVICE': 'SEALED ON YOUR DEVICE',
+  'Ready to pass along.': 'Ready to pass along.',
+  'Close encrypted message': 'Close encrypted message',
+  'How would you like to share it?': 'How would you like to share it?',
+  'Compact text · shortest for SMS': 'Compact text · shortest for SMS',
+  'English word pairs': 'English word pairs',
+  'Persian word pairs': 'Persian word pairs',
+  'Same encrypted message, different format. Word pairs are longer, not stronger.':
+    'Same encrypted message, different format. Word pairs are longer, not stronger.',
+  'Encrypted message': 'Encrypted message',
+  'Copy sealed message': 'Copy sealed message',
+  'Share…': 'Share…',
+  'Save text file': 'Save text file',
+  'Open SMS app': 'Open SMS app',
+  'Only ciphertext goes into the SMS draft. Review and send it yourself. Your SMS app and carrier see the recipient number.':
+    'Only ciphertext goes into the SMS draft. Review and send it yourself. Your SMS app and carrier see the recipient number.',
+  'SMS segment counts are estimates. Your carrier may bill differently.':
+    'SMS segment counts are estimates. Your carrier may bill differently.',
+  'YOUR HALF OF THE CONVERSATION': 'YOUR HALF OF THE CONVERSATION',
+  'Safe to share.': 'Safe to share.',
+  'Close public key': 'Close public key',
+  'Share this public key with your contact and ask for theirs. Your private key is never included.':
+    'Share this public key with your contact and ask for theirs. Your private key is never included.',
+  'QR code containing only your public key': 'QR code containing only your public key',
+  'Your public key': 'Your public key',
+  'Copy public key': 'Copy public key',
+  'Save QR image': 'Save QR image',
+  'Public-key fingerprint': 'Public-key fingerprint',
+  'MAKE THE CONNECTION': 'MAKE THE CONNECTION',
+  'Add your person.': 'Add your person.',
+  'Close add contact': 'Close add contact',
+  'Paste or scan their public key. Names are saved only in your local contacts.':
+    'Paste or scan their public key. Names are saved only in your local contacts.',
+  'Scan with camera': 'Scan with camera',
+  'Choose QR image': 'Choose QR image',
+  'Camera preview for public-key QR': 'Camera preview for public-key QR',
+  'Point at one public-key QR.': 'Point at one public-key QR.',
+  'Stop camera': 'Stop camera',
+  'What should we call them?': 'What should we call them?',
+  'e.g. Sara': 'e.g. Sara',
+  'Phone number (optional)': 'Phone number (optional)',
+  'Stored encrypted in this browser. Used only when you open the SMS app.':
+    'Stored encrypted in this browser. Used only when you open the SMS app.',
+  'Their public key': 'Their public key',
+  'Add contact & open chat': 'Add contact & open chat',
+  'SAME CODE, BOTH SIDES': 'SAME CODE, BOTH SIDES',
+  'Know it’s really them.': 'Know it’s really them.',
+  'Close verification': 'Close verification',
+  'Compare the entire code in person or on a trusted call. Both codes must match. A name alone proves nothing.':
+    'Compare the entire code in person or on a trusted call. Both codes must match. A name alone proves nothing.',
+  'Copy verification code': 'Copy verification code',
+  'View both public keys': 'View both public keys',
+  'We compared every group through a trusted channel.':
+    'We compared every group through a trusted channel.',
+  'Mark connection as verified': 'Mark connection as verified',
+  'MAKE YOURSELF AT HOME': 'MAKE YOURSELF AT HOME',
+  'Your preferences.': 'Your preferences.',
+  'Close settings': 'Close settings',
+  Messages: 'Messages',
+  'Encryption profile': 'Encryption profile',
+  'AES-256-GCM · default': 'AES-256-GCM · default',
+  'All profiles authenticate messages. Both people need an updated app for new profiles. Unsupported options are disabled.':
+    'All profiles authenticate messages. Both people need an updated app for new profiles. Unsupported options are disabled.',
+  'Preferred sharing format': 'Preferred sharing format',
+  'Compact text · shortest': 'Compact text · shortest',
+  'Require verified contacts': 'Require verified contacts',
+  'Compare the shared code before creating messages.':
+    'Compare the shared code before creating messages.',
+  'Your workspace': 'Your workspace',
+  'Show timestamps': 'Show timestamps',
+  'Times refer to when messages were added here.': 'Times refer to when messages were added here.',
+  'Compact conversation': 'Compact conversation',
+  'Less space between message bubbles.': 'Less space between message bubbles.',
+  'Enter to seal': 'Enter to seal',
+  'Shift + Enter adds a line.': 'Shift + Enter adds a line.',
+  'Hide chat when leaving this tab': 'Hide chat when leaving this tab',
+  'A privacy curtain, not a password lock.': 'A privacy curtain, not a password lock.',
+  'Save settings': 'Save settings',
+  'Use defaults': 'Use defaults',
+  'Browser storage': 'Browser storage',
+  'Private keys cannot be exported by this tool. Clearing this site’s data makes old messages unreadable. There is no recovery service or cloud backup.':
+    'Private keys cannot be exported by this tool. Clearing this site’s data makes old messages unreadable. There is no recovery service or cloud backup.',
+  'Ask browser to retain storage': 'Ask browser to retain storage',
+  'Clear all local data…': 'Clear all local data…',
+  'A QUICK FIELD GUIDE': 'A QUICK FIELD GUIDE',
+  'Private words, explained.': 'Private words, explained.',
+  'Close guide': 'Close guide',
+  'Two people. Two browsers.': 'Two people. Two browsers.',
+  'Each person creates an identity and adds the other’s public key. Compare the verification code over a trusted channel. Write a message, seal it, and copy the result into SMS or any messenger. The other person pastes it into their matching conversation.':
+    'Each person creates an identity and adds the other’s public key. Compare the verification code over a trusted channel. Write a message, seal it, and copy the result into SMS or any messenger. The other person pastes it into their matching conversation.',
+  'What stays here': 'What stays here',
+  'Private keys stay in browser storage. Contact names and optional phone numbers are encrypted locally, as is message history. Messages are decrypted for display. Nothing is uploaded during message operations. There are no analytics or cloud APIs.':
+    'Private keys stay in browser storage. Contact names and optional phone numbers are encrypted locally, as is message history. Messages are decrypted for display. Nothing is uploaded during message operations. There are no analytics or cloud APIs.',
+  'What the host sees': 'What the host sees',
+  'Loading this static page requests its files from the host, which may log your IP and normal access details. SMS carriers and messaging apps still see who you contact and the encrypted text you send. Word formats are not a way to hide that you are using encryption.':
+    'Loading this static page requests its files from the host, which may log your IP and normal access details. SMS carriers and messaging apps still see who you contact and the encrypted text you send. Word formats are not a way to hide that you are using encryption.',
+  'Know the boundaries': 'Know the boundaries',
+  'Sealed is unaudited. It uses Web Crypto for ECDH, HKDF and AES-GCM, plus a pinned Noble library for authenticated ChaCha profiles. There is no forward secrecy, account recovery or device sync. Anyone using your unlocked browser may read your messages.':
+    'Sealed is unaudited. It uses Web Crypto for ECDH, HKDF and AES-GCM, plus a pinned Noble library for authenticated ChaCha profiles. There is no forward secrecy, account recovery or device sync. Anyone using your unlocked browser may read your messages.',
+  'Browser storage is tied to the site origin. Other code hosted on the same origin can access its storage. On GitHub Pages, project paths under the same username share an origin. The “Hide chat” curtain only hides the screen; it does not prevent someone using your browser from reopening it.':
+    'Browser storage is tied to the site origin. Other code hosted on the same origin can access its storage. On GitHub Pages, project paths under the same username share an origin. The “Hide chat” curtain only hides the screen; it does not prevent someone using your browser from reopening it.',
+  'Moving from Majid’s original tool?': 'Moving from Majid’s original tool?',
+  'Existing Sealed identities and messages are kept. Older apps can read the original AES-256-GCM and AES-128-GCM formats; new profiles require an updated app. Private keys cannot move between sites. Keep the original site data to read its old messages.':
+    'Existing Sealed identities and messages are kept. Older apps can read the original AES-256-GCM and AES-128-GCM formats; new profiles require an updated app. Private keys cannot move between sites. Keep the original site data to read its old messages.',
+  'Android SMS': 'Android SMS',
+  'We check only the browser’s platform hint to show an SMS shortcut on Android. No device fingerprint is collected. Save a contact’s international phone number, then open a sealed outgoing message to use the shortcut. It opens a draft; it never sends automatically.':
+    'We check only the browser’s platform hint to show an SMS shortcut on Android. No device fingerprint is collected. Save a contact’s international phone number, then open a sealed outgoing message to use the shortcut. It opens a draft; it never sends automatically.',
+  'QR scanning': 'QR scanning',
+  'QR generation works locally. Reading QR images or camera frames uses native browser support where available. If your browser doesn’t support it, paste the public key instead. Camera access is optional and stops when the scanner closes.':
+    'QR generation works locally. Reading QR images or camera frames uses native browser support where available. If your browser doesn’t support it, paste the public key instead. Camera access is optional and stops when the scanner closes.',
+  'A REAL ROUND TRIP, ON THIS DEVICE': 'A REAL ROUND TRIP, ON THIS DEVICE',
+  'Meet both sides.': 'Meet both sides.',
+  'Close demo': 'Close demo',
+  'Try the flow with two temporary identities. Nothing in this demo is saved to your contacts or history.':
+    'Try the flow with two temporary identities. Nothing in this demo is saved to your contacts or history.',
+  'You write': 'You write',
+  'Seal this demo message': 'Seal this demo message',
+  'The messaging app carries': 'The messaging app carries',
+  'Open with the other identity': 'Open with the other identity',
+  'YOUR PERSON READS': 'YOUR PERSON READS',
+  '✓ Opened with the receiving private key': '✓ Opened with the receiving private key',
+  'A little breathing room.': 'A little breathing room.',
+  'Your chat is hidden. This is a privacy curtain, not a password lock.':
+    'Your chat is hidden. This is a privacy curtain, not a password lock.',
+  'Back to my space': 'Back to my space',
+  'Contact details.': 'Contact details.',
+  'Close contact details': 'Close contact details',
+  'Contact name': 'Contact name',
+  'Save contact': 'Save contact',
+  'Cancel removal': 'Cancel removal',
+  'Type DELETE to confirm': 'Type DELETE to confirm',
+  Cancel: 'Cancel',
+  'Delete local data': 'Delete local data',
+  'Sealed — Your words. Only theirs.': 'Sealed — Your words. Only theirs.',
+  '{algorithm} · on your device': '{algorithm} · on your device',
+  '{count} / {limit} messages': '{count} / {limit} messages',
+  '{count} / {limit} UTF-8 bytes': '{count} / {limit} UTF-8 bytes',
+  '{count} characters · estimated SMS parts: {parts}':
+    '{count} characters · estimated SMS parts: {parts}',
+  'Contact {count}': 'Contact {count}',
+  'Copied ✓': 'Copied ✓',
+  'Copied to clipboard.': 'Copied to clipboard.',
+  'Use your device’s Copy action on the selected text.':
+    'Use your device’s Copy action on the selected text.',
+  'Enter to encrypt · Shift + Enter for a line': 'Enter to encrypt · Shift + Enter for a line',
+  'Ctrl / ⌘ + Enter to encrypt': 'Ctrl / ⌘ + Enter to encrypt',
+  'Settings saved.': 'Settings saved.',
+  'Storage is unavailable. Check your browser permissions.':
+    'Storage is unavailable. Check your browser permissions.',
+  'Defaults selected. Save to apply.': 'Defaults selected. Save to apply.',
+  'Code compared': 'Code compared',
+  'Not verified yet': 'Not verified yet',
+  '✓ Verification code compared': '✓ Verification code compared',
+  '◇ Compare verification code': '◇ Compare verification code',
+  'Your conversation starts here.': 'Your conversation starts here.',
+  'Write a message to encrypt, or paste one they sent you. Nothing is delivered automatically.':
+    'Write a message to encrypt, or paste one they sent you. Nothing is delivered automatically.',
+  'This stored message could not be opened with the current keys.':
+    'This stored message could not be opened with the current keys.',
+  'Created here': 'Created here',
+  'Added here': 'Added here',
+  'View encrypted text': 'View encrypted text',
+  'Creating your keys on this device…': 'Creating your keys on this device…',
+  'Keys saved locally. Share your public key to start.':
+    'Keys saved locally. Share your public key to start.',
+  'Could not save QR. Copy the public key instead.':
+    'Could not save QR. Copy the public key instead.',
+  'Opened the existing contact.': 'Opened the existing contact.',
+  'Contact saved. Compare your verification codes.':
+    'Contact saved. Compare your verification codes.',
+  'You already compared this key pair.': 'You already compared this key pair.',
+  'Verification saved.': 'Verification saved.',
+  'Verify this contact before encrypting, as required in Settings.':
+    'Verify this contact before encrypting, as required in Settings.',
+  'Encrypting on this device…': 'Encrypting on this device…',
+  'Encrypted and saved locally. Copy and send it yourself.':
+    'Encrypted and saved locally. Copy and send it yourself.',
+  'Opening on this device…': 'Opening on this device…',
+  'Message opened and saved locally.': 'Message opened and saved locally.',
+  'This message is already in your chat.': 'This message is already in your chat.',
+  'Storage retention granted. This is not a backup.':
+    'Storage retention granted. This is not a backup.',
+  'Storage retention was not granted. Browser cleanup may remove your data.':
+    'Storage retention was not granted. Browser cleanup may remove your data.',
+  'Storage retention is unavailable. Your data is unchanged.':
+    'Storage retention is unavailable. Your data is unchanged.',
+  'Erase this local identity?': 'Erase this local identity?',
+  'Remove this contact?': 'Remove this contact?',
+  'Clear this conversation?': 'Clear this conversation?',
+  'Delete your keys, contacts and history permanently. Old messages cannot be recovered. Other people’s copies stay unchanged.':
+    'Delete your keys, contacts and history permanently. Old messages cannot be recovered. Other people’s copies stay unchanged.',
+  'Remove {name} and this local history. Your keys and the other person’s copy stay unchanged.':
+    'Remove {name} and this local history. Your keys and the other person’s copy stay unchanged.',
+  'Delete this local history only. Keep both keys. The other person’s copy stays unchanged.':
+    'Delete this local history only. Keep both keys. The other person’s copy stays unchanged.',
+  'Local data erased. Create new keys to start again.':
+    'Local data erased. Create new keys to start again.',
+  'Local data removed.': 'Local data removed.',
+  'Local data was removed in another tab.': 'Local data was removed in another tab.',
+  'Keys changed in another tab.': 'Keys changed in another tab.',
+  'Encrypted file saved. No plaintext or private key included.':
+    'Encrypted file saved. No plaintext or private key included.',
+  'Sharing is unavailable. Copy the encrypted message instead.':
+    'Sharing is unavailable. Copy the encrypted message instead.',
+  'Pasted. Choose Open message.': 'Pasted. Choose Open message.',
+  'Paste with your device’s Paste action or Ctrl / ⌘ + V.':
+    'Paste with your device’s Paste action or Ctrl / ⌘ + V.',
+  'Enter a name for this contact.': 'Enter a name for this contact.',
+  'Contact saved encrypted in this browser.': 'Contact saved encrypted in this browser.',
+  'Encrypted message from {name}. Only the original key pair can open it.':
+    'Encrypted message from {name}. Only the original key pair can open it.',
+  'For {name}. Send this encrypted text through your messaging app.':
+    'For {name}. Send this encrypted text through your messaging app.',
+  'QR ready. Images and camera frames stay on your device. Maximum 8 MB.':
+    'QR ready. Images and camera frames stay on your device. Maximum 8 MB.',
+  'QR scanning is unavailable in this browser. Paste the public key instead.':
+    'QR scanning is unavailable in this browser. Paste the public key instead.',
+  'Key found. Review and add the contact. QR codes do not verify identity.':
+    'Key found. Review and add the contact. QR codes do not verify identity.',
+  'Reading the QR image on your device…': 'Reading the QR image on your device…',
+  'Allow camera access to scan. Stop at any time.':
+    'Allow camera access to scan. Stop at any time.',
+  'Camera stopped after 30 seconds. Try again or choose an image.':
+    'Camera stopped after 30 seconds. Try again or choose an image.',
+  'Keep the entire public-key QR inside the frame.':
+    'Keep the entire public-key QR inside the frame.',
+  'Camera access denied. Choose an image or paste the key.':
+    'Camera access denied. Choose an image or paste the key.',
+  'Camera unavailable. Choose an image or paste the key.':
+    'Camera unavailable. Choose an image or paste the key.',
+  'Camera stopped.': 'Camera stopped.',
+  'Camera stopped while this tab was hidden.': 'Camera stopped while this tab was hidden.',
+  'Creating temporary keys and encrypting…': 'Creating temporary keys and encrypting…',
+  'Encrypted. Open it with the other identity.': 'Encrypted. Open it with the other identity.',
+  'Demo complete. No keys or messages were saved.':
+    'Demo complete. No keys or messages were saved.',
+  'Use HTTPS and a browser with Web Crypto support.':
+    'Use HTTPS and a browser with Web Crypto support.',
+  'Your saved data could not be opened. Keep this browser data; nothing has been changed.':
+    'Your saved data could not be opened. Keep this browser data; nothing has been changed.',
+  'Paste a valid MJP1 public key from the other person, not your own key.':
+    'Paste a valid MJP1 public key from the other person, not your own key.',
+  'Paste the complete original encrypted message. Do not edit its words or symbols.':
+    'Paste the complete original encrypted message. Do not edit its words or symbols.',
+  'This message uses a newer encryption profile. Update Sealed on both devices.':
+    'This message uses a newer encryption profile. Update Sealed on both devices.',
+  'This message belongs to different keys. Choose the correct contact and browser.':
+    'This message belongs to different keys. Choose the correct contact and browser.',
+  'Message authentication failed. Ask the sender for the complete original ciphertext.':
+    'Message authentication failed. Ask the sender for the complete original ciphertext.',
+  'Write a message within 2,048 UTF-8 bytes.': 'Write a message within 2,048 UTF-8 bytes.',
+  'Paste a message received from your contact, not one you created.':
+    'Paste a message received from your contact, not one you created.',
+  'Enter an international phone number, for example +374 12 345678.':
+    'Enter an international phone number, for example +374 12 345678.',
+  'Add a phone number in Edit contact to use SMS.':
+    'Add a phone number in Edit contact to use SMS.',
+  'Too long for an SMS link. Copy the encrypted text instead.':
+    'Too long for an SMS link. Copy the encrypted text instead.',
+  'Choose a clear PNG, JPEG or WebP QR image under 8 MB and 20 megapixels.':
+    'Choose a clear PNG, JPEG or WebP QR image under 8 MB and 20 megapixels.',
+  'Show one complete public-key QR code, or paste the public key.':
+    'Show one complete public-key QR code, or paste the public key.',
+  'Local data changed in another tab. Reload before continuing.':
+    'Local data changed in another tab. Reload before continuing.',
+  'The local limit is 20 contacts and 300 messages per conversation. Remove old data to make room.':
+    'The local limit is 20 contacts and 300 messages per conversation. Remove old data to make room.',
+  'The action could not be completed. Check your input and try again.':
+    'The action could not be completed. Check your input and try again.',
+  'This browser cannot use AES-192-GCM. Ask your contact to use another profile.':
+    'This browser cannot use AES-192-GCM. Ask your contact to use another profile.',
+};
