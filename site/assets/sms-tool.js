@@ -163,7 +163,7 @@ function fillSettings() {
 $('open-settings').addEventListener('click', () => {
   fillSettings();
   report('', false, 'settings-status');
-  openDialog('settings-dialog');
+  vaultController.openSettings();
 });
 $('settings-form').addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -1007,7 +1007,27 @@ const vaultController = setupVault({
     if (state.identity) await activateIdentity();
   },
 });
-const pwaController = setupPwa({ $, openDialog });
+const pwaController = setupPwa({
+  $,
+  openDialog,
+  canUpdate: () =>
+    !state.busy &&
+    !$('plain-message').value &&
+    !$('received-message').value &&
+    !$('preference-options').inert &&
+    !document.querySelector('dialog[open]:not(#settings-dialog)') &&
+    (!$('settings-dialog').open ||
+      ($('vault-form-actions').hidden && !$('settings-form').matches('[data-dirty]'))),
+});
+$('settings-form').addEventListener('input', () =>
+  $('settings-form').setAttribute('data-dirty', ''),
+);
+$('reset-settings').addEventListener('click', () =>
+  $('settings-form').setAttribute('data-dirty', ''),
+);
+$('settings-dialog').addEventListener('close', () =>
+  $('settings-form').removeAttribute('data-dirty'),
+);
 
 setSidebar(false);
 updateMessageSize();

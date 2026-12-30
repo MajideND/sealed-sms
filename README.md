@@ -4,7 +4,7 @@
 
 **Start a private chat:** [majidend.github.io/sealed-sms](https://majidend.github.io/sealed-sms/). Choose **Start a chat**, share your public key, and add the other person's key. Passwords and backups are optional; no account or setup checklist is required.
 
-The chat-first flow described here is prepared for the next release. The live app currently runs 1.2.0 until this update is approved and published.
+Still seeing the old sidebar? [Refresh Sealed on this device](https://majidend.github.io/sealed-sms/update.html) without clearing your saved chats. Find **Password & backups** at the top of **Settings**.
 
 [GitHub project](https://github.com/MajideND/sealed-sms) · [Releases and changes](CHANGELOG.md) · [Build and deployment](https://github.com/MajideND/sealed-sms/actions/workflows/pages.yml) · [Contributor / AI guide](AGENTS.md)
 
@@ -48,11 +48,11 @@ New exports require Sealed 1.3 or later at both ends, including profiles 1–2. 
 
 ### Optional password, recovery words, and encrypted backups
 
-Open **Settings → Password & backups** or choose **Storage & recovery** in the sidebar. On a phone, tap **☰** first. If you have not created an identity yet, start a chat or restore an existing one from this screen. Opening settings alone never creates a key.
+Open **Settings** (on a phone, tap **☰** first). **Password & backups** is the first section. Choose an action directly in that section; password fields and recovery words appear in place. If you have not created an identity yet, start a chat or restore an existing one from this screen. Opening settings alone never creates a key.
 
 **No password is required to start.** By default, this browser saves a non-exportable local device key and opens your chats automatically. Records remain encrypted, but anyone using this browser profile can access them. This is not a password lock.
 
-Open **Storage & recovery → Add password protection** whenever you want a lock. Choose a unique password of at least 12 characters. Adding it keeps the same public key, contacts, and history. Existing password-protected spaces stay protected; this update never removes their passwords. Once enabled, reloading requires the password, **Lock now** clears displayed chats and key references, and a minute in the background locks the app. Browser suspension can delay timers, so elapsed time is checked again on return.
+Open **Settings → Password & backups → Add password protection** whenever you want a lock. Choose a unique password of at least 12 characters. Adding it keeps the same public key, contacts, and history. Existing password-protected spaces stay protected; this update never removes their passwords. Once enabled, reloading requires the password, **Lock now** clears displayed chats and key references, and a minute in the background locks the app. Browser suspension can delay timers, so elapsed time is checked again on return.
 
 Recovery words and backups are optional settings, with no reminder or mandatory setup step. Without either, clearing browser data or losing your device can lose the identity and chats. **Back up recovery words** shows them only when requested. A password-protected space requires its current password first.
 
@@ -62,7 +62,7 @@ Choose **Restore an existing chat** on the start screen. A backup can be opened 
 
 Downloading a backup without an app password asks for a password for that file only. It does not enable an app password. Portable backups never include the local device CryptoKey. Backups contain the public identity, password-wrapped key material, and authenticated encrypted conversation data. They contain no plaintext messages, contact names, phone numbers, password, or recovery words. Same-identity imports merge records without replacing existing contacts or duplicating messages; different-identity files are rejected. Imports are bounded to 32 MB, 20 contacts, and 300 messages per contact. Keep older backup passwords: changing the app password does not rewrite files already downloaded.
 
-**Existing identities remain intact.** Their private keys were created as non-exportable browser keys and cannot be converted into recovery words or password-wrapped retrospectively. **Storage & recovery → Create a recoverable identity** creates a separate recoverable workspace with a new public key and optional password. Share that new public key with contacts. **Open older workspace** returns to the original local data; it is not covered by the new password. Do not clear the original browser data if you still need those messages. No automatic key replacement or migration crosses this boundary.
+**Existing identities remain intact.** Their private keys were created as non-exportable browser keys and cannot be converted into recovery words or password-wrapped retrospectively. **Settings → Password & backups → Create a recoverable identity** creates a separate recoverable workspace with a new public key and optional password. Share that new public key with contacts. **Open older workspace** returns to the original local data; it is not covered by the new password. Do not clear the original browser data if you still need those messages. No automatic key replacement or migration crosses this boundary.
 
 ### Install and use offline
 
@@ -70,7 +70,13 @@ Open the app once online and wait for **Ready offline**. The service worker save
 
 Select **Install app** for the supported browser prompt or device-specific instructions. Android Chrome can install from its menu; iPhone/iPad use Safari's **Share → Add to Home Screen**. Desktop browsers may show an install icon or menu entry. Browsers that do not implement installation cannot be forced to install; supported browsers still offer cached offline use. Android uses the manifest's icon and background for its splash screen. iOS has branded startup images for common iPhone/iPad portrait and landscape sizes, plus the home-screen icon.
 
-Storage may be evicted or cleared by the browser or device. The app offers a persistent-storage request, but the browser decides whether to grant it. Keep independent recovery words and encrypted backups. Some platforms isolate an installed app's storage from the browser tab; restore a backup there rather than generating a different identity accidentally. A pending app update activates after all Sealed tabs/app windows are closed. No worker force-reloads an open conversation.
+Storage may be evicted or cleared by the browser or device. The app offers a persistent-storage request, but the browser decides whether to grant it. Keep independent recovery words and encrypted backups. Some platforms isolate an installed app's storage from the browser tab; restore a backup there rather than generating a different identity accidentally.
+
+### Updating Sealed
+
+Sealed checks for releases on launch, on returning to the app, after reconnecting and hourly while visible. Choose **Update now** when the banner appears, or **Later** to keep working. You can also use **Settings → Check for updates**. Finish drafts and save preferences first. Only the tab you update reloads. Other open tabs can refresh when ready. Closing all app windows lets the browser activate a downloaded release automatically.
+
+If an older offline copy still shows **Storage & recovery** in the sidebar, finish any drafts and open `update.html` under the same Sealed address while online. This page bypasses the old navigation cache without changing storage location. Never clear site data to update. The build takes its version from `package.json` and verifies the cached page matches the worker before activating it.
 
 ### What stays private — and the limits
 

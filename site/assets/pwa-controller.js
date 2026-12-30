@@ -1,11 +1,12 @@
 import { t } from './i18n.js';
+import { setupUpdates } from './updates.js';
 
-export function setupPwa({ $, openDialog }) {
+export function setupPwa({ $, openDialog, canUpdate }) {
+  const updates = setupUpdates({ $, canUpdate });
   let installPrompt = null,
     ready = false,
     failed = false,
-    installed = false,
-    updateReady = false;
+    installed = false;
   const standalone = () =>
     matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   function refreshLanguage() {
@@ -22,7 +23,7 @@ export function setupPwa({ $, openDialog }) {
         ? 'Sealed is running as an installed app.'
         : 'Install Sealed for a private space on your home screen.',
     );
-    $('install-update').hidden = !updateReady;
+    updates.render();
   }
   window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
@@ -68,16 +69,7 @@ export function setupPwa({ $, openDialog }) {
         updateViaCache: 'none',
       })
       .then((registration) => {
-        function waiting() {
-          if (registration.waiting && navigator.serviceWorker.controller) {
-            updateReady = true;
-            $('install-update').hidden = false;
-          }
-        }
-        waiting();
-        registration.addEventListener('updatefound', () =>
-          registration.installing?.addEventListener('statechange', waiting),
-        );
+        updates.watch(registration);
         return navigator.serviceWorker.ready;
       })
       .then(() => {
@@ -86,10 +78,12 @@ export function setupPwa({ $, openDialog }) {
       })
       .catch(() => {
         failed = true;
+        updates.unavailable();
         refreshLanguage();
       });
   } else {
     failed = true;
+    updates.unavailable();
     refreshLanguage();
   }
   return { refreshLanguage };

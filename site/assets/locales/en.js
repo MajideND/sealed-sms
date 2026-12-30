@@ -1,4 +1,18 @@
 export default {
+  'Update now': 'Update now',
+  Later: 'Later',
+  'Check for updates': 'Check for updates',
+  'Sealed {version} is ready': 'Sealed {version} is ready',
+  'Update available': 'Update available',
+  'Reload to update. Saved chats stay on this device.':
+    'Reload to update. Saved chats stay on this device.',
+  'Updated to Sealed {version}': 'Updated to Sealed {version}',
+  'Update failed. Try again when online.': 'Update failed. Try again when online.',
+  'Checking for updates…': 'Checking for updates…',
+  'Sealed is up to date.': 'Sealed is up to date.',
+  'Finish your draft or save your settings first.':
+    'Finish your draft or save your settings first.',
+  'Updating…': 'Updating…',
   'Skip to workspace': 'Skip to workspace',
   'Contacts and identity': 'Contacts and identity',
   'Sealed home': 'Sealed home',

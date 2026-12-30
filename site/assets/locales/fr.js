@@ -1,4 +1,18 @@
 export default {
+  'Update now': 'Mettre à jour',
+  Later: 'Plus tard',
+  'Check for updates': 'Rechercher des mises à jour',
+  'Sealed {version} is ready': 'Sealed {version} est prêt',
+  'Update available': 'Mise à jour disponible',
+  'Reload to update. Saved chats stay on this device.':
+    'Rechargez la page pour mettre à jour Sealed. Vos conversations enregistrées restent sur cet appareil.',
+  'Updated to Sealed {version}': 'Mise à jour vers Sealed {version} effectuée',
+  'Update failed. Try again when online.': 'Échec de la mise à jour. Réessayez une fois en ligne.',
+  'Checking for updates…': 'Recherche de mises à jour…',
+  'Sealed is up to date.': 'Sealed est à jour.',
+  'Finish your draft or save your settings first.':
+    'Terminez votre brouillon ou enregistrez vos paramètres avant de continuer.',
+  'Updating…': 'Mise à jour en cours…',
   'Skip to workspace': 'Aller à l’espace de discussion',
   'Contacts and identity': 'Contacts et identité',
   'Sealed home': 'Accueil Sealed',

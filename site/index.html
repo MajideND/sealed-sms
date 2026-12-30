@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="sealed-build" content="dev" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
@@ -231,7 +232,7 @@
         >
         <div class="sidebar-label">
           <span data-i18n="YOUR PRIVATE SPACE">YOUR PRIVATE SPACE</span>
-          <span class="version-tag">v1.3</span>
+          <span id="app-version" class="version-tag" dir="ltr">dev</span>
         </div>
         <div class="sidebar-intro" id="sidebar-intro">
           <div class="sidebar-lock" aria-hidden="true">⌘</div>
@@ -303,14 +304,7 @@
           </p>
         </div>
         <div class="sidebar-bottom">
-          <button
-            type="button"
-            id="open-vault"
-            class="nav-button"
-            data-i18n="Storage &amp; recovery"
-          >
-            Storage &amp; recovery</button
-          ><button type="button" id="open-install" class="nav-button" data-i18n="Install app">
+          <button type="button" id="open-install" class="nav-button" data-i18n="Install app">
             Install app
           </button>
           <p class="sidebar-note" id="offline-status" role="status"></p>
@@ -396,6 +390,21 @@
             >
           </div>
         </header>
+        <aside class="update-notice" id="update-notice" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 5v6h-6M4 19v-6h6M20 11a8 8 0 0 0-14-4M4 13a8 8 0 0 0 14 4"></path>
+          </svg>
+          <div role="status">
+            <strong id="update-title"></strong>
+            <p id="update-detail"></p>
+          </div>
+          <button type="button" class="primary" id="update-now" data-i18n="Update now">
+            Update now
+          </button>
+          <button type="button" class="text-button" id="update-later" data-i18n="Later">
+            Later
+          </button>
+        </aside>
         <main id="sms-main">
           <p id="sms-status" class="status app-status" role="status" aria-live="polite">
             Opening local storage…
@@ -1025,136 +1034,360 @@
     <dialog id="settings-dialog" aria-labelledby="settings-title">
       <div class="dialog-header">
         <div>
-          <span class="eyebrow" data-i18n="MAKE YOURSELF AT HOME">MAKE YOURSELF AT HOME</span>
-          <h2 id="settings-title" data-i18n="Your preferences.">Your preferences.</h2>
+          <h2 id="settings-title" tabindex="-1" data-i18n="Settings">Settings</h2>
         </div>
         <button
           type="button"
           class="icon-button"
-          data-close-dialog
-          aria-label="Close settings"
-          data-i18n-aria-label="Close settings"
+          id="settings-close"
+          aria-label="Close"
+          data-i18n-aria-label="Close"
         >
           ×
         </button>
       </div>
-      <button
-        id="settings-vault"
-        class="secondary wide"
-        type="button"
-        aria-haspopup="dialog"
-        data-i18n="Password &amp; backups"
-      >
-        Password &amp; backups
-      </button>
-      <form id="settings-form">
-        <div class="settings-group">
-          <h3 data-i18n="Messages">Messages</h3>
-          <label for="setting-algorithm" data-i18n="Encryption profile">Encryption profile</label>
-          <select id="setting-algorithm">
-            <option value="aes-256-gcm" data-i18n="AES-256-GCM · default">
-              AES-256-GCM · default
-            </option>
-            <option value="aes-192-gcm">AES-192-GCM</option>
-            <option value="aes-128-gcm">AES-128-GCM</option>
-            <option value="chacha20-poly1305">ChaCha20-Poly1305</option>
-            <option value="xchacha20-poly1305">XChaCha20-Poly1305</option>
-          </select>
+      <section id="settings-vault" class="settings-group" aria-labelledby="vault-title" hidden>
+        <h3 id="vault-title" tabindex="-1" data-i18n="Password &amp; backups">
+          Password &amp; backups
+        </h3>
+        <p
+          id="vault-legacy-note"
+          class="vault-notice"
+          hidden
+          data-i18n="Older keys stay in their original workspace. They cannot be exported or protected by this new password. Creating a protected space makes a different public key; share that new key with your contacts."
+        >
+          Older keys stay in their original workspace. They cannot be exported or protected by this
+          new password. Creating a protected space makes a different public key; share that new key
+          with your contacts.
+        </p>
+        <div id="vault-empty" hidden>
           <p
-            class="field-note"
-            data-i18n="All profiles authenticate messages. Both people need an updated app for new profiles. Unsupported options are disabled."
+            data-i18n="Start a chat to set a password or save a backup. You can also restore a previous chat."
           >
-            All profiles authenticate messages. Both people need an updated app for new profiles.
-            Unsupported options are disabled.
+            Start a chat to set a password or save a backup. You can also restore a previous chat.
           </p>
-          <label for="setting-format" data-i18n="Preferred sharing format"
-            >Preferred sharing format</label
+          <div class="vault-actions">
+            <button type="button" class="primary" id="vault-start" data-i18n="Start a chat">
+              Start a chat
+            </button>
+            <button
+              type="button"
+              class="secondary"
+              id="vault-restore"
+              data-i18n="Restore an existing chat"
+            >
+              Restore an existing chat
+            </button>
+          </div>
+        </div>
+        <form id="vault-form" novalidate>
+          <div data-vault-modes="words">
+            <p
+              data-i18n="Write these 24 words on paper, in order. They are your private key. Never send them to anyone or use an existing cryptocurrency wallet phrase."
+            >
+              Write these 24 words on paper, in order. They are your private key. Never send them to
+              anyone or use an existing cryptocurrency wallet phrase.
+            </p>
+            <ol
+              id="recovery-word-list"
+              class="recovery-words"
+              dir="ltr"
+              aria-label="Recovery words"
+              data-i18n-aria-label="Recovery words"
+            ></ol>
+            <p
+              data-i18n="The words restore your identity. To restore conversations and contacts, keep an encrypted backup file too."
+            >
+              The words restore your identity. To restore conversations and contacts, keep an
+              encrypted backup file too.
+            </p>
+          </div>
+          <div data-vault-modes="restore recover">
+            <label for="vault-recovery-input" data-i18n="24 recovery words">24 recovery words</label
+            ><textarea
+              id="vault-recovery-input"
+              rows="3"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              dir="ltr"
+              maxlength="512"
+            ></textarea>
+            <p data-i18n="Use only the recovery words from this app. They are never uploaded.">
+              Use only the recovery words from this app. They are never uploaded.
+            </p>
+          </div>
+          <div data-vault-modes="restore">
+            <label for="vault-restore-file" data-i18n="Encrypted backup file (optional)"
+              >Encrypted backup file (optional)</label
+            ><input id="vault-restore-file" type="file" accept=".json,application/json" /><label
+              for="vault-backup-password"
+              data-i18n="Backup password (if not using recovery words)"
+              >Backup password (if not using recovery words)</label
+            ><input
+              id="vault-backup-password"
+              type="password"
+              autocomplete="current-password"
+              maxlength="1024"
+            />
+            <p
+              data-i18n="You can restore an encrypted file with its password or your 24 words. Without a file, words restore the identity with an empty conversation list."
+            >
+              You can restore an encrypted file with its password or your 24 words. Without a file,
+              words restore the identity with an empty conversation list.
+            </p>
+          </div>
+          <div data-vault-modes="backup">
+            <p
+              data-i18n="Choose a password for this backup file. This does not add a password to your app."
+            >
+              Choose a password for this backup file. This does not add a password to your app.
+            </p>
+          </div>
+          <div id="vault-current-password-section">
+            <label for="vault-current-password" data-i18n="Current password">Current password</label
+            ><input
+              id="vault-current-password"
+              type="password"
+              autocomplete="current-password"
+              maxlength="1024"
+            />
+          </div>
+          <div data-vault-modes="unlock recover restore password backup">
+            <label id="vault-password-label" for="vault-password"></label
+            ><input
+              id="vault-password"
+              type="password"
+              maxlength="1024"
+              autocomplete="new-password"
+            />
+          </div>
+          <div data-vault-modes="recover restore password backup">
+            <label for="vault-confirm-password" data-i18n="Confirm new password"
+              >Confirm new password</label
+            ><input
+              id="vault-confirm-password"
+              type="password"
+              autocomplete="new-password"
+              maxlength="1024"
+            />
+            <p
+              id="vault-password-note"
+              data-i18n="Use a password of at least 12 characters. A long, unique passphrase is best."
+            >
+              Use a password of at least 12 characters. A long, unique passphrase is best.
+            </p>
+          </div>
+          <div data-vault-modes="restore">
+            <p
+              data-i18n="Leave the local password empty to open chats directly on this device. You can add one later."
+            >
+              Leave the local password empty to open chats directly on this device. You can add one
+              later.
+            </p>
+          </div>
+          <div id="vault-manage-protected" hidden>
+            <p
+              id="vault-device-note"
+              data-i18n="Password protection is off. This browser can open your chats automatically. Anyone using this browser profile can read them."
+            >
+              Password protection is off. This browser can open your chats automatically. Anyone
+              using this browser profile can read them.
+            </p>
+            <p
+              id="vault-protected-note"
+              data-i18n="Your keys, contacts, and chat history are encrypted at rest. Lock now when sharing your device. Sealed locks after one minute in the background; the privacy curtain hides messages immediately."
+            >
+              Your keys, contacts, and chat history are encrypted at rest. Lock now when sharing
+              your device. Sealed locks after one minute in the background; the privacy curtain
+              hides messages immediately.
+            </p>
+            <div class="security-options">
+              <button id="vault-change-password" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"></path></svg
+                ><span id="vault-password-action">Add password protection</span>
+              </button>
+              <button id="vault-export" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v12m-5-5 5 5 5-5 M4 16v4h16v-4"></path></svg
+                ><span data-i18n="Download encrypted backup">Download encrypted backup</span>
+              </button>
+              <button id="vault-import" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 15V3m-5 5 5-5 5 5 M4 16v4h16v-4"></path></svg
+                ><span data-i18n="Import encrypted backup">Import encrypted backup</span>
+              </button>
+              <button id="vault-show-words" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 4h16v16H4z M8 9h8 M8 13h8 M8 17h4"></path></svg
+                ><span data-i18n="Back up recovery words">Back up recovery words</span>
+              </button>
+              <button id="vault-lock" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 4h10v16H4z M19 8l4 4-4 4 M10 12h12"></path></svg
+                ><span data-i18n="Lock now">Lock now</span>
+              </button>
+            </div>
+            <input id="vault-import-file" type="file" accept=".json,application/json" hidden />
+          </div>
+          <div class="dialog-actions" id="vault-form-actions">
+            <button type="submit" id="vault-submit" class="primary"></button>
+            <button type="button" class="secondary" id="vault-cancel" data-i18n="Cancel">
+              Cancel
+            </button>
+          </div>
+        </form>
+        <div class="vault-actions" id="vault-navigation">
+          <button
+            id="vault-recover-button"
+            type="button"
+            class="text-button"
+            data-i18n="Forgot password? Use recovery words"
           >
-          <select id="setting-format">
-            <option value="compact" data-i18n="Compact text · shortest">
-              Compact text · shortest
-            </option>
-            <option value="english" data-i18n="English words">English words</option>
-            <option value="persian" data-i18n="Persian words">Persian words</option>
-          </select>
-          <label class="setting-toggle"
-            ><span
-              ><strong data-i18n="Require verified contacts">Require verified contacts</strong
-              ><small data-i18n="Compare the shared code before creating messages."
-                >Compare the shared code before creating messages.</small
-              ></span
-            ><input id="setting-verified" type="checkbox"
-          /></label>
-        </div>
-        <div class="settings-group">
-          <h3 data-i18n="Your workspace">Your workspace</h3>
-          <label class="setting-toggle"
-            ><span
-              ><strong data-i18n="Show timestamps">Show timestamps</strong
-              ><small data-i18n="Times refer to when messages were added here."
-                >Times refer to when messages were added here.</small
-              ></span
-            ><input id="setting-timestamps" type="checkbox"
-          /></label>
-          <label class="setting-toggle"
-            ><span
-              ><strong data-i18n="Compact conversation">Compact conversation</strong
-              ><small data-i18n="Less space between message bubbles."
-                >Less space between message bubbles.</small
-              ></span
-            ><input id="setting-compact" type="checkbox"
-          /></label>
-          <label class="setting-toggle"
-            ><span
-              ><strong data-i18n="Enter to seal">Enter to seal</strong
-              ><small data-i18n="Shift + Enter adds a line."
-                >Shift + Enter adds a line.</small
-              ></span
-            ><input id="setting-enter" type="checkbox"
-          /></label>
-          <label class="setting-toggle"
-            ><span
-              ><strong data-i18n="Hide chat when leaving this tab"
-                >Hide chat when leaving this tab</strong
-              ><small data-i18n="A privacy curtain, not a password lock."
-                >A privacy curtain, not a password lock.</small
-              ></span
-            ><input id="setting-hide" type="checkbox"
-          /></label>
-        </div>
-        <div class="dialog-actions">
-          <button class="primary" type="submit" data-i18n="Save settings">Save settings</button>
-          <button class="secondary" type="button" id="reset-settings" data-i18n="Use defaults">
-            Use defaults
+            Forgot password? Use recovery words</button
+          ><button
+            id="vault-create-new"
+            type="button"
+            class="secondary"
+            data-i18n="Create a recoverable identity"
+          >
+            Create a recoverable identity</button
+          ><button
+            id="vault-switch-protected"
+            type="button"
+            class="secondary"
+            data-i18n="Open protected space"
+          >
+            Open protected space</button
+          ><button
+            id="vault-open-legacy"
+            type="button"
+            class="text-button"
+            data-i18n="Open older workspace"
+          >
+            Open older workspace
           </button>
         </div>
-      </form>
-      <p id="settings-status" class="status" role="status"></p>
-      <div class="settings-group">
-        <h3 data-i18n="Browser storage">Browser storage</h3>
-        <p
-          class="field-note"
-          data-i18n="Use Storage &amp; recovery to add a password, save recovery words, or download an encrypted backup. Starting a chat does not require these steps."
-        >
-          Use Storage &amp; recovery to add a password, save recovery words, or download an
-          encrypted backup. Starting a chat does not require these steps.
-        </p>
-        <button
-          class="secondary wide"
-          type="button"
-          id="request-persistence"
-          data-i18n="Ask browser to retain storage"
-        >
-          Ask browser to retain storage
-        </button>
-        <button
-          class="text-button danger"
-          type="button"
-          id="open-erase"
-          data-i18n="Clear all local data…"
-        >
-          Clear all local data…
-        </button>
+        <p id="vault-status" class="status" role="status"></p>
+      </section>
+      <div id="preference-options">
+        <section class="settings-group" aria-labelledby="updates-title">
+          <div class="update-row">
+            <h3 id="updates-title">Sealed <bdi dir="ltr" id="settings-version"></bdi></h3>
+            <button
+              type="button"
+              id="check-update"
+              class="text-button"
+              data-i18n="Check for updates"
+            >
+              Check for updates
+            </button>
+          </div>
+          <p id="update-status" class="status" role="status"></p>
+        </section>
+        <form id="settings-form">
+          <div class="settings-group">
+            <h3 data-i18n="Messages">Messages</h3>
+            <label for="setting-algorithm" data-i18n="Encryption profile">Encryption profile</label>
+            <select id="setting-algorithm">
+              <option value="aes-256-gcm" data-i18n="AES-256-GCM · default">
+                AES-256-GCM · default
+              </option>
+              <option value="aes-192-gcm">AES-192-GCM</option>
+              <option value="aes-128-gcm">AES-128-GCM</option>
+              <option value="chacha20-poly1305">ChaCha20-Poly1305</option>
+              <option value="xchacha20-poly1305">XChaCha20-Poly1305</option>
+            </select>
+            <p
+              class="field-note"
+              data-i18n="All profiles authenticate messages. Both people need an updated app for new profiles. Unsupported options are disabled."
+            >
+              All profiles authenticate messages. Both people need an updated app for new profiles.
+              Unsupported options are disabled.
+            </p>
+            <label for="setting-format" data-i18n="Preferred sharing format"
+              >Preferred sharing format</label
+            >
+            <select id="setting-format">
+              <option value="compact" data-i18n="Compact text · shortest">
+                Compact text · shortest
+              </option>
+              <option value="english" data-i18n="English words">English words</option>
+              <option value="persian" data-i18n="Persian words">Persian words</option>
+            </select>
+            <label class="setting-toggle"
+              ><span
+                ><strong data-i18n="Require verified contacts">Require verified contacts</strong
+                ><small data-i18n="Compare the shared code before creating messages."
+                  >Compare the shared code before creating messages.</small
+                ></span
+              ><input id="setting-verified" type="checkbox"
+            /></label>
+          </div>
+          <div class="settings-group">
+            <h3 data-i18n="Your workspace">Your workspace</h3>
+            <label class="setting-toggle"
+              ><span
+                ><strong data-i18n="Show timestamps">Show timestamps</strong
+                ><small data-i18n="Times refer to when messages were added here."
+                  >Times refer to when messages were added here.</small
+                ></span
+              ><input id="setting-timestamps" type="checkbox"
+            /></label>
+            <label class="setting-toggle"
+              ><span
+                ><strong data-i18n="Compact conversation">Compact conversation</strong
+                ><small data-i18n="Less space between message bubbles."
+                  >Less space between message bubbles.</small
+                ></span
+              ><input id="setting-compact" type="checkbox"
+            /></label>
+            <label class="setting-toggle"
+              ><span
+                ><strong data-i18n="Enter to seal">Enter to seal</strong
+                ><small data-i18n="Shift + Enter adds a line."
+                  >Shift + Enter adds a line.</small
+                ></span
+              ><input id="setting-enter" type="checkbox"
+            /></label>
+            <label class="setting-toggle"
+              ><span
+                ><strong data-i18n="Hide chat when leaving this tab"
+                  >Hide chat when leaving this tab</strong
+                ><small data-i18n="A privacy curtain, not a password lock."
+                  >A privacy curtain, not a password lock.</small
+                ></span
+              ><input id="setting-hide" type="checkbox"
+            /></label>
+          </div>
+          <div class="dialog-actions">
+            <button class="primary" type="submit" data-i18n="Save settings">Save settings</button>
+            <button class="secondary" type="button" id="reset-settings" data-i18n="Use defaults">
+              Use defaults
+            </button>
+          </div>
+        </form>
+        <p id="settings-status" class="status" role="status"></p>
+        <div class="settings-group">
+          <h3 data-i18n="Browser storage">Browser storage</h3>
+          <button
+            class="secondary wide"
+            type="button"
+            id="request-persistence"
+            data-i18n="Ask browser to retain storage"
+          >
+            Ask browser to retain storage
+          </button>
+          <button
+            class="text-button danger"
+            type="button"
+            id="open-erase"
+            data-i18n="Clear all local data…"
+          >
+            Clear all local data…
+          </button>
+        </div>
       </div>
     </dialog>
     <dialog id="guide-dialog" aria-labelledby="guide-title">
@@ -1321,250 +1554,6 @@
       </div>
       <p id="confirm-status" class="status" role="status"></p>
     </dialog>
-    <dialog id="vault-dialog" aria-labelledby="vault-title">
-      <div class="dialog-header">
-        <div>
-          <span class="eyebrow" data-i18n="ON YOUR DEVICE">ON YOUR DEVICE</span>
-          <h2 id="vault-title" tabindex="-1"></h2>
-        </div>
-        <button
-          id="vault-dialog-close"
-          type="button"
-          class="icon-button"
-          aria-label="Close"
-          data-i18n-aria-label="Close"
-        >
-          ×
-        </button>
-      </div>
-      <p
-        id="vault-legacy-note"
-        class="vault-notice"
-        hidden
-        data-i18n="Older keys stay in their original workspace. They cannot be exported or protected by this new password. Creating a protected space makes a different public key; share that new key with your contacts."
-      >
-        Older keys stay in their original workspace. They cannot be exported or protected by this
-        new password. Creating a protected space makes a different public key; share that new key
-        with your contacts.
-      </p>
-      <div id="vault-empty" hidden>
-        <p
-          data-i18n="Start a chat to set a password or save a backup. You can also restore a previous chat."
-        >
-          Start a chat to set a password or save a backup. You can also restore a previous chat.
-        </p>
-        <div class="vault-actions">
-          <button type="button" class="primary" id="vault-start" data-i18n="Start a chat">
-            Start a chat
-          </button>
-          <button
-            type="button"
-            class="secondary"
-            id="vault-restore"
-            data-i18n="Restore an existing chat"
-          >
-            Restore an existing chat
-          </button>
-        </div>
-      </div>
-      <form id="vault-form" novalidate>
-        <div data-vault-modes="words">
-          <p
-            data-i18n="Write these 24 words on paper, in order. They are your private key. Never send them to anyone or use an existing cryptocurrency wallet phrase."
-          >
-            Write these 24 words on paper, in order. They are your private key. Never send them to
-            anyone or use an existing cryptocurrency wallet phrase.
-          </p>
-          <ol
-            id="recovery-word-list"
-            class="recovery-words"
-            dir="ltr"
-            aria-label="Recovery words"
-            data-i18n-aria-label="Recovery words"
-          ></ol>
-          <p
-            data-i18n="The words restore your identity. To restore conversations and contacts, keep an encrypted backup file too."
-          >
-            The words restore your identity. To restore conversations and contacts, keep an
-            encrypted backup file too.
-          </p>
-        </div>
-        <div data-vault-modes="restore recover">
-          <label for="vault-recovery-input" data-i18n="24 recovery words">24 recovery words</label
-          ><textarea
-            id="vault-recovery-input"
-            rows="3"
-            autocomplete="off"
-            autocapitalize="none"
-            spellcheck="false"
-            dir="ltr"
-            maxlength="512"
-          ></textarea>
-          <p data-i18n="Use only the recovery words from this app. They are never uploaded.">
-            Use only the recovery words from this app. They are never uploaded.
-          </p>
-        </div>
-        <div data-vault-modes="restore">
-          <label for="vault-restore-file" data-i18n="Encrypted backup file (optional)"
-            >Encrypted backup file (optional)</label
-          ><input id="vault-restore-file" type="file" accept=".json,application/json" /><label
-            for="vault-backup-password"
-            data-i18n="Backup password (if not using recovery words)"
-            >Backup password (if not using recovery words)</label
-          ><input
-            id="vault-backup-password"
-            type="password"
-            autocomplete="current-password"
-            maxlength="1024"
-          />
-          <p
-            data-i18n="You can restore an encrypted file with its password or your 24 words. Without a file, words restore the identity with an empty conversation list."
-          >
-            You can restore an encrypted file with its password or your 24 words. Without a file,
-            words restore the identity with an empty conversation list.
-          </p>
-        </div>
-        <div data-vault-modes="backup">
-          <p
-            data-i18n="Choose a password for this backup file. This does not add a password to your app."
-          >
-            Choose a password for this backup file. This does not add a password to your app.
-          </p>
-        </div>
-        <div id="vault-current-password-section">
-          <label for="vault-current-password" data-i18n="Current password">Current password</label
-          ><input
-            id="vault-current-password"
-            type="password"
-            autocomplete="current-password"
-            maxlength="1024"
-          />
-        </div>
-        <div data-vault-modes="unlock recover restore password backup">
-          <label id="vault-password-label" for="vault-password"></label
-          ><input
-            id="vault-password"
-            type="password"
-            maxlength="1024"
-            autocomplete="new-password"
-          />
-        </div>
-        <div data-vault-modes="recover restore password backup">
-          <label for="vault-confirm-password" data-i18n="Confirm new password"
-            >Confirm new password</label
-          ><input
-            id="vault-confirm-password"
-            type="password"
-            autocomplete="new-password"
-            maxlength="1024"
-          />
-          <p
-            id="vault-password-note"
-            data-i18n="Use a password of at least 12 characters. A long, unique passphrase is best."
-          >
-            Use a password of at least 12 characters. A long, unique passphrase is best.
-          </p>
-        </div>
-        <div data-vault-modes="restore">
-          <p
-            data-i18n="Leave the local password empty to open chats directly on this device. You can add one later."
-          >
-            Leave the local password empty to open chats directly on this device. You can add one
-            later.
-          </p>
-        </div>
-        <div id="vault-manage-protected" hidden>
-          <p
-            id="vault-device-note"
-            data-i18n="Password protection is off. This browser can open your chats automatically. Anyone using this browser profile can read them."
-          >
-            Password protection is off. This browser can open your chats automatically. Anyone using
-            this browser profile can read them.
-          </p>
-          <p
-            id="vault-protected-note"
-            data-i18n="Your keys, contacts, and chat history are encrypted at rest. Lock now when sharing your device. Sealed locks after one minute in the background; the privacy curtain hides messages immediately."
-          >
-            Your keys, contacts, and chat history are encrypted at rest. Lock now when sharing your
-            device. Sealed locks after one minute in the background; the privacy curtain hides
-            messages immediately.
-          </p>
-          <div class="vault-actions">
-            <button
-              id="vault-change-password"
-              type="button"
-              class="secondary"
-              data-i18n="Add password protection"
-            >
-              Add password protection</button
-            ><button
-              id="vault-show-words"
-              type="button"
-              class="secondary"
-              data-i18n="Back up recovery words"
-            >
-              Back up recovery words</button
-            ><button
-              id="vault-export"
-              type="button"
-              class="secondary"
-              data-i18n="Download encrypted backup"
-            >
-              Download encrypted backup</button
-            ><button
-              id="vault-import"
-              type="button"
-              class="secondary"
-              data-i18n="Import encrypted backup"
-            >
-              Import encrypted backup</button
-            ><button id="vault-lock" type="button" class="secondary" data-i18n="Lock now">
-              Lock now
-            </button>
-          </div>
-          <input id="vault-import-file" type="file" accept=".json,application/json" hidden />
-          <p
-            data-i18n="These options are optional. Without a backup, clearing browser data or losing this device can lose your chats."
-          >
-            These options are optional. Without a backup, clearing browser data or losing this
-            device can lose your chats.
-          </p>
-        </div>
-        <button type="submit" id="vault-submit" class="primary wide"></button>
-      </form>
-      <div class="vault-actions">
-        <button
-          id="vault-recover-button"
-          type="button"
-          class="text-button"
-          data-i18n="Forgot password? Use recovery words"
-        >
-          Forgot password? Use recovery words</button
-        ><button
-          id="vault-create-new"
-          type="button"
-          class="secondary"
-          data-i18n="Create a recoverable identity"
-        >
-          Create a recoverable identity</button
-        ><button
-          id="vault-switch-protected"
-          type="button"
-          class="secondary"
-          data-i18n="Open protected space"
-        >
-          Open protected space</button
-        ><button
-          id="vault-open-legacy"
-          type="button"
-          class="text-button"
-          data-i18n="Open older workspace"
-        >
-          Open older workspace
-        </button>
-      </div>
-      <p id="vault-status" class="status" role="status"></p>
-    </dialog>
     <dialog id="install-dialog" aria-labelledby="install-title">
       <div class="dialog-header">
         <h2 id="install-title" data-i18n="Sealed, anywhere.">Sealed, anywhere.</h2>
@@ -1617,14 +1606,6 @@
         Request persistent storage
       </button>
       <p id="install-storage" class="status" role="status"></p>
-      <p
-        id="install-update"
-        hidden
-        class="vault-notice"
-        data-i18n="An update is ready. Save your work, then close every Sealed tab and app window and reopen."
-      >
-        An update is ready. Save your work, then close every Sealed tab and app window and reopen.
-      </p>
     </dialog>
   </body>
 </html>

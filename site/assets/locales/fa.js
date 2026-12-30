@@ -1,4 +1,19 @@
 export default {
+  'Update now': 'به‌روزرسانی اکنون',
+  Later: 'بعداً',
+  'Check for updates': 'بررسی به‌روزرسانی‌ها',
+  'Sealed {version} is ready': 'نسخهٔ {version} برنامهٔ Sealed آماده است',
+  'Update available': 'به‌روزرسانی در دسترس است',
+  'Reload to update. Saved chats stay on this device.':
+    'برای به‌روزرسانی، صفحه را دوباره بارگیری کنید. گفتگوهای ذخیره‌شده روی این دستگاه می‌مانند.',
+  'Updated to Sealed {version}': 'Sealed به نسخهٔ {version} به‌روز شد',
+  'Update failed. Try again when online.':
+    'به‌روزرسانی انجام نشد. پس از اتصال به اینترنت دوباره تلاش کنید.',
+  'Checking for updates…': 'در حال بررسی به‌روزرسانی‌ها…',
+  'Sealed is up to date.': 'Sealed به‌روز است.',
+  'Finish your draft or save your settings first.':
+    'ابتدا پیش‌نویس خود را تکمیل کنید یا تنظیمات را ذخیره کنید.',
+  'Updating…': 'در حال به‌روزرسانی…',
   'Skip to workspace': 'رفتن به فضای گفتگو',
   'Contacts and identity': 'مخاطبان و هویت',
   'Sealed home': 'صفحهٔ اصلی Sealed',

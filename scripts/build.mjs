@@ -5,6 +5,8 @@ import { createHash } from 'node:crypto';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const site = path.join(root, 'site');
+const { version } = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
+if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('Expected a numeric release version.');
 const output = path.join(root, 'dist');
 const html = await readFile(path.join(site, 'index.html'), 'utf8');
 if (/\{\{|@include|https?:\/\/[^"']+\.(?:js|css)/i.test(html)) {
@@ -59,13 +61,23 @@ async function listFiles(directory, relative = '') {
   return files.sort();
 }
 const files = await listFiles(output);
-const shellHash = createHash('sha256');
+const shellHash = createHash('sha256').update(version);
 for (const file of files) shellHash.update(file).update(await readFile(path.join(output, file)));
 const worker = await readFile(path.join(site, 'sw.js'), 'utf8');
 shellHash.update(worker);
+const build = shellHash.digest('hex').slice(0, 20);
+const index = (await readFile(path.join(output, 'index.html'), 'utf8'))
+  .replace('name="sealed-build" content="dev"', `name="sealed-build" content="${build}"`)
+  .replace('dir="ltr">dev</span>', `dir="ltr">v${version}</span>`);
+await writeFile(path.join(output, 'index.html'), index);
+await writeFile(
+  path.join(output, 'update.html'),
+  index.replace('<head>', '<head><meta name="robots" content="noindex" />'),
+);
 await writeFile(
   path.join(output, 'sw.js'),
   worker
-    .replace('__SEALED_VERSION__', shellHash.digest('hex').slice(0, 20))
+    .replace('__SEALED_VERSION__', build)
+    .replace('__SEALED_RELEASE__', version)
     .replace('__SEALED_FILES__', JSON.stringify(files)),
 );

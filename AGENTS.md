@@ -40,6 +40,7 @@ Applies to this standalone repository, including scripts, tests, documentation, 
 
 - Build the complete versioned precache list. Never cache messages, backup exports, private data, or cross-origin responses in the service worker. Keep the scope relative for GitHub Pages project paths.
 - Do not force service-worker updates into an active conversation. Test offline reload by stopping the preview server, then restore the preview afterward.
+- Set the release in package.json. Keep the online update.html entry outside the offline cache, use the same storage scope, and test waiting, explicit activation, and version mismatch before publishing.
 - A recovery phrase represents a new Sealed identity only; it is not a cryptocurrency wallet. Do not change BIP39 encoding, the key mapping, vault context strings, backup format, or password derivation settings without explicit versioning and compatibility tests.
 - Failed password/recovery/backup operations must preserve current data. Use atomic revision checks to avoid overwriting concurrent changes; merge only same-identity backups. Do not silently replace any legacy or protected identity.
 - Maintain clear setup, lock, background timeout, backup, recovery, and legacy-workspace instructions in all seven languages. Never claim universal install support or permanent browser retention.

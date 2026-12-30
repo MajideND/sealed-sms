@@ -1,5 +1,6 @@
 // Build replaces these placeholders with the complete, versioned app shell.
 const VERSION = '__SEALED_VERSION__';
+const RELEASE = '__SEALED_RELEASE__';
 const FILES = __SEALED_FILES__;
 const PREFIX = `sealed-shell:${self.registration.scope}:`;
 const CACHE = `${PREFIX}${VERSION}`;
@@ -11,12 +12,24 @@ self.addEventListener('install', (event) => {
       const cache = await caches.open(CACHE);
       try {
         await cache.addAll(FILES.map((path) => new Request(absolute(path), { cache: 'reload' })));
+        const index = await cache.match(absolute('index.html'));
+        if (!(await index.text()).includes(`name="sealed-build" content="${VERSION}"`)) {
+          throw new Error('The published app is still updating.');
+        }
       } catch (error) {
         await caches.delete(CACHE);
         throw error;
       }
     })(),
   );
+});
+self.addEventListener('message', (event) => {
+  if (!event.source?.url?.startsWith(self.registration.scope)) return;
+  if (event.data === 'sealed-version') {
+    event.source.postMessage({ type: 'sealed-version', version: RELEASE, build: VERSION });
+  } else if (event.data === 'sealed-activate') {
+    event.waitUntil(self.skipWaiting());
+  }
 });
 self.addEventListener('activate', (event) => {
   event.waitUntil(

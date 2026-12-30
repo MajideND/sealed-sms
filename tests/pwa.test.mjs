@@ -4,7 +4,7 @@ import { readFile, readdir, access } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
 
 const template = await readFile(new URL('../site/sw.js', import.meta.url), 'utf8');
-function worker({ failInstall = false } = {}) {
+function worker({ failInstall = false, htmlVersion = 'test-release' } = {}) {
   const handlers = {},
     cachesByName = new Map(),
     requested = [];
@@ -13,6 +13,7 @@ function worker({ failInstall = false } = {}) {
   cachesByName.set(`${prefix}old`, new Map());
   cachesByName.set('another-app-cache', new Map());
   let claimed = false,
+    skipped = false,
     network = 0;
   const caches = {
     async open(name) {
@@ -23,7 +24,10 @@ function worker({ failInstall = false } = {}) {
           if (failInstall) throw new Error('Offline during install');
           for (const request of requests) {
             requested.push(request.url);
-            entries.set(request.url, { body: request.url });
+            entries.set(request.url, {
+              body: request.url,
+              text: async () => `<meta name="sealed-build" content="${htmlVersion}">`,
+            });
           }
         },
         async match(request) {
@@ -48,6 +52,9 @@ function worker({ failInstall = false } = {}) {
     {
       self: {
         registration: { scope },
+        async skipWaiting() {
+          skipped = true;
+        },
         clients: {
           async claim() {
             claimed = true;
@@ -73,6 +80,7 @@ function worker({ failInstall = false } = {}) {
     requested,
     prefix,
     claimed: () => claimed,
+    skipped: () => skipped,
     network: () => network,
   };
 }
@@ -128,6 +136,26 @@ test('incomplete offline installation removes only the incomplete new cache', as
   assert.ok(!w.cachesByName.has(`${w.prefix}test-release`));
   assert.ok(w.cachesByName.has(`${w.prefix}old`));
   assert.ok(w.cachesByName.has('another-app-cache'));
+});
+
+test('a stale HTML response cannot replace the last working offline build', async () => {
+  const w = worker({ htmlVersion: 'older-release' });
+  await assert.rejects(lifecycle(w.handlers.install), /still updating/);
+  assert.ok(w.cachesByName.has(`${w.prefix}old`));
+  assert.ok(!w.cachesByName.has(`${w.prefix}test-release`));
+});
+
+test('only an explicit in-scope activation request skips the waiting phase', async () => {
+  const w = worker();
+  await lifecycle(w.handlers.install);
+  assert.equal(w.skipped(), false);
+  const send = (url, data) =>
+    lifecycle((event) => w.handlers.message({ ...event, data, source: { url, postMessage() {} } }));
+  await send('https://example.invalid/another-app/', 'sealed-activate');
+  await send('https://example.invalid/custom-project/', 'sealed-version');
+  assert.equal(w.skipped(), false);
+  await send('https://example.invalid/custom-project/', 'sealed-activate');
+  assert.equal(w.skipped(), true);
 });
 
 test('manifest keeps install scope relative and ships real icons and startup art', async () => {

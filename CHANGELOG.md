@@ -1,8 +1,11 @@
 # Changelog
 
-## 1.3.0 — unreleased
+## 1.3.1 — 2026-12-30
 
-- Open password and backup controls directly from the top of Settings. Before the first chat, choose Start or Restore explicitly; browsing settings no longer creates keys.
+- Show a translated release notice, Update now and Later, plus a manual check and current version in Settings. Updating one tab does not reload other tabs or clear local storage.
+- Verify that the offline worker and downloaded page belong to the same build before switching. Provide an online refresh link for older cached versions.
+
+- Manage passwords, recovery words and encrypted backups in the first section of Settings. The separate sidebar entry and second dialog have been removed. Before the first chat, choose Start or Restore explicitly; browsing settings no longer creates keys.
 
 - Start a two-person chat immediately, without a demo, password, recovery-word confirmation, or backup checklist.
 - Add password protection later without changing identity, contacts, or messages. Existing protected spaces remain protected.

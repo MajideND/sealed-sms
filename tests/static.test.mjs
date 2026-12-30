@@ -9,9 +9,13 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const html = await readFile(new URL('../site/index.html', import.meta.url), 'utf8');
 const script = (
   await Promise.all(
-    ['sms-tool.js', 'qr-controller.js', 'vault-controller.js', 'pwa-controller.js'].map((file) =>
-      readFile(new URL(`../site/assets/${file}`, import.meta.url), 'utf8'),
-    ),
+    [
+      'sms-tool.js',
+      'qr-controller.js',
+      'vault-controller.js',
+      'pwa-controller.js',
+      'updates.js',
+    ].map((file) => readFile(new URL(`../site/assets/${file}`, import.meta.url), 'utf8')),
   )
 ).join('\n');
 
@@ -55,7 +59,20 @@ test('build emits only static assets and supports a GitHub Pages project subdire
   const built = await readFile(path.join(root, 'dist/index.html'), 'utf8');
   const assetDirectory = built.match(/\.\/(assets-[a-f0-9]{16})\//)?.[1];
   assert.ok(assetDirectory, 'Built assets need a content-versioned directory');
-  assert.equal(built.replaceAll(`./${assetDirectory}/`, './assets/'), html);
+  const { version } = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
+  const worker = await readFile(path.join(root, 'dist/sw.js'), 'utf8');
+  const build = worker.match(/const VERSION = '([a-f0-9]{20})'/)?.[1];
+  assert.ok(build);
+  assert.ok(worker.includes(`const RELEASE = '${version}'`));
+  assert.equal(
+    built.replaceAll(`./${assetDirectory}/`, './assets/'),
+    html
+      .replace('name="sealed-build" content="dev"', `name="sealed-build" content="${build}"`)
+      .replace('dir="ltr">dev</span>', `dir="ltr">v${version}</span>`),
+  );
+  const refresh = await readFile(path.join(root, 'dist/update.html'), 'utf8');
+  assert.equal(refresh.replace('<meta name="robots" content="noindex" />', ''), built);
+  assert.ok(!worker.includes('update.html'));
   for (const file of [
     'sms-tool.js',
     'sms-crypto.js',

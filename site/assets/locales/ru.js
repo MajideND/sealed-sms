@@ -1,4 +1,19 @@
 export default {
+  'Update now': 'Обновить сейчас',
+  Later: 'Позже',
+  'Check for updates': 'Проверить обновления',
+  'Sealed {version} is ready': 'Доступна версия Sealed {version}',
+  'Update available': 'Доступно обновление',
+  'Reload to update. Saved chats stay on this device.':
+    'Перезагрузите страницу для обновления. Сохранённые чаты останутся на этом устройстве.',
+  'Updated to Sealed {version}': 'Sealed обновлён до версии {version}',
+  'Update failed. Try again when online.':
+    'Не удалось обновить приложение. Повторите попытку при подключении к интернету.',
+  'Checking for updates…': 'Проверяем обновления…',
+  'Sealed is up to date.': 'Установлена последняя версия Sealed.',
+  'Finish your draft or save your settings first.':
+    'Сначала завершите черновик или сохраните настройки.',
+  'Updating…': 'Идёт обновление…',
   'Skip to workspace': 'Перейти к переписке',
   'Contacts and identity': 'Контакты и личность',
   'Sealed home': 'Главная Sealed',

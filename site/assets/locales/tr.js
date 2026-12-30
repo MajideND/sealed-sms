@@ -1,4 +1,19 @@
 export default {
+  'Update now': 'Şimdi güncelle',
+  Later: 'Daha sonra',
+  'Check for updates': 'Güncellemeleri denetle',
+  'Sealed {version} is ready': 'Sealed {version} hazır',
+  'Update available': 'Güncelleme mevcut',
+  'Reload to update. Saved chats stay on this device.':
+    'Güncellemek için sayfayı yenileyin. Kayıtlı sohbetleriniz bu cihazda kalır.',
+  'Updated to Sealed {version}': 'Sealed {version} sürümüne güncellendi',
+  'Update failed. Try again when online.':
+    'Güncelleme başarısız oldu. İnternete bağlandığınızda tekrar deneyin.',
+  'Checking for updates…': 'Güncellemeler denetleniyor…',
+  'Sealed is up to date.': 'Sealed güncel.',
+  'Finish your draft or save your settings first.':
+    'Önce taslağınızı tamamlayın veya ayarlarınızı kaydedin.',
+  'Updating…': 'Güncelleniyor…',
   'Skip to workspace': 'Sohbet alanına geç',
   'Contacts and identity': 'Kişiler ve kimlik',
   'Sealed home': 'Sealed ana sayfa',

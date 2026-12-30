@@ -19,6 +19,8 @@ export function setupVault({
   stopCamera,
   shareKey,
 }) {
+  const dialog = $('settings-dialog');
+  let view = 0;
   let mode = 'manage',
     busy = false,
     autoLock = null,
@@ -28,7 +30,7 @@ export function setupVault({
     unlock: 'Unlock your private space',
     recover: 'Recover access',
     restore: 'Restore a private space',
-    manage: 'Storage & recovery',
+    manage: 'Password & backups',
     password: 'Password protection',
     backup: 'Protect your backup',
     authorize: 'Recovery words',
@@ -42,7 +44,10 @@ export function setupVault({
     report(message, error, 'vault-status');
   }
   function refreshLanguage() {
+    const standalone = $('preference-options').hidden;
+    $('settings-title').textContent = t(standalone ? titles[mode] : 'Settings');
     $('vault-title').textContent = t(titles[mode]);
+    $('vault-cancel').textContent = t(mode === 'words' ? 'Close' : 'Cancel');
     $('vault-submit').textContent = t(
       mode === 'unlock'
         ? 'Unlock'
@@ -63,29 +68,39 @@ export function setupVault({
             ? 'Backup password'
             : 'New password',
     );
-    $('vault-change-password').textContent = t(
+    $('vault-password-action').textContent = t(
       getStore()?.vault.isPasswordProtected() ? 'Change password' : 'Add password protection',
     );
   }
-  async function show(next = 'manage', phrase = '') {
-    if (!getStore() || busy) return;
+  async function show(next, phrase = '', standalone = false) {
+    const store = getStore();
+    if (busy || !store) return;
+    const request = ++view;
     clearSecrets();
-    mode = next;
-    const store = getStore(),
-      exists = await store.vault.exists(),
-      legacy = store.kind === 'legacy',
-      hasLegacy = await store.hasLegacy();
-    $('vault-empty').hidden = mode !== 'manage' || exists || legacy;
+    const [exists, hasLegacy] = await Promise.all([store.vault.exists(), store.hasLegacy()]);
+    if (request !== view || (!standalone && !dialog.open)) return;
+    const legacy = store.kind === 'legacy';
+    const locked = !legacy && exists && !store.vault.isUnlocked();
+    mode = next === 'manage' && locked ? 'unlock' : next;
+    const managing = mode === 'manage';
     const protectedByPassword = store.vault.isPasswordProtected();
-    for (const element of document.querySelectorAll('[data-vault-modes]'))
+    $('settings-vault').hidden = false;
+    $('preference-options').hidden = standalone;
+    $('vault-title').hidden = standalone;
+    $('vault-empty').hidden = !managing || exists || legacy;
+    for (const element of document.querySelectorAll('[data-vault-modes]')) {
       element.hidden = !element.dataset.vaultModes.split(' ').includes(mode);
-    $('vault-manage-protected').hidden = mode !== 'manage' || legacy || !exists;
-    $('vault-legacy-note').hidden = !hasLegacy;
-    $('vault-create-new').hidden = mode !== 'manage' || !legacy || exists;
-    $('vault-switch-protected').hidden = mode !== 'manage' || !legacy || !exists;
-    $('vault-open-legacy').hidden = !hasLegacy || legacy;
+    }
+    $('vault-manage-protected').hidden = !managing || legacy || !exists;
+    $('vault-legacy-note').hidden = !managing || !legacy;
+    $('vault-create-new').hidden = !managing || !legacy || exists;
+    $('vault-switch-protected').hidden = !managing || !legacy || !exists;
+    $('vault-open-legacy').hidden = !hasLegacy || legacy || (!managing && mode !== 'unlock');
     $('vault-recover-button').hidden = mode !== 'unlock';
-    $('vault-submit').hidden = ['manage', 'words'].includes(mode);
+    $('vault-navigation').hidden = mode !== 'unlock' && !(managing && (hasLegacy || legacy));
+    $('vault-form-actions').hidden = managing;
+    $('vault-submit').hidden = mode === 'words';
+    $('vault-cancel').hidden = standalone || mode === 'unlock';
     $('vault-current-password-section').hidden = !(
       (mode === 'password' && protectedByPassword) ||
       mode === 'authorize'
@@ -95,24 +110,42 @@ export function setupVault({
     $('vault-device-note').hidden = protectedByPassword;
     $('vault-protected-note').hidden = !protectedByPassword;
     $('vault-password').autocomplete = mode === 'unlock' ? 'current-password' : 'new-password';
-    if (mode === 'words')
+    if (mode === 'words') {
+      if (document.hidden) return;
       for (const word of phrase.split(' ')) {
         const item = document.createElement('li');
         item.textContent = word;
         $('recovery-word-list').append(item);
       }
+    }
     refreshLanguage();
     status('');
-    openDialog('vault-dialog');
-    $(
-      mode === 'unlock'
-        ? 'vault-password'
-        : ['recover', 'restore'].includes(mode)
-          ? 'vault-recovery-input'
-          : mode === 'authorize'
-            ? 'vault-current-password'
-            : 'vault-title',
-    ).focus();
+    if (standalone) openDialog('settings-dialog');
+    dialog.scrollTop = 0;
+    const focus = {
+      manage: 'settings-title',
+      unlock: 'vault-password',
+      recover: 'vault-recovery-input',
+      restore: 'vault-recovery-input',
+      password: protectedByPassword ? 'vault-current-password' : 'vault-password',
+      backup: 'vault-password',
+      authorize: 'vault-current-password',
+      words: 'vault-title',
+    };
+    $(focus[mode]).focus({ preventScroll: true });
+  }
+  async function openSettings() {
+    if (busy) return;
+    $('settings-vault').hidden = true;
+    $('preference-options').hidden = false;
+    $('settings-title').textContent = t('Settings');
+    openDialog('settings-dialog');
+    try {
+      if (!getStore()) throw new Error('Storage is unavailable. Check your browser permissions.');
+      await show('manage');
+    } catch (error) {
+      report(errorText(error), true, 'settings-status');
+    }
   }
   async function activateStore() {
     resetWorkspace();
@@ -142,7 +175,7 @@ export function setupVault({
         store.useVault();
         if (store.vault.isPasswordProtected() && !store.vault.isUnlocked()) {
           busy = false;
-          return await show('unlock');
+          return await show('unlock', '', true);
         }
         if (!store.vault.isUnlocked()) await store.vault.unlock();
       } else {
@@ -180,13 +213,14 @@ export function setupVault({
     resetWorkspace();
     clearSecrets();
     announce('locked');
-    await show('unlock');
+    await show('unlock', '', true);
   }
   $('vault-form').addEventListener('submit', async (event) => {
     event.preventDefault();
     if (busy || ['manage', 'words'].includes(mode)) return;
     busy = true;
     $('vault-submit').disabled = true;
+    $('preference-options').inert = true;
     status('Opening on this device…');
     let secret,
       phrase = '',
@@ -243,6 +277,7 @@ export function setupVault({
         $(id).value = '';
       busy = false;
       $('vault-submit').disabled = false;
+      $('preference-options').inert = false;
       if (phrase && !document.hidden) await show('words', phrase);
       if (confirmation && !document.hidden) {
         await show('manage');
@@ -255,32 +290,24 @@ export function setupVault({
       }
     }
   });
-  $('vault-dialog').addEventListener('cancel', (event) => {
+  dialog.addEventListener('cancel', (event) => {
     if (busy) event.preventDefault();
   });
-  $('vault-dialog').addEventListener('close', () => {
-    if (!busy && !$('vault-dialog').open) clearSecrets();
-  });
-  $('vault-dialog-close').addEventListener('click', () => {
-    if (!busy) $('vault-dialog').close();
-  });
-  async function openStorage() {
-    const store = getStore();
-    try {
-      if (!store) throw new Error('Storage is unavailable. Check your browser permissions.');
-      const locked =
-        store.kind === 'vault' && (await store.vault.exists()) && !store.vault.isUnlocked();
-      await show(locked ? 'unlock' : 'manage');
-    } catch (error) {
-      report(errorText(error), true, $('settings-dialog').open ? 'settings-status' : 'sms-status');
+  dialog.addEventListener('close', () => {
+    if (!dialog.open) {
+      clearSecrets();
     }
-  }
-  $('open-vault').addEventListener('click', openStorage);
-  $('settings-vault').addEventListener('click', openStorage);
+  });
+  $('settings-close').addEventListener('click', () => {
+    if (!busy) dialog.close();
+  });
+  $('vault-cancel').addEventListener('click', () => show('manage'));
   $('vault-start').addEventListener('click', quickStart);
   $('vault-restore').addEventListener('click', () => show('restore'));
-  $('restore-space').addEventListener('click', () => show('restore'));
-  $('vault-recover-button').addEventListener('click', () => show('recover'));
+  $('restore-space').addEventListener('click', () => show('restore', '', true));
+  $('vault-recover-button').addEventListener('click', () =>
+    show('recover', '', $('preference-options').hidden),
+  );
   $('vault-create-new').addEventListener('click', quickStart);
   $('vault-change-password').addEventListener('click', () => show('password'));
   $('vault-lock').addEventListener('click', lock);
@@ -289,8 +316,9 @@ export function setupVault({
     try {
       if (getStore().vault.isPasswordProtected()) await show('authorize');
       else {
+        const request = view;
         const phrase = await getStore().vault.recoveryPhrase();
-        if (!document.hidden) await show('words', phrase);
+        if (request === view && !document.hidden && dialog.open) await show('words', phrase);
       }
     } catch (error) {
       status(errorText(error), true);
@@ -345,8 +373,8 @@ export function setupVault({
     if (!document.hidden && hiddenAt && Date.now() - hiddenAt >= 60000) lock();
     if (document.hidden) {
       hiddenAt = Date.now();
-      if (!busy && $('vault-dialog').open) {
-        $('vault-dialog').close();
+      if (dialog.open) {
+        dialog.close();
         clearSecrets();
       }
       autoLock = setTimeout(lock, 60000);
@@ -364,12 +392,12 @@ export function setupVault({
     const store = getStore();
     if (store.kind === 'vault' && (await store.vault.exists())) {
       resetWorkspace();
-      if (store.vault.isPasswordProtected()) await show('unlock');
+      if (store.vault.isPasswordProtected()) await show('unlock', '', true);
       else {
         await store.vault.unlock();
         await activateStore();
       }
     } else if (store.kind === 'legacy') await activateStore();
   }
-  return { show, lock, startup, create: quickStart, refreshLanguage };
+  return { openSettings, lock, startup, create: quickStart, refreshLanguage };
 }
