@@ -160,6 +160,42 @@ try {
   await first.create(createRecoverySecret(), password);
   await rejects(() => first.importBackup(backup));
   pass('Removal boundaries and different-identity import are handled without overwriting data');
+  await first.erase();
+  const fastSecret = createRecoverySecret();
+  const fastIdentity = await first.create(fastSecret, null);
+  fastSecret.fill(0);
+  assert(!first.isPasswordProtected(), 'Quick start enabled a password');
+  await first.saveContact(contact, fastIdentity.id);
+  const quickMessage = await encryptMessage(fastIdentity, bob.publicKeyText, 'Quick chat fixture');
+  await first.addMessage(
+    { ...message, id: quickMessage.id, envelope: quickMessage.compact },
+    fastIdentity.id,
+  );
+  first.close();
+  first = await openVaultStore(names[0]);
+  assert(!first.isPasswordProtected(), 'Reload unexpectedly requires a password');
+  await first.unlock();
+  assert((await first.identity()).id === fastIdentity.id, 'Device reopen changed identity');
+  const quickWords = await first.recoveryPhrase();
+  assert(quickWords.split(' ').length === 24, 'Optional words unavailable');
+  await rejects(() => first.exportBackup());
+  const portable = parseBackup(await first.exportBackup('Synthetic optional backup password'));
+  assert(!('deviceKey' in portable), 'Local unlocking key exported');
+  assert(!first.isPasswordProtected(), 'Export added an app password');
+  await first.changePassword('', 'Synthetic optional app password');
+  assert(first.isPasswordProtected(), 'Password upgrade not enabled');
+  assert((await first.identity()).id === fastIdentity.id, 'Password upgrade changed identity');
+  first.lock();
+  await rejects(() => first.unlock());
+  await first.unlock('Synthetic optional app password');
+  assert((await first.messages(bob.id)).length === 1, 'Password upgrade lost history');
+  assert(
+    (await first.recoveryPhrase('Synthetic optional app password')) === quickWords,
+    'Upgrade changed recovery words',
+  );
+  pass(
+    'Quick start skips passwords/backups; later password and portable backup preserve keys and chats',
+  );
   document.title = 'PASS — Sealed vault tests';
 } catch (error) {
   output.textContent = `${lines.join('\n')}\nFAIL ${error.message}`;

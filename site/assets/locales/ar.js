@@ -465,4 +465,54 @@ export default {
     'تُشفّر مفاتيحك وجهات اتصالك وسجل محادثاتك عند التخزين. اقفل التطبيق عند مشاركة جهازك. يُقفل Sealed بعد دقيقة في الخلفية؛ وتخفي ستارة الخصوصية الرسائل فوراً.',
   'A public key to share. A private key under your control.':
     'مفتاح عام للمشاركة ومفتاح خاص تحت سيطرتك.',
+  'Password & backups': 'كلمة المرور والنسخ الاحتياطية',
+  'Start a chat to set a password or save a backup. You can also restore a previous chat.':
+    'ابدأ محادثة لتعيين كلمة مرور أو حفظ نسخة احتياطية. يمكنك أيضًا استعادة محادثة سابقة.',
+  'Start a chat': 'بدء محادثة',
+  'Start a chat.': 'ابدأ محادثة.',
+  'Keep it private.': 'واجعلها خاصة.',
+  'JUST THE TWO OF YOU': 'أنتما الاثنان فقط',
+  'HOW TO CHAT': 'كيفية الدردشة',
+  'A private conversation for two people. Exchange keys once, then send encrypted messages through SMS or your usual messenger.':
+    'محادثة خاصة بين شخصين. تبادلا المفاتيح مرة واحدة، ثم أرسلا الرسائل المشفرة عبر SMS أو تطبيق المراسلة المعتاد.',
+  'No account or setup checklist. Passwords and backups are optional in settings.':
+    'بلا حساب أو خطوات إعداد. كلمة المرور والنسخ الاحتياطية اختيارية في الإعدادات.',
+  'Restore an existing chat': 'استعادة محادثة سابقة',
+  'Share your key': 'شارك مفتاحك',
+  'Send your public key or let the other person scan your QR code.':
+    'أرسل مفتاحك العام أو دع الشخص الآخر يمسح رمز QR الخاص بك.',
+  'Add their key': 'أضف مفتاح الطرف الآخر',
+  'Paste or scan their key, then compare your shared verification code.':
+    'الصق مفتاحه أو امسحه، ثم قارنا رمز التحقق المشترك.',
+  'Write, copy, send': 'اكتب، انسخ، أرسل',
+  'Write here, copy the encrypted text into your messenger, and paste their reply here to read it.':
+    'اكتب هنا، وانسخ النص المشفر إلى تطبيق المراسلة، ثم الصق الرد هنا لقراءته.',
+  'Saved on this device': 'محفوظ على هذا الجهاز',
+  'Your chats stay in this browser. You can add a password or save a backup later.':
+    'تبقى محادثاتك في هذا المتصفح. يمكنك إضافة كلمة مرور أو حفظ نسخة احتياطية لاحقاً.',
+  'Next: add their key': 'التالي: إضافة مفتاحه',
+  'Add password protection': 'إضافة حماية بكلمة مرور',
+  'Password protection': 'الحماية بكلمة مرور',
+  'Back up recovery words': 'حفظ كلمات الاسترداد',
+  'Show recovery words': 'عرض كلمات الاسترداد',
+  'Protect your backup': 'احمِ نسختك الاحتياطية',
+  'Backup password': 'كلمة مرور النسخة الاحتياطية',
+  'Local password (optional)': 'كلمة مرور محلية (اختيارية)',
+  'Choose a password for this backup file. This does not add a password to your app.':
+    'اختر كلمة مرور لملف النسخة الاحتياطية. لن تضيف هذه الخطوة كلمة مرور إلى التطبيق.',
+  'Leave the local password empty to open chats directly on this device. You can add one later.':
+    'اترك كلمة المرور المحلية فارغة لفتح المحادثات مباشرةً على هذا الجهاز. يمكنك إضافتها لاحقاً.',
+  'Password protection is off. This browser can open your chats automatically. Anyone using this browser profile can read them.':
+    'الحماية بكلمة مرور غير مفعّلة. يستطيع المتصفح فتح محادثاتك تلقائياً، ويمكن لأي شخص يستخدم ملف المتصفح هذا قراءتها.',
+  'These options are optional. Without a backup, clearing browser data or losing this device can lose your chats.':
+    'هذه الخيارات اختيارية. دون نسخة احتياطية، قد يؤدي مسح بيانات المتصفح أو فقدان الجهاز إلى فقدان محادثاتك.',
+  'Use Storage & recovery to add a password, save recovery words, or download an encrypted backup. Starting a chat does not require these steps.':
+    'من التخزين والاسترداد يمكنك إضافة كلمة مرور أو حفظ كلمات الاسترداد أو تنزيل نسخة مشفرة. لا يلزم أي من ذلك لبدء المحادثة.',
+  'New messages have no visible format label. Both people need the updated Sealed. Word encoding is not natural writing or guaranteed to avoid detection.':
+    'لا تحمل الرسائل الجديدة علامة تنسيق ظاهرة. يحتاج الطرفان إلى Sealed المحدّث. الترميز بالكلمات ليس كتابة طبيعية ولا يضمن تجنّب الاكتشاف.',
+  'Ready. Share your public key, then add the other person.':
+    'جاهز. شارك مفتاحك العام ثم أضف الشخص الآخر.',
+  'Your chat is ready.': 'محادثتك جاهزة.',
+  'English words': 'كلمات إنجليزية',
+  'Persian words': 'كلمات فارسية',
 };

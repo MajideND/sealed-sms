@@ -1,4 +1,4 @@
-import { decodeMessage, encodeMessage } from './sms-crypto.js';
+import { decodeMessage, encodeSharedMessage } from './sms-crypto.js';
 
 export const MAX_SMS_URI_LENGTH = 1800;
 
@@ -25,7 +25,7 @@ export function normalizePhone(value = '') {
 
 /** Accepts an encrypted envelope, never a message draft or a textarea value. */
 export function encryptedShareText(envelope, format = 'compact') {
-  return encodeMessage(decodeMessage(envelope), format);
+  return encodeSharedMessage(decodeMessage(envelope), format);
 }
 
 export function androidSmsLink(phone, envelope) {

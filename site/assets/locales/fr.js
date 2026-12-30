@@ -480,4 +480,54 @@ export default {
     'Vos clés, contacts et conversations sont chiffrés au repos. Verrouillez avant de prêter votre appareil. Sealed se verrouille après une minute en arrière-plan ; le rideau de confidentialité masque immédiatement les messages.',
   'A public key to share. A private key under your control.':
     'Une clé publique à partager. Une clé privée sous votre contrôle.',
+  'Password & backups': 'Mot de passe et sauvegardes',
+  'Start a chat to set a password or save a backup. You can also restore a previous chat.':
+    'Démarrez une conversation pour définir un mot de passe ou créer une sauvegarde. Vous pouvez aussi restaurer une ancienne conversation.',
+  'Start a chat': 'Démarrer une conversation',
+  'Start a chat.': 'Lancez la conversation.',
+  'Keep it private.': 'Gardez-la privée.',
+  'JUST THE TWO OF YOU': 'JUSTE VOUS DEUX',
+  'HOW TO CHAT': 'COMMENT DISCUTER',
+  'A private conversation for two people. Exchange keys once, then send encrypted messages through SMS or your usual messenger.':
+    'Une conversation privée à deux. Échangez vos clés une fois, puis envoyez des messages chiffrés par SMS ou votre messagerie habituelle.',
+  'No account or setup checklist. Passwords and backups are optional in settings.':
+    'Sans compte ni étapes de configuration. Mot de passe et sauvegardes sont facultatifs dans les réglages.',
+  'Restore an existing chat': 'Restaurer une conversation',
+  'Share your key': 'Partagez votre clé',
+  'Send your public key or let the other person scan your QR code.':
+    'Envoyez votre clé publique ou laissez l’autre personne scanner votre code QR.',
+  'Add their key': 'Ajoutez sa clé',
+  'Paste or scan their key, then compare your shared verification code.':
+    'Collez ou scannez sa clé, puis comparez votre code de vérification commun.',
+  'Write, copy, send': 'Écrivez, copiez, envoyez',
+  'Write here, copy the encrypted text into your messenger, and paste their reply here to read it.':
+    'Écrivez ici, copiez le texte chiffré dans votre messagerie, puis collez sa réponse ici pour la lire.',
+  'Saved on this device': 'Enregistré sur cet appareil',
+  'Your chats stay in this browser. You can add a password or save a backup later.':
+    'Vos conversations restent dans ce navigateur. Vous pourrez ajouter un mot de passe ou une sauvegarde plus tard.',
+  'Next: add their key': 'Ensuite : ajouter sa clé',
+  'Add password protection': 'Ajouter une protection par mot de passe',
+  'Password protection': 'Protection par mot de passe',
+  'Back up recovery words': 'Sauvegarder les mots de récupération',
+  'Show recovery words': 'Afficher les mots de récupération',
+  'Protect your backup': 'Protéger votre sauvegarde',
+  'Backup password': 'Mot de passe de la sauvegarde',
+  'Local password (optional)': 'Mot de passe local (facultatif)',
+  'Choose a password for this backup file. This does not add a password to your app.':
+    'Choisissez un mot de passe pour ce fichier de sauvegarde. Il ne protégera pas l’accès à l’application.',
+  'Leave the local password empty to open chats directly on this device. You can add one later.':
+    'Laissez le mot de passe local vide pour ouvrir directement vos conversations sur cet appareil. Vous pourrez en ajouter un plus tard.',
+  'Password protection is off. This browser can open your chats automatically. Anyone using this browser profile can read them.':
+    'La protection par mot de passe est désactivée. Ce navigateur ouvre automatiquement vos conversations. Toute personne utilisant ce profil peut les lire.',
+  'These options are optional. Without a backup, clearing browser data or losing this device can lose your chats.':
+    'Ces options sont facultatives. Sans sauvegarde, effacer les données du navigateur ou perdre cet appareil peut faire perdre vos conversations.',
+  'Use Storage & recovery to add a password, save recovery words, or download an encrypted backup. Starting a chat does not require these steps.':
+    'Dans Stockage et récupération, ajoutez un mot de passe, sauvegardez vos mots ou téléchargez une sauvegarde chiffrée. Ces étapes ne sont pas nécessaires pour commencer à discuter.',
+  'New messages have no visible format label. Both people need the updated Sealed. Word encoding is not natural writing or guaranteed to avoid detection.':
+    'Les nouveaux messages n’ont pas d’étiquette de format visible. Sealed doit être à jour des deux côtés. L’encodage par mots n’est pas du texte naturel et ne garantit pas de passer inaperçu.',
+  'Ready. Share your public key, then add the other person.':
+    'C’est prêt. Partagez votre clé publique, puis ajoutez votre interlocuteur.',
+  'Your chat is ready.': 'Votre conversation est prête.',
+  'English words': 'Mots anglais',
+  'Persian words': 'Mots persans',
 };

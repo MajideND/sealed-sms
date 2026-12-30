@@ -4,6 +4,7 @@ import {
   generateIdentity,
   encryptMessage,
   encodeMessage,
+  encodeSharedMessage,
   decryptMessage,
   decodeMessage,
   ENCRYPTION_PROFILES,
@@ -65,7 +66,10 @@ test('all five profiles work with existing identities, both directions, Unicode,
 });
 
 test('contact names and phones are encrypted with a non-exportable storage key and survive serialization', async () => {
-  const owner = { ...alice, contactStorageKey: await generateContactStorageKey() };
+  const owner = {
+    ...alice,
+    contactStorageKey: await generateContactStorageKey(),
+  };
   const contact = {
     id: bob.id,
     name: 'Private Sara',
@@ -100,7 +104,10 @@ test('platform detection uses only browser hints and phone parsing accepts inter
   assert.equal(isAndroid({ userAgentData: { platform: 'Android' } }), true);
   assert.equal(isAndroid({ userAgent: 'Mozilla/5.0 (Linux; Android 15)' }), true);
   assert.equal(
-    isAndroid({ userAgentData: { platform: 'Windows' }, userAgent: 'Mozilla/5.0' }),
+    isAndroid({
+      userAgentData: { platform: 'Windows' },
+      userAgent: 'Mozilla/5.0',
+    }),
     false,
   );
   assert.equal(isAndroid({ userAgent: 'iPhone' }), false);
@@ -126,10 +133,13 @@ test('all export paths accept ciphertext only and Android receives a complete co
   const link = androidSmsLink('+374 12 345678', words);
   assert.ok(link.length <= MAX_SMS_URI_LENGTH);
   assert.ok(link.startsWith('sms:+37412345678?body='));
-  assert.equal(decodeURIComponent(link.split('?body=')[1]), packet.compact);
+  assert.equal(decodeURIComponent(link.split('?body=')[1]), encodeSharedMessage(packet.bytes));
   assert.ok(!link.includes(plaintext));
-  assert.equal(encryptedShareText(words), packet.compact);
-  assert.equal(encryptedShareText(packet.compact, 'persian'), words);
+  assert.equal(encryptedShareText(words), encodeSharedMessage(packet.bytes));
+  assert.equal(
+    encryptedShareText(packet.compact, 'persian'),
+    encodeSharedMessage(packet.bytes, 'persian'),
+  );
   assert.throws(() => encryptedShareText(plaintext));
   assert.throws(() => androidSmsLink('+37412345678', plaintext));
   assert.throws(() => androidSmsLink('', packet.compact), /phone number/);

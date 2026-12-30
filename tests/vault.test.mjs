@@ -144,3 +144,31 @@ test('invalid recovery input and unsupported backup settings fail before alterin
     /valid Sealed/,
   );
 });
+
+test('optional-password mode keeps a non-exportable device key and rejects that local record as a portable backup', async () => {
+  const { wrapDeviceSecret, unwrapDeviceSecret, validateLocalRecord } =
+    await import('../site/assets/vault-crypto.js');
+  const secret = createRecoverySecret(),
+    identity = await identityFromSecret(secret);
+  const wrapping = await wrapDeviceSecret(secret, identity.publicKeyText);
+  const record = {
+    format: 'sealed-device-vault',
+    version: 1,
+    revision: 1,
+    owner: identity.publicKeyText,
+    ...wrapping,
+    data: await sealVaultPayload(
+      { version: 1, createdAt: identity.createdAt, contacts: [], messages: [] },
+      await vaultDataKey(secret),
+      identity.publicKeyText,
+    ),
+  };
+  assert.equal(record.deviceKey.extractable, false);
+  await assert.rejects(crypto.subtle.exportKey('raw', record.deviceKey));
+  assert.deepEqual(await unwrapDeviceSecret(structuredClone(record)), secret);
+  assert.equal(validateLocalRecord(record).format, 'sealed-device-vault');
+  assert.throws(() => parseBackup(JSON.stringify(record)), /valid Sealed/);
+  const noKey = { ...record, deviceKey: null };
+  await assert.rejects(unwrapDeviceSecret(noKey));
+  secret.fill(0);
+});

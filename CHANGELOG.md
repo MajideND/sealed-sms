@@ -1,6 +1,16 @@
 # Changelog
 
-## 1.2.0 — 2026-12-29 (unreleased)
+## 1.3.0 — unreleased
+
+- Open password and backup controls directly from the top of Settings. Before the first chat, choose Start or Restore explicitly; browsing settings no longer creates keys.
+
+- Start a two-person chat immediately, without a demo, password, recovery-word confirmation, or backup checklist.
+- Add password protection later without changing identity, contacts, or messages. Existing protected spaces remain protected.
+- Optional recovery words and encrypted file backups; password-free app users choose a separate backup password. Device keys never appear in portable exports.
+- New compact, English, and Persian exports omit visible labels. Single-word byte dictionaries replace hyphenated word pairs for new exports. Canonical stored envelopes and legacy decoding are preserved. Both participants need the updated app for new text formats; this does not guarantee concealment.
+- Updated all seven languages, mobile welcome layout, contributor rules, and functional/browser tests.
+
+## 1.2.0 — 2026-12-30
 
 ### Added
 

@@ -1,3 +1,9 @@
+import {
+  ENGLISH_MESSAGE_WORDS,
+  PERSIAN_MESSAGE_WORDS,
+  ENGLISH_MESSAGE_INDEX,
+  PERSIAN_MESSAGE_INDEX,
+} from './message-words.js';
 import { chacha20poly1305, xchacha20poly1305 } from './vendor/noble-ciphers/chacha.js';
 
 // Web Crypto handles keys and AES; the pinned Noble library handles authenticated ChaCha profiles.
@@ -342,7 +348,11 @@ export async function encryptMessage(identity, peerText, message, profileId = 'a
             header,
           ).encrypt(plaintext);
     const bytes = joinBytes(header, encrypted);
-    return { bytes, id: base64url(await digest(bytes)), compact: encodeMessage(bytes, 'compact') };
+    return {
+      bytes,
+      id: base64url(await digest(bytes)),
+      compact: encodeMessage(bytes, 'compact'),
+    };
   } finally {
     plaintext.fill(0);
     if (key instanceof Uint8Array) {
@@ -395,7 +405,12 @@ export async function decryptMessage(identity, peerText, encoded) {
       profile.family === 'aes'
         ? new Uint8Array(
             await webCrypto().subtle.decrypt(
-              { name: 'AES-GCM', iv: nonce, additionalData: header, tagLength: 128 },
+              {
+                name: 'AES-GCM',
+                iv: nonce,
+                additionalData: header,
+                tagLength: 128,
+              },
               key,
               ciphertext,
             ),
@@ -440,6 +455,20 @@ export function encodeMessage(bytes, mode = 'compact') {
   return (mode === 'persian' ? 'پیام۱\n' : 'MJS1-EN\n') + lines.join('\n');
 }
 
+/** Prefix-free presentation. Internal stored envelopes remain canonical MJS1 for compatibility. */
+export function encodeSharedMessage(bytes, mode = 'compact') {
+  // Reuse the envelope validation before offering anything to a clipboard, file or SMS app.
+  decodeMessage(encodeMessage(bytes, 'compact'));
+  if (mode === 'compact') return base64url(bytes);
+  if (!['english', 'persian'].includes(mode))
+    throw new Error('Choose compact text, English words or Persian words.');
+  const words = mode === 'persian' ? PERSIAN_MESSAGE_WORDS : ENGLISH_MESSAGE_WORDS;
+  const tokens = Array.from(bytes, (byte) => words[byte]);
+  const lines = [];
+  for (let i = 0; i < tokens.length; i += 10) lines.push(tokens.slice(i, i + 10).join(' '));
+  return lines.join('\n');
+}
+
 export function decodeMessage(input) {
   if (typeof input !== 'string' || input.length > 40000)
     throw new Error('Paste one encrypted message, up to 40,000 characters.');
@@ -460,21 +489,40 @@ export function decodeMessage(input) {
         .replace(/[يى]/g, 'ی')
         .replace(/ك/g, 'ک')
         .replace(/[ـ\u064b-\u065f\u0670]/g, '');
-    } else throw new Error('Paste the full message beginning with MJS1., MJS1-EN or پیام۱.');
-    const tokens = body
-      .replace(/[‐‑–—]/g, '-')
-      .trim()
-      .split(/\s+/);
-    if (tokens.length > MAX_ENVELOPE_BYTES)
-      throw new Error('This message exceeds the supported size.');
-    bytes = new Uint8Array(tokens.length);
-    for (let i = 0; i < tokens.length; i++) {
-      const value = words.get(tokens[i]);
-      if (value === undefined)
+    } else if (/^[A-Za-z0-9_-]+$/.test(text)) {
+      bytes = decodeBase64(text);
+    } else {
+      const normalized = text
+        .normalize('NFKC')
+        .replace(/[ـ\u064b-\u065f\u0670]/g, '')
+        .toLowerCase();
+      const tokens = normalized.split(/\s+/);
+      if (tokens.every((token) => ENGLISH_MESSAGE_INDEX.has(token))) words = ENGLISH_MESSAGE_INDEX;
+      else if (tokens.every((token) => PERSIAN_MESSAGE_INDEX.has(token)))
+        words = PERSIAN_MESSAGE_INDEX;
+      else if (/^[A-Za-z0-9_\-\s]+$/.test(text)) bytes = decodeBase64(text.replace(/\s/g, ''));
+      else
         throw new Error(
-          `Word group ${i + 1} is not recognized. Copy the original message without changing its words.`,
+          'Paste the complete original encrypted message. Do not edit its words or symbols.',
         );
-      bytes[i] = value;
+      body = normalized;
+    }
+    if (!bytes) {
+      const tokens = body
+        .replace(/[‐‑–—]/g, '-')
+        .trim()
+        .split(/\s+/);
+      if (tokens.length > MAX_ENVELOPE_BYTES)
+        throw new Error('This message exceeds the supported size.');
+      bytes = new Uint8Array(tokens.length);
+      for (let i = 0; i < tokens.length; i++) {
+        const value = words.get(tokens[i]);
+        if (value === undefined)
+          throw new Error(
+            `Word group ${i + 1} is not recognized. Copy the original message without changing its words.`,
+          );
+        bytes[i] = value;
+      }
     }
   }
   if (bytes.length < FIXED_HEADER_BYTES + 12 + 17 || bytes.length > MAX_ENVELOPE_BYTES)

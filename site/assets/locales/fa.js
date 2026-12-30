@@ -471,4 +471,54 @@ export default {
     'کلیدها، مخاطبان و تاریخچهٔ گفتگوی شما هنگام ذخیره رمزگذاری می‌شوند. هنگام دادن دستگاه به دیگران، آن را قفل کنید. Sealed پس از یک دقیقه در پس‌زمینه قفل می‌شود؛ پردهٔ حریم خصوصی پیام‌ها را فوراً پنهان می‌کند.',
   'A public key to share. A private key under your control.':
     'یک کلید عمومی برای اشتراک‌گذاری و کلید خصوصی تحت کنترل شما.',
+  'Password & backups': 'گذرواژه و پشتیبان‌گیری',
+  'Start a chat to set a password or save a backup. You can also restore a previous chat.':
+    'برای تنظیم گذرواژه یا گرفتن نسخهٔ پشتیبان، ابتدا یک گفتگو شروع کنید. می‌توانید گفتگوی قبلی‌تان را هم بازیابی کنید.',
+  'Start a chat': 'شروع گفتگو',
+  'Start a chat.': 'گفتگو را شروع کنید.',
+  'Keep it private.': 'خصوصی نگهش دارید.',
+  'JUST THE TWO OF YOU': 'فقط شما دو نفر',
+  'HOW TO CHAT': 'چطور گفتگو کنیم',
+  'A private conversation for two people. Exchange keys once, then send encrypted messages through SMS or your usual messenger.':
+    'گفتگویی خصوصی برای دو نفر. یک‌بار کلیدها را مبادله کنید، سپس پیام‌های رمزگذاری‌شده را با پیامک یا پیام‌رسان همیشگی‌تان بفرستید.',
+  'No account or setup checklist. Passwords and backups are optional in settings.':
+    'بدون حساب کاربری یا مراحل راه‌اندازی. گذرواژه و پشتیبان در تنظیمات اختیاری‌اند.',
+  'Restore an existing chat': 'بازیابی گفتگوی قبلی',
+  'Share your key': 'کلیدتان را به اشتراک بگذارید',
+  'Send your public key or let the other person scan your QR code.':
+    'کلید عمومی‌تان را بفرستید یا اجازه دهید طرف مقابل کد QR شما را اسکن کند.',
+  'Add their key': 'کلید طرف مقابل را اضافه کنید',
+  'Paste or scan their key, then compare your shared verification code.':
+    'کلید او را بچسبانید یا اسکن کنید، سپس کد تأیید مشترک را مقایسه کنید.',
+  'Write, copy, send': 'بنویسید، کپی کنید، بفرستید',
+  'Write here, copy the encrypted text into your messenger, and paste their reply here to read it.':
+    'اینجا بنویسید، متن رمزگذاری‌شده را در پیام‌رسانتان کپی کنید و پاسخ طرف مقابل را برای خواندن اینجا بچسبانید.',
+  'Saved on this device': 'ذخیره روی همین دستگاه',
+  'Your chats stay in this browser. You can add a password or save a backup later.':
+    'گفتگوها در همین مرورگر می‌مانند. بعداً می‌توانید گذرواژه اضافه کنید یا پشتیبان بگیرید.',
+  'Next: add their key': 'بعدی: افزودن کلید طرف مقابل',
+  'Add password protection': 'افزودن محافظت با گذرواژه',
+  'Password protection': 'محافظت با گذرواژه',
+  'Back up recovery words': 'پشتیبان‌گیری از کلمات بازیابی',
+  'Show recovery words': 'نمایش کلمات بازیابی',
+  'Protect your backup': 'از پشتیبان محافظت کنید',
+  'Backup password': 'گذرواژهٔ پشتیبان',
+  'Local password (optional)': 'گذرواژهٔ محلی (اختیاری)',
+  'Choose a password for this backup file. This does not add a password to your app.':
+    'برای این فایل پشتیبان گذرواژه انتخاب کنید. این کار گذرواژه‌ای به برنامه اضافه نمی‌کند.',
+  'Leave the local password empty to open chats directly on this device. You can add one later.':
+    'برای باز کردن مستقیم گفتگوها روی این دستگاه، گذرواژهٔ محلی را خالی بگذارید. بعداً می‌توانید اضافه کنید.',
+  'Password protection is off. This browser can open your chats automatically. Anyone using this browser profile can read them.':
+    'محافظت با گذرواژه خاموش است. این مرورگر گفتگوها را خودکار باز می‌کند. هرکسی که به این نمایهٔ مرورگر دسترسی داشته باشد می‌تواند آن‌ها را بخواند.',
+  'These options are optional. Without a backup, clearing browser data or losing this device can lose your chats.':
+    'این گزینه‌ها اختیاری‌اند. بدون پشتیبان، پاک کردن دادهٔ مرورگر یا از دست دادن دستگاه می‌تواند باعث از دست رفتن گفتگوها شود.',
+  'Use Storage & recovery to add a password, save recovery words, or download an encrypted backup. Starting a chat does not require these steps.':
+    'در «ذخیره‌سازی و بازیابی» می‌توانید گذرواژه اضافه کنید، کلمات بازیابی را نگه دارید یا پشتیبان رمزگذاری‌شده بگیرید. این مراحل برای شروع گفتگو لازم نیستند.',
+  'New messages have no visible format label. Both people need the updated Sealed. Word encoding is not natural writing or guaranteed to avoid detection.':
+    'پیام‌های جدید برچسب نمایان قالب ندارند. هر دو نفر باید Sealed را به‌روز کنند. کدگذاری واژه‌ای متن طبیعی نیست و شناسایی‌نشدن را تضمین نمی‌کند.',
+  'Ready. Share your public key, then add the other person.':
+    'آماده است. کلید عمومی‌تان را بفرستید، سپس طرف مقابل را اضافه کنید.',
+  'Your chat is ready.': 'گفتگوی شما آماده است.',
+  'English words': 'واژه‌های انگلیسی',
+  'Persian words': 'واژه‌های فارسی',
 };

@@ -474,4 +474,54 @@ export default {
     'Your keys, contacts, and chat history are encrypted at rest. Lock now when sharing your device. Sealed locks after one minute in the background; the privacy curtain hides messages immediately.',
   'A public key to share. A private key under your control.':
     'A public key to share. A private key under your control.',
+  'Password & backups': 'Password & backups',
+  'Start a chat to set a password or save a backup. You can also restore a previous chat.':
+    'Start a chat to set a password or save a backup. You can also restore a previous chat.',
+  'Start a chat': 'Start a chat',
+  'Start a chat.': 'Start a chat.',
+  'Keep it private.': 'Keep it private.',
+  'JUST THE TWO OF YOU': 'JUST THE TWO OF YOU',
+  'HOW TO CHAT': 'HOW TO CHAT',
+  'A private conversation for two people. Exchange keys once, then send encrypted messages through SMS or your usual messenger.':
+    'A private conversation for two people. Exchange keys once, then send encrypted messages through SMS or your usual messenger.',
+  'No account or setup checklist. Passwords and backups are optional in settings.':
+    'No account or setup checklist. Passwords and backups are optional in settings.',
+  'Restore an existing chat': 'Restore an existing chat',
+  'Share your key': 'Share your key',
+  'Send your public key or let the other person scan your QR code.':
+    'Send your public key or let the other person scan your QR code.',
+  'Add their key': 'Add their key',
+  'Paste or scan their key, then compare your shared verification code.':
+    'Paste or scan their key, then compare your shared verification code.',
+  'Write, copy, send': 'Write, copy, send',
+  'Write here, copy the encrypted text into your messenger, and paste their reply here to read it.':
+    'Write here, copy the encrypted text into your messenger, and paste their reply here to read it.',
+  'Saved on this device': 'Saved on this device',
+  'Your chats stay in this browser. You can add a password or save a backup later.':
+    'Your chats stay in this browser. You can add a password or save a backup later.',
+  'Next: add their key': 'Next: add their key',
+  'Add password protection': 'Add password protection',
+  'Password protection': 'Password protection',
+  'Back up recovery words': 'Back up recovery words',
+  'Show recovery words': 'Show recovery words',
+  'Protect your backup': 'Protect your backup',
+  'Backup password': 'Backup password',
+  'Local password (optional)': 'Local password (optional)',
+  'Choose a password for this backup file. This does not add a password to your app.':
+    'Choose a password for this backup file. This does not add a password to your app.',
+  'Leave the local password empty to open chats directly on this device. You can add one later.':
+    'Leave the local password empty to open chats directly on this device. You can add one later.',
+  'Password protection is off. This browser can open your chats automatically. Anyone using this browser profile can read them.':
+    'Password protection is off. This browser can open your chats automatically. Anyone using this browser profile can read them.',
+  'These options are optional. Without a backup, clearing browser data or losing this device can lose your chats.':
+    'These options are optional. Without a backup, clearing browser data or losing this device can lose your chats.',
+  'Use Storage & recovery to add a password, save recovery words, or download an encrypted backup. Starting a chat does not require these steps.':
+    'Use Storage & recovery to add a password, save recovery words, or download an encrypted backup. Starting a chat does not require these steps.',
+  'New messages have no visible format label. Both people need the updated Sealed. Word encoding is not natural writing or guaranteed to avoid detection.':
+    'New messages have no visible format label. Both people need the updated Sealed. Word encoding is not natural writing or guaranteed to avoid detection.',
+  'Ready. Share your public key, then add the other person.':
+    'Ready. Share your public key, then add the other person.',
+  'Your chat is ready.': 'Your chat is ready.',
+  'English words': 'English words',
+  'Persian words': 'Persian words',
 };

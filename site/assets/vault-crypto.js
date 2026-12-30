@@ -65,7 +65,12 @@ export async function identityFromSecret(secret, createdAt = new Date().toISOStr
     false,
     ['deriveBits'],
   );
-  return { privateKey, publicKeyText: publicKey.text, id: publicKey.id, createdAt };
+  return {
+    privateKey,
+    publicKeyText: publicKey.text,
+    id: publicKey.id,
+    createdAt,
+  };
 }
 export async function vaultDataKey(secret) {
   const material = await crypto.subtle.importKey('raw', secret, 'HKDF', false, ['deriveKey']);
@@ -89,7 +94,12 @@ async function passwordKey(password, salt) {
       'deriveKey',
     ]);
     return crypto.subtle.deriveKey(
-      { name: 'PBKDF2', hash: 'SHA-256', salt, iterations: PASSWORD_ITERATIONS },
+      {
+        name: 'PBKDF2',
+        hash: 'SHA-256',
+        salt,
+        iterations: PASSWORD_ITERATIONS,
+      },
       material,
       { name: 'AES-GCM', length: 256 },
       false,
@@ -106,7 +116,10 @@ async function encryptBytes(plaintext, key, context) {
     key,
     plaintext,
   );
-  return { iv: base64url(iv), ciphertext: base64url(new Uint8Array(ciphertext)) };
+  return {
+    iv: base64url(iv),
+    ciphertext: base64url(new Uint8Array(ciphertext)),
+  };
 }
 async function decryptBytes(encrypted, key, context) {
   const iv = bytes(encrypted.iv, 12);
@@ -263,5 +276,58 @@ export async function validatePayload(payload, identity, authenticateMessages = 
       );
       if (opened.id !== message.id) throw new Error(VAULT_ERROR);
     }
+  }
+}
+
+/** Optional app password: device mode still encrypts data, but unlocks with a local CryptoKey. */
+export async function wrapDeviceSecret(secret, owner) {
+  const deviceKey = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, [
+    'encrypt',
+    'decrypt',
+  ]);
+  return {
+    deviceKey,
+    wrapped: {
+      kdf: 'device-key-v1',
+      ...(await encryptBytes(secret, deviceKey, `sealed-sms/device-secret/v1\0${owner}`)),
+    },
+  };
+}
+export function validateLocalRecord(record) {
+  if (record?.format !== 'sealed-device-vault') return validateBackupRecord(record);
+  if (
+    record.version !== 1 ||
+    !Number.isSafeInteger(record.revision) ||
+    record.revision < 1 ||
+    typeof record.owner !== 'string' ||
+    record.owner.length > 200 ||
+    record.wrapped?.kdf !== 'device-key-v1' ||
+    record.deviceKey?.type !== 'secret' ||
+    record.deviceKey.extractable !== false ||
+    record.deviceKey.algorithm?.name !== 'AES-GCM' ||
+    record.deviceKey.algorithm.length !== 256 ||
+    bytes(record.wrapped.iv, 12).length !== 12 ||
+    bytes(record.wrapped.ciphertext, 48).length !== 48 ||
+    bytes(record.data?.iv, 12).length !== 12
+  )
+    throw new Error(VAULT_ERROR);
+  bytes(record.data.ciphertext);
+  return record;
+}
+export async function unwrapDeviceSecret(record) {
+  let secret;
+  try {
+    validateLocalRecord(record);
+    if (record.format !== 'sealed-device-vault') throw new Error();
+    secret = await decryptBytes(
+      record.wrapped,
+      record.deviceKey,
+      `sealed-sms/device-secret/v1\0${record.owner}`,
+    );
+    if ((await identityFromSecret(secret)).publicKeyText !== record.owner) throw new Error();
+    return secret;
+  } catch {
+    secret?.fill(0);
+    throw new Error(VAULT_ERROR);
   }
 }

@@ -474,4 +474,54 @@ export default {
     'Ключи, контакты и история бесед хранятся зашифрованными. Блокируйте приложение, передавая устройство другому человеку. Sealed блокируется после минуты в фоне; шторка приватности скрывает сообщения сразу.',
   'A public key to share. A private key under your control.':
     'Открытый ключ для обмена. Закрытый ключ под вашим контролем.',
+  'Password & backups': 'Пароль и резервные копии',
+  'Start a chat to set a password or save a backup. You can also restore a previous chat.':
+    'Начните чат, чтобы задать пароль или создать резервную копию. Вы также можете восстановить прежний чат.',
+  'Start a chat': 'Начать чат',
+  'Start a chat.': 'Начните разговор.',
+  'Keep it private.': 'Сохраните его приватным.',
+  'JUST THE TWO OF YOU': 'ТОЛЬКО ВЫ ДВОЕ',
+  'HOW TO CHAT': 'КАК ОБЩАТЬСЯ',
+  'A private conversation for two people. Exchange keys once, then send encrypted messages through SMS or your usual messenger.':
+    'Личная беседа для двоих. Обменяйтесь ключами один раз, затем отправляйте зашифрованные сообщения через SMS или привычный мессенджер.',
+  'No account or setup checklist. Passwords and backups are optional in settings.':
+    'Без аккаунта и обязательной настройки. Пароль и резервные копии можно добавить в настройках по желанию.',
+  'Restore an existing chat': 'Восстановить прежний чат',
+  'Share your key': 'Поделитесь ключом',
+  'Send your public key or let the other person scan your QR code.':
+    'Отправьте открытый ключ или предложите собеседнику отсканировать ваш QR-код.',
+  'Add their key': 'Добавьте ключ собеседника',
+  'Paste or scan their key, then compare your shared verification code.':
+    'Вставьте или отсканируйте его ключ, затем сравните общий код проверки.',
+  'Write, copy, send': 'Напишите, скопируйте, отправьте',
+  'Write here, copy the encrypted text into your messenger, and paste their reply here to read it.':
+    'Напишите здесь, скопируйте зашифрованный текст в мессенджер, а ответ вставьте сюда, чтобы прочитать.',
+  'Saved on this device': 'Сохранено на этом устройстве',
+  'Your chats stay in this browser. You can add a password or save a backup later.':
+    'Чаты остаются в этом браузере. Позже можно добавить пароль или сохранить резервную копию.',
+  'Next: add their key': 'Далее: добавьте ключ собеседника',
+  'Add password protection': 'Добавить защиту паролем',
+  'Password protection': 'Защита паролем',
+  'Back up recovery words': 'Сохранить слова восстановления',
+  'Show recovery words': 'Показать слова восстановления',
+  'Protect your backup': 'Защитите резервную копию',
+  'Backup password': 'Пароль резервной копии',
+  'Local password (optional)': 'Локальный пароль (необязательно)',
+  'Choose a password for this backup file. This does not add a password to your app.':
+    'Выберите пароль для файла резервной копии. Это не добавляет пароль для входа в приложение.',
+  'Leave the local password empty to open chats directly on this device. You can add one later.':
+    'Оставьте локальный пароль пустым, чтобы сразу открывать чаты на этом устройстве. Его можно добавить позже.',
+  'Password protection is off. This browser can open your chats automatically. Anyone using this browser profile can read them.':
+    'Защита паролем отключена. Браузер открывает чаты автоматически. Любой, кто использует этот профиль браузера, может их читать.',
+  'These options are optional. Without a backup, clearing browser data or losing this device can lose your chats.':
+    'Эти возможности необязательны. Без резервной копии очистка данных браузера или потеря устройства может привести к потере чатов.',
+  'Use Storage & recovery to add a password, save recovery words, or download an encrypted backup. Starting a chat does not require these steps.':
+    'В разделе «Хранение и восстановление» можно добавить пароль, сохранить слова или скачать зашифрованную копию. Для начала чата это не требуется.',
+  'New messages have no visible format label. Both people need the updated Sealed. Word encoding is not natural writing or guaranteed to avoid detection.':
+    'У новых сообщений нет видимой метки формата. Обоим нужен обновлённый Sealed. Кодирование словами не является естественным текстом и не гарантирует, что его не распознают.',
+  'Ready. Share your public key, then add the other person.':
+    'Готово. Поделитесь открытым ключом, затем добавьте собеседника.',
+  'Your chat is ready.': 'Чат готов.',
+  'English words': 'Английские слова',
+  'Persian words': 'Персидские слова',
 };

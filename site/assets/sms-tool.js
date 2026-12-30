@@ -4,7 +4,6 @@ import {
   verificationCode,
   encryptMessage,
   decryptMessage,
-  encodeMessage,
   decodeMessage,
   messageProfile,
   ENCRYPTION_PROFILES,
@@ -24,7 +23,6 @@ import {
   savePreferences,
 } from './sms-preferences.js';
 import { setupQrScanner } from './qr-controller.js';
-import { setupDemo } from './demo-controller.js';
 import { initializeLanguage, setLanguage, getLanguage, t, number, errorText } from './i18n.js';
 
 initializeLanguage();
@@ -686,7 +684,7 @@ function showOutbox(compact, contactId, direction = 'outgoing') {
 function updateOutbox() {
   if (!state.outbox) return;
   const mode = $('share-format').value,
-    text = encodeMessage(decodeMessage(state.outbox.compact), mode);
+    text = encryptedShareText(state.outbox.compact, mode);
   $('encrypted-output').value = text;
   $('encrypted-output').dir = mode === 'persian' ? 'rtl' : 'ltr';
   $('encrypted-output').lang = mode === 'persian' ? 'fa' : 'en';
@@ -853,7 +851,11 @@ channel?.addEventListener('message', async (event) => {
 });
 
 $('open-erase').disabled = true;
-const qrController = setupQrScanner({ $, report, getIdentity: () => state.identity });
+const qrController = setupQrScanner({
+  $,
+  report,
+  getIdentity: () => state.identity,
+});
 function stopQrCamera() {
   qrController.stop();
 }
@@ -999,13 +1001,14 @@ const vaultController = setupVault({
   report,
   announce: announceChange,
   stopCamera: stopQrCamera,
+  shareKey: showPublicKey,
   activate: async () => {
     state.identity = await state.store.identity();
     if (state.identity) await activateIdentity();
   },
 });
 const pwaController = setupPwa({ $, openDialog });
-setupDemo({ $, report, openDialog });
+
 setSidebar(false);
 updateMessageSize();
 report('Opening on this device…');
@@ -1045,4 +1048,9 @@ $('language-choice').addEventListener('change', async (event) => {
   } catch (error) {
     report(errorText(error), true);
   }
+});
+
+$('key-start-chat').addEventListener('click', () => {
+  $('key-dialog').close();
+  newContact();
 });

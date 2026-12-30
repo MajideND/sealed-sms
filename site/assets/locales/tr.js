@@ -476,4 +476,54 @@ export default {
     'Anahtarlarınız, kişileriniz ve sohbet geçmişiniz depoda şifrelidir. Cihazınızı paylaşırken kilitleyin. Sealed arka planda bir dakika sonra kilitlenir; gizlilik perdesi mesajları hemen gizler.',
   'A public key to share. A private key under your control.':
     'Paylaşılacak bir açık anahtar. Sizin kontrolünüzde bir özel anahtar.',
+  'Password & backups': 'Parola ve yedekler',
+  'Start a chat to set a password or save a backup. You can also restore a previous chat.':
+    'Parola belirlemek veya yedek almak için bir sohbet başlatın. Önceki bir sohbeti de geri yükleyebilirsiniz.',
+  'Start a chat': 'Sohbet başlat',
+  'Start a chat.': 'Sohbeti başlatın.',
+  'Keep it private.': 'Gizli kalsın.',
+  'JUST THE TWO OF YOU': 'SADECE İKİNİZ',
+  'HOW TO CHAT': 'NASIL SOHBET EDİLİR',
+  'A private conversation for two people. Exchange keys once, then send encrypted messages through SMS or your usual messenger.':
+    'İki kişilik özel bir sohbet. Anahtarları bir kez paylaşın, ardından şifreli mesajları SMS veya kullandığınız mesajlaşma uygulamasıyla gönderin.',
+  'No account or setup checklist. Passwords and backups are optional in settings.':
+    'Hesap veya kurulum adımları yok. Parola ve yedekleme ayarlardan isteğe bağlı olarak eklenebilir.',
+  'Restore an existing chat': 'Mevcut sohbeti geri yükle',
+  'Share your key': 'Anahtarınızı paylaşın',
+  'Send your public key or let the other person scan your QR code.':
+    'Açık anahtarınızı gönderin veya karşı tarafın QR kodunuzu taramasını sağlayın.',
+  'Add their key': 'Karşı tarafın anahtarını ekleyin',
+  'Paste or scan their key, then compare your shared verification code.':
+    'Anahtarı yapıştırın veya tarayın, ardından ortak doğrulama kodunuzu karşılaştırın.',
+  'Write, copy, send': 'Yazın, kopyalayın, gönderin',
+  'Write here, copy the encrypted text into your messenger, and paste their reply here to read it.':
+    'Burada yazın, şifreli metni mesajlaşma uygulamanıza kopyalayın ve gelen yanıtı okumak için buraya yapıştırın.',
+  'Saved on this device': 'Bu cihazda kayıtlı',
+  'Your chats stay in this browser. You can add a password or save a backup later.':
+    'Sohbetleriniz bu tarayıcıda kalır. Daha sonra parola ekleyebilir veya yedek alabilirsiniz.',
+  'Next: add their key': 'Sonraki: karşı tarafın anahtarını ekle',
+  'Add password protection': 'Parola koruması ekle',
+  'Password protection': 'Parola koruması',
+  'Back up recovery words': 'Kurtarma kelimelerini yedekle',
+  'Show recovery words': 'Kurtarma kelimelerini göster',
+  'Protect your backup': 'Yedeğinizi koruyun',
+  'Backup password': 'Yedek parolası',
+  'Local password (optional)': 'Yerel parola (isteğe bağlı)',
+  'Choose a password for this backup file. This does not add a password to your app.':
+    'Bu yedek dosyası için bir parola seçin. Bu işlem uygulamanıza parola eklemez.',
+  'Leave the local password empty to open chats directly on this device. You can add one later.':
+    'Bu cihazda sohbetleri doğrudan açmak için yerel parolayı boş bırakın. Daha sonra ekleyebilirsiniz.',
+  'Password protection is off. This browser can open your chats automatically. Anyone using this browser profile can read them.':
+    'Parola koruması kapalı. Bu tarayıcı sohbetlerinizi otomatik açabilir. Bu tarayıcı profilini kullanan herkes onları okuyabilir.',
+  'These options are optional. Without a backup, clearing browser data or losing this device can lose your chats.':
+    'Bu seçenekler isteğe bağlıdır. Yedek olmadan tarayıcı verilerini silmek veya cihazı kaybetmek sohbetlerinizi kaybetmenize yol açabilir.',
+  'Use Storage & recovery to add a password, save recovery words, or download an encrypted backup. Starting a chat does not require these steps.':
+    'Depolama ve kurtarma bölümünden parola ekleyebilir, kurtarma kelimelerini kaydedebilir veya şifreli yedek indirebilirsiniz. Sohbet başlatmak için bunlar gerekmez.',
+  'New messages have no visible format label. Both people need the updated Sealed. Word encoding is not natural writing or guaranteed to avoid detection.':
+    'Yeni mesajlarda görünür biçim etiketi yoktur. Her iki taraf da güncel Sealed kullanmalıdır. Kelime kodlaması doğal metin değildir ve fark edilmeyeceğini garanti etmez.',
+  'Ready. Share your public key, then add the other person.':
+    'Hazır. Açık anahtarınızı paylaşın, ardından karşı tarafı ekleyin.',
+  'Your chat is ready.': 'Sohbetiniz hazır.',
+  'English words': 'İngilizce kelimeler',
+  'Persian words': 'Farsça kelimeler',
 };

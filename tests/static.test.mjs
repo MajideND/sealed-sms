@@ -9,13 +9,9 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const html = await readFile(new URL('../site/index.html', import.meta.url), 'utf8');
 const script = (
   await Promise.all(
-    [
-      'sms-tool.js',
-      'demo-controller.js',
-      'qr-controller.js',
-      'vault-controller.js',
-      'pwa-controller.js',
-    ].map((file) => readFile(new URL(`../site/assets/${file}`, import.meta.url), 'utf8')),
+    ['sms-tool.js', 'qr-controller.js', 'vault-controller.js', 'pwa-controller.js'].map((file) =>
+      readFile(new URL(`../site/assets/${file}`, import.meta.url), 'utf8'),
+    ),
   )
 ).join('\n');
 

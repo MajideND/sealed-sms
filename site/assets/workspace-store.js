@@ -5,6 +5,7 @@ import { openVaultStore } from './vault-store.js';
 export async function openWorkspaceStore() {
   const legacy = await openSmsStore();
   const vault = await openVaultStore();
+  if ((await vault.exists()) && !vault.isPasswordProtected()) await vault.unlock();
   let current = (await vault.exists()) ? vault : (await legacy.identity()) ? legacy : vault;
   return {
     vault,

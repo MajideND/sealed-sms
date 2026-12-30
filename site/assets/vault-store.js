@@ -8,6 +8,10 @@ import {
   validatePayload,
   validateBackupRecord,
   VAULT_ERROR,
+  wrapDeviceSecret,
+  unwrapDeviceSecret,
+  validateLocalRecord,
+  recoveryWords,
 } from './vault-crypto.js';
 
 const DB_NAME = `sealed-sms-vault-v1:${new URL('../', import.meta.url).pathname}`;
@@ -32,6 +36,8 @@ export async function openVaultStore(databaseName = DB_NAME) {
     generation = 0,
     queue = Promise.resolve();
   const read = () => requestResult(db.transaction('vault').objectStore('vault').get('active'));
+  let passwordProtected = (await read())?.format === 'sealed-vault';
+
   function lock() {
     generation++;
     session = null;
@@ -71,6 +77,7 @@ export async function openVaultStore(databaseName = DB_NAME) {
       record.owner !== active.identity.publicKeyText ||
       JSON.stringify(record.wrapped) !== active.wrapper
     ) {
+      passwordProtected = record?.format === 'sealed-vault';
       lock();
       throw new Error(CHANGED);
     }
@@ -107,18 +114,30 @@ export async function openVaultStore(databaseName = DB_NAME) {
       if (backup && backup.owner !== identity.publicKeyText) throw new Error(VAULT_ERROR);
       const payload = backup
         ? await openVaultPayload(validateBackupRecord(backup), key)
-        : { version: 1, createdAt: identity.createdAt, contacts: [], messages: [] };
+        : {
+            version: 1,
+            createdAt: identity.createdAt,
+            contacts: [],
+            messages: [],
+          };
       await validatePayload(payload, identity, true);
       identity.createdAt = payload.createdAt;
+      const wrapping =
+        password == null
+          ? await wrapDeviceSecret(candidate, identity.publicKeyText)
+          : {
+              wrapped: await wrapSecret(candidate, password, identity.publicKeyText),
+            };
       const record = {
-        format: 'sealed-vault',
+        format: password == null ? 'sealed-device-vault' : 'sealed-vault',
         version: 1,
         revision: 1,
         owner: identity.publicKeyText,
-        wrapped: await wrapSecret(candidate, password, identity.publicKeyText),
+        ...wrapping,
         data: await sealVaultPayload(payload, key, identity.publicKeyText),
       };
       await write(record, null, epoch);
+      passwordProtected = record.format === 'sealed-vault';
       session = { identity, key, wrapper: JSON.stringify(record.wrapped) };
       return identity;
     } finally {
@@ -127,14 +146,18 @@ export async function openVaultStore(databaseName = DB_NAME) {
   }
   return {
     kind: 'vault',
+    isPasswordProtected: () => passwordProtected,
     exists: async () => Boolean(await read()),
     isUnlocked: () => Boolean(session),
     lock,
     create: establish,
     async unlock(password) {
       const epoch = generation,
-        record = validateBackupRecord(await read());
-      const secret = await unwrapSecret(record, password);
+        record = validateLocalRecord(await read());
+      const secret =
+        record.format === 'sealed-device-vault'
+          ? await unwrapDeviceSecret(record)
+          : await unwrapSecret(record, password);
       try {
         const identity = await identityFromSecret(secret),
           key = await vaultDataKey(secret);
@@ -142,6 +165,7 @@ export async function openVaultStore(databaseName = DB_NAME) {
         await validatePayload(payload, identity);
         identity.createdAt = payload.createdAt;
         if (epoch !== generation) throw new Error(LOCKED);
+        passwordProtected = record.format === 'sealed-vault';
         session = { identity, key, wrapper: JSON.stringify(record.wrapped) };
         return identity;
       } finally {
@@ -150,7 +174,7 @@ export async function openVaultStore(databaseName = DB_NAME) {
     },
     async recover(secret, newPassword) {
       const epoch = generation,
-        record = validateBackupRecord(await read());
+        record = validateLocalRecord(await read());
       const candidate = secret.slice();
       try {
         const identity = await identityFromSecret(candidate),
@@ -158,14 +182,17 @@ export async function openVaultStore(databaseName = DB_NAME) {
         if (identity.publicKeyText !== record.owner) throw new Error(VAULT_ERROR);
         const payload = await openVaultPayload(record, key);
         await validatePayload(payload, identity);
+        const { deviceKey, ...portable } = record;
         const updated = {
-          ...record,
+          ...portable,
+          format: 'sealed-vault',
           revision: record.revision + 1,
           wrapped: await wrapSecret(candidate, newPassword, record.owner),
         };
         await write(updated, record.revision, epoch);
         lock();
         identity.createdAt = payload.createdAt;
+        passwordProtected = true;
         session = { identity, key, wrapper: JSON.stringify(updated.wrapped) };
         return identity;
       } finally {
@@ -175,14 +202,20 @@ export async function openVaultStore(databaseName = DB_NAME) {
     async changePassword(current, next) {
       const epoch = generation;
       const { record } = await latest();
-      const secret = await unwrapSecret(record, current);
+      const secret =
+        record.format === 'sealed-device-vault'
+          ? await unwrapDeviceSecret(record)
+          : await unwrapSecret(record, current);
       try {
+        const { deviceKey, ...portable } = record;
         const updated = {
-          ...record,
+          ...portable,
+          format: 'sealed-vault',
           revision: record.revision + 1,
           wrapped: await wrapSecret(secret, next, record.owner),
         };
         await write(updated, record.revision, epoch);
+        passwordProtected = true;
         if (session) session.wrapper = JSON.stringify(updated.wrapped);
       } finally {
         secret.fill(0);
@@ -232,9 +265,32 @@ export async function openVaultStore(databaseName = DB_NAME) {
           payload.contacts = payload.contacts.filter((contact) => contact.id !== contactId);
       });
     },
-    async exportBackup() {
+    async recoveryPhrase(password) {
       const { record } = await latest();
-      return JSON.stringify(record);
+      const secret =
+        record.format === 'sealed-device-vault'
+          ? await unwrapDeviceSecret(record)
+          : await unwrapSecret(record, password);
+      try {
+        return recoveryWords(secret);
+      } finally {
+        secret.fill(0);
+      }
+    },
+    async exportBackup(password) {
+      const { record } = await latest();
+      if (record.format === 'sealed-vault') return JSON.stringify(record);
+      const secret = await unwrapDeviceSecret(record);
+      try {
+        const { deviceKey, ...portable } = record;
+        return JSON.stringify({
+          ...portable,
+          format: 'sealed-vault',
+          wrapped: await wrapSecret(secret, password, record.owner),
+        });
+      } finally {
+        secret.fill(0);
+      }
     },
     async importBackup(backup) {
       validateBackupRecord(backup);

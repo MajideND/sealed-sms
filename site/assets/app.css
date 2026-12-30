@@ -1328,6 +1328,11 @@
     font-weight: 400;
     font-size: 0.85rem;
   }
+  #settings-vault {
+    margin-block-end: 1rem;
+    color: var(--accent);
+    background: var(--soft);
+  }
   .settings-group {
     padding: 20px 0;
     border-top: 1px solid var(--line);
@@ -2226,6 +2231,42 @@
     }
     .app-footer {
       padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+  }
+}
+
+@layer components {
+  .chat-welcome {
+    align-items: start;
+  }
+  .chat-welcome .welcome-main {
+    padding-block: 1.5rem;
+  }
+  .chat-welcome .welcome-actions {
+    margin-block: 1.5rem 0.75rem;
+  }
+  .chat-welcome .welcome-actions .primary {
+    min-width: 220px;
+    min-height: 56px;
+  }
+  .chat-welcome .step-icon {
+    font-variant-numeric: tabular-nums;
+    font-size: 1.1rem;
+  }
+  #key-start-chat {
+    margin-block-start: 1rem;
+  }
+}
+@layer responsive {
+  @media (max-width: 760px) {
+    .chat-welcome .welcome-main {
+      padding-block: 0.5rem;
+    }
+    .chat-welcome .welcome-side {
+      padding-top: 1rem;
+    }
+    .chat-welcome .welcome-description {
+      font-size: 1rem;
     }
   }
 }

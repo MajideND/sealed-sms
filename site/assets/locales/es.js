@@ -479,4 +479,54 @@ export default {
     'Tus claves, contactos e historial se almacenan cifrados. Bloquea al compartir el dispositivo. Sealed se bloquea tras un minuto en segundo plano; la cortina de privacidad oculta los mensajes de inmediato.',
   'A public key to share. A private key under your control.':
     'Una clave pública para compartir. Una clave privada bajo tu control.',
+  'Password & backups': 'Contraseña y copias de seguridad',
+  'Start a chat to set a password or save a backup. You can also restore a previous chat.':
+    'Inicia un chat para establecer una contraseña o guardar una copia de seguridad. También puedes restaurar un chat anterior.',
+  'Start a chat': 'Iniciar un chat',
+  'Start a chat.': 'Empieza una conversación.',
+  'Keep it private.': 'Mantenla privada.',
+  'JUST THE TWO OF YOU': 'SOLO VOSOTROS DOS',
+  'HOW TO CHAT': 'CÓMO CONVERSAR',
+  'A private conversation for two people. Exchange keys once, then send encrypted messages through SMS or your usual messenger.':
+    'Una conversación privada entre dos personas. Intercambiad las claves una vez y enviad mensajes cifrados por SMS o vuestro servicio habitual.',
+  'No account or setup checklist. Passwords and backups are optional in settings.':
+    'Sin cuenta ni pasos de configuración. La contraseña y las copias son opcionales en los ajustes.',
+  'Restore an existing chat': 'Restaurar un chat existente',
+  'Share your key': 'Comparte tu clave',
+  'Send your public key or let the other person scan your QR code.':
+    'Envía tu clave pública o deja que la otra persona escanee tu código QR.',
+  'Add their key': 'Añade su clave',
+  'Paste or scan their key, then compare your shared verification code.':
+    'Pega o escanea su clave y comparad vuestro código de verificación compartido.',
+  'Write, copy, send': 'Escribe, copia, envía',
+  'Write here, copy the encrypted text into your messenger, and paste their reply here to read it.':
+    'Escribe aquí, copia el texto cifrado a tu servicio de mensajería y pega aquí la respuesta para leerla.',
+  'Saved on this device': 'Guardado en este dispositivo',
+  'Your chats stay in this browser. You can add a password or save a backup later.':
+    'Tus chats permanecen en este navegador. Puedes añadir una contraseña o guardar una copia más adelante.',
+  'Next: add their key': 'Siguiente: añadir su clave',
+  'Add password protection': 'Añadir protección con contraseña',
+  'Password protection': 'Protección con contraseña',
+  'Back up recovery words': 'Guardar palabras de recuperación',
+  'Show recovery words': 'Mostrar palabras de recuperación',
+  'Protect your backup': 'Protege tu copia',
+  'Backup password': 'Contraseña de la copia',
+  'Local password (optional)': 'Contraseña local (opcional)',
+  'Choose a password for this backup file. This does not add a password to your app.':
+    'Elige una contraseña para este archivo de copia. Esto no añade una contraseña a la aplicación.',
+  'Leave the local password empty to open chats directly on this device. You can add one later.':
+    'Deja vacía la contraseña local para abrir los chats directamente en este dispositivo. Puedes añadirla después.',
+  'Password protection is off. This browser can open your chats automatically. Anyone using this browser profile can read them.':
+    'La protección con contraseña está desactivada. Este navegador abre los chats automáticamente. Quien use este perfil del navegador puede leerlos.',
+  'These options are optional. Without a backup, clearing browser data or losing this device can lose your chats.':
+    'Estas opciones son opcionales. Sin una copia, borrar los datos del navegador o perder el dispositivo puede hacerte perder los chats.',
+  'Use Storage & recovery to add a password, save recovery words, or download an encrypted backup. Starting a chat does not require these steps.':
+    'En Almacenamiento y recuperación puedes añadir una contraseña, guardar palabras o descargar una copia cifrada. No necesitas estos pasos para empezar a conversar.',
+  'New messages have no visible format label. Both people need the updated Sealed. Word encoding is not natural writing or guaranteed to avoid detection.':
+    'Los mensajes nuevos no tienen etiqueta de formato visible. Ambas personas necesitan Sealed actualizado. La codificación con palabras no es escritura natural ni garantiza evitar la detección.',
+  'Ready. Share your public key, then add the other person.':
+    'Listo. Comparte tu clave pública y añade a la otra persona.',
+  'Your chat is ready.': 'Tu chat está listo.',
+  'English words': 'Palabras en inglés',
+  'Persian words': 'Palabras en persa',
 };

@@ -11,7 +11,7 @@
     <meta name="theme-color" content="#f6f5fb" />
     <meta
       name="description"
-      content="Sealed is a free, open-source end-to-end SMS encryption app. Encrypt messages offline, scan public-key QR codes, and protect local chats with a password and recovery words."
+      content="Sealed is a free, open-source end-to-end SMS encryption app. Encrypt messages offline, scan public-key QR codes, with optional local passwords and recovery backups."
     />
     <title>Sealed: End-to-End SMS Messages | Offline Encrypted Messenger</title>
     <link rel="manifest" href="./manifest.webmanifest" />
@@ -22,7 +22,7 @@
     <meta property="og:title" content="Sealed: End-to-End SMS Messages" />
     <meta
       property="og:description"
-      content="A free, open-source encrypted messenger. Offline, password protected, and entirely on your device."
+      content="A free, open-source encrypted messenger. Offline, with optional password protection, and entirely on your device."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://majidend.github.io/sealed-sms/" />
@@ -231,7 +231,7 @@
         >
         <div class="sidebar-label">
           <span data-i18n="YOUR PRIVATE SPACE">YOUR PRIVATE SPACE</span>
-          <span class="version-tag">v1.2</span>
+          <span class="version-tag">v1.3</span>
         </div>
         <div class="sidebar-intro" id="sidebar-intro">
           <div class="sidebar-lock" aria-hidden="true">⌘</div>
@@ -406,125 +406,98 @@
               browser.
             </div>
           </noscript>
-          <section id="welcome-panel" class="welcome-panel" hidden aria-labelledby="welcome-title">
+          <section
+            id="welcome-panel"
+            class="welcome-panel chat-welcome"
+            hidden
+            aria-labelledby="welcome-title"
+          >
             <div class="welcome-main">
-              <div class="eyebrow">
-                <span class="tiny-star" aria-hidden="true">✳</span>
-                <span data-i18n="PRIVATE BY DESIGN. PERSONAL BY NATURE."
-                  >PRIVATE BY DESIGN. PERSONAL BY NATURE.</span
-                >
-              </div>
+              <span class="eyebrow" data-i18n="JUST THE TWO OF YOU">JUST THE TWO OF YOU</span>
               <h1 id="welcome-title">
-                <span data-i18n="Your words.">Your words.</span><br /><em data-i18n="Only theirs."
-                  >Only theirs.</em
+                <span data-i18n="Start a chat.">Start a chat.</span><br /><em
+                  data-i18n="Keep it private."
+                  >Keep it private.</em
                 >
               </h1>
               <p
                 class="welcome-description"
-                data-i18n="Encrypt a message for your contact. Copy it, send it yourself, and open their reply here."
+                data-i18n="A private conversation for two people. Exchange keys once, then send encrypted messages through SMS or your usual messenger."
               >
-                Encrypt a message for your contact. Copy it, send it yourself, and open their reply
-                here.
+                A private conversation for two people. Exchange keys once, then send encrypted
+                messages through SMS or your usual messenger.
               </p>
               <div class="welcome-actions">
-                <button class="primary" id="create-keys" type="button" disabled>
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="8" cy="9" r="4"></circle>
-                    <path d="m11 12 8 8m-3-3 3-3m-6 0 3-3"></path></svg
-                  ><span data-i18n="Create my private space">Create my private space</span>
-                </button>
-                <button class="secondary" id="try-demo" type="button" data-i18n="Try a local demo">
-                  Try a local demo
+                <button
+                  id="create-keys"
+                  type="button"
+                  class="primary"
+                  disabled
+                  data-i18n="Start a chat"
+                >
+                  Start a chat
                 </button>
               </div>
-              <button
-                type="button"
-                id="restore-space"
-                class="text-button"
-                data-i18n="Restore with words or backup"
-              >
-                Restore with words or backup
-              </button>
               <p
                 class="setup-note"
-                data-i18n="No account. A local password, 24 recovery words, and your own private space."
+                data-i18n="No account or setup checklist. Passwords and backups are optional in settings."
               >
-                No account. A local password, 24 recovery words, and your own private space.
+                No account or setup checklist. Passwords and backups are optional in settings.
               </p>
-              <div class="welcome-illustration" aria-hidden="true">
-                <span class="floating-label label-you"
-                  ><span data-i18n="You">You</span><b>☺</b></span
-                >
-                <div class="orbit orbit-one"></div>
-                <div class="orbit orbit-two"></div>
-                <div class="envelope">
-                  <div class="letter">
-                    <span class="letter-line"></span>
-                    <span class="letter-line short"></span>
-                    <span class="letter-line"></span>
-                    <div class="letter-lock">
-                      <svg viewBox="0 0 24 24">
-                        <rect x="6" y="10" width="12" height="10" rx="3"></rect>
-                        <path d="M9 10V7a3 3 0 0 1 6 0v3"></path>
-                      </svg>
-                    </div>
-                  </div>
-                  <div class="envelope-front"></div>
-                  <span class="seal">s.</span>
-                </div>
-                <span class="floating-label label-them"
-                  ><b>☺</b><span data-i18n="Your person">Your person</span></span
-                >
-                <span class="art-caption" data-i18n="A message. A pair of keys. No middleman."
-                  >A message. A pair of keys. No middleman.</span
-                >
-              </div>
+              <button
+                id="restore-space"
+                type="button"
+                class="text-button"
+                data-i18n="Restore an existing chat"
+              >
+                Restore an existing chat
+              </button>
             </div>
             <div class="welcome-side">
-              <span class="section-kicker" data-i18n="THE SIMPLE VERSION">THE SIMPLE VERSION</span>
+              <span class="section-kicker" data-i18n="HOW TO CHAT">HOW TO CHAT</span>
               <div class="step">
-                <span class="step-icon">✳</span>
+                <span class="step-icon">1</span>
                 <div>
-                  <h2 data-i18n="Make your keys">Make your keys</h2>
-                  <p data-i18n="A public key to share. A private key under your control.">
-                    A public key to share. A private key under your control.
+                  <h2 data-i18n="Share your key">Share your key</h2>
+                  <p data-i18n="Send your public key or let the other person scan your QR code.">
+                    Send your public key or let the other person scan your QR code.
                   </p>
                 </div>
               </div>
               <div class="step">
-                <span class="step-icon">⌁</span>
+                <span class="step-icon">2</span>
                 <div>
-                  <h2 data-i18n="Find your person">Find your person</h2>
-                  <p data-i18n="Swap public keys by text or QR. Compare your shared code.">
-                    Swap public keys by text or QR. Compare your shared code.
+                  <h2 data-i18n="Add their key">Add their key</h2>
+                  <p
+                    data-i18n="Paste or scan their key, then compare your shared verification code."
+                  >
+                    Paste or scan their key, then compare your shared verification code.
                   </p>
                 </div>
               </div>
               <div class="step">
-                <span class="step-icon">↔</span>
+                <span class="step-icon">3</span>
                 <div>
-                  <h2 data-i18n="Seal. Copy. Send.">Seal. Copy. Send.</h2>
-                  <p data-i18n="Send the encrypted text yourself. Paste a reply here to open it.">
-                    Send the encrypted text yourself. Paste a reply here to open it.
+                  <h2 data-i18n="Write, copy, send">Write, copy, send</h2>
+                  <p
+                    data-i18n="Write here, copy the encrypted text into your messenger, and paste their reply here to read it."
+                  >
+                    Write here, copy the encrypted text into your messenger, and paste their reply
+                    here to read it.
                   </p>
                 </div>
               </div>
               <div class="browser-note">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="3" y="4" width="18" height="15" rx="3"></rect>
-                  <path d="M3 9h18M8 7h.01M11 7h.01M8 22h8"></path>
-                </svg>
-                <strong data-i18n="Your browser is the home.">Your browser is the home.</strong>
+                <strong data-i18n="Saved on this device">Saved on this device</strong>
                 <p
-                  data-i18n="New private spaces use a password and recovery words. Download encrypted backups from Storage &amp; recovery before clearing browser data."
+                  data-i18n="Your chats stay in this browser. You can add a password or save a backup later."
                 >
-                  New private spaces use a password and recovery words. Download encrypted backups
-                  from Storage &amp; recovery before clearing browser data.
+                  Your chats stay in this browser. You can add a password or save a backup later.
                 </p>
                 <button
                   id="welcome-privacy"
-                  class="text-button"
                   type="button"
+                  class="text-button"
                   data-i18n="Read the privacy details"
                 >
                   Read the privacy details
@@ -778,8 +751,8 @@
         <option value="compact" data-i18n="Compact text · shortest for SMS">
           Compact text · shortest for SMS
         </option>
-        <option value="english" data-i18n="English word pairs">English word pairs</option>
-        <option value="persian" data-i18n="Persian word pairs">Persian word pairs</option>
+        <option value="english" data-i18n="English words">English words</option>
+        <option value="persian" data-i18n="Persian words">Persian words</option>
       </select>
       <p
         class="field-note"
@@ -820,6 +793,13 @@
         data-i18n="SMS segment counts are estimates. Your carrier may bill differently."
       >
         SMS segment counts are estimates. Your carrier may bill differently.
+      </p>
+      <p
+        class="field-note"
+        data-i18n="New messages have no visible format label. Both people need the updated Sealed. Word encoding is not natural writing or guaranteed to avoid detection."
+      >
+        New messages have no visible format label. Both people need the updated Sealed. Word
+        encoding is not natural writing or guaranteed to avoid detection.
       </p>
       <p id="outbox-status" class="status" role="status"></p>
     </dialog>
@@ -869,6 +849,14 @@
         <summary data-i18n="Public-key fingerprint">Public-key fingerprint</summary>
         <code id="own-fingerprint"></code>
       </details>
+      <button
+        id="key-start-chat"
+        type="button"
+        class="primary wide"
+        data-i18n="Next: add their key"
+      >
+        Next: add their key
+      </button>
       <p id="key-status" class="status" role="status"></p>
     </dialog>
     <dialog id="contact-dialog" aria-labelledby="contact-dialog-title">
@@ -1050,6 +1038,15 @@
           ×
         </button>
       </div>
+      <button
+        id="settings-vault"
+        class="secondary wide"
+        type="button"
+        aria-haspopup="dialog"
+        data-i18n="Password &amp; backups"
+      >
+        Password &amp; backups
+      </button>
       <form id="settings-form">
         <div class="settings-group">
           <h3 data-i18n="Messages">Messages</h3>
@@ -1077,8 +1074,8 @@
             <option value="compact" data-i18n="Compact text · shortest">
               Compact text · shortest
             </option>
-            <option value="english" data-i18n="English word pairs">English word pairs</option>
-            <option value="persian" data-i18n="Persian word pairs">Persian word pairs</option>
+            <option value="english" data-i18n="English words">English words</option>
+            <option value="persian" data-i18n="Persian words">Persian words</option>
           </select>
           <label class="setting-toggle"
             ><span
@@ -1137,10 +1134,10 @@
         <h3 data-i18n="Browser storage">Browser storage</h3>
         <p
           class="field-note"
-          data-i18n="Use Storage &amp; recovery to lock your protected space, change its password, or save an encrypted backup. Older workspaces keep their original, non-recoverable keys."
+          data-i18n="Use Storage &amp; recovery to add a password, save recovery words, or download an encrypted backup. Starting a chat does not require these steps."
         >
-          Use Storage &amp; recovery to lock your protected space, change its password, or save an
-          encrypted backup. Older workspaces keep their original, non-recoverable keys.
+          Use Storage &amp; recovery to add a password, save recovery words, or download an
+          encrypted backup. Starting a chat does not require these steps.
         </p>
         <button
           class="secondary wide"
@@ -1243,66 +1240,7 @@
         </p>
       </div>
     </dialog>
-    <dialog id="demo-dialog" aria-labelledby="demo-title">
-      <div class="dialog-header">
-        <div>
-          <span class="eyebrow" data-i18n="A REAL ROUND TRIP, ON THIS DEVICE"
-            >A REAL ROUND TRIP, ON THIS DEVICE</span
-          >
-          <h2 id="demo-title" data-i18n="Meet both sides.">Meet both sides.</h2>
-        </div>
-        <button
-          class="icon-button"
-          type="button"
-          data-close-dialog
-          aria-label="Close demo"
-          data-i18n-aria-label="Close demo"
-        >
-          ×
-        </button>
-      </div>
-      <p
-        data-i18n="Try the flow with two temporary identities. Nothing in this demo is saved to your contacts or history."
-      >
-        Try the flow with two temporary identities. Nothing in this demo is saved to your contacts
-        or history.
-      </p>
-      <form id="demo-form">
-        <label for="demo-message" data-i18n="You write">You write</label>
-        <textarea id="demo-message" rows="2" maxlength="2048" dir="auto" required>
-Hello from the other side. سلام! 👋</textarea>
-        <button
-          type="submit"
-          class="primary wide"
-          id="demo-seal"
-          data-i18n="Seal this demo message"
-        >
-          Seal this demo message
-        </button>
-      </form>
-      <div id="demo-result" hidden>
-        <label for="demo-output" data-i18n="The messaging app carries"
-          >The messaging app carries</label
-        >
-        <textarea id="demo-output" rows="4" readonly spellcheck="false" dir="ltr"></textarea>
-        <button
-          type="button"
-          class="secondary wide"
-          id="demo-open"
-          data-i18n="Open with the other identity"
-        >
-          Open with the other identity
-        </button>
-        <div id="demo-opened" class="demo-opened" hidden>
-          <span class="eyebrow" data-i18n="YOUR PERSON READS">YOUR PERSON READS</span>
-          <p id="demo-plaintext" dir="auto"></p>
-          <span data-i18n="✓ Opened with the receiving private key"
-            >✓ Opened with the receiving private key</span
-          >
-        </div>
-      </div>
-      <p id="demo-status" class="status" role="status"></p>
-    </dialog>
+
     <dialog id="curtain-dialog" aria-labelledby="curtain-title">
       <div class="curtain-content">
         <span class="brand-icon" aria-hidden="true">s.</span>
@@ -1390,8 +1328,8 @@ Hello from the other side. سلام! 👋</textarea>
           <h2 id="vault-title" tabindex="-1"></h2>
         </div>
         <button
-          type="button"
           id="vault-dialog-close"
+          type="button"
           class="icon-button"
           aria-label="Close"
           data-i18n-aria-label="Close"
@@ -1409,8 +1347,28 @@ Hello from the other side. سلام! 👋</textarea>
         new password. Creating a protected space makes a different public key; share that new key
         with your contacts.
       </p>
+      <div id="vault-empty" hidden>
+        <p
+          data-i18n="Start a chat to set a password or save a backup. You can also restore a previous chat."
+        >
+          Start a chat to set a password or save a backup. You can also restore a previous chat.
+        </p>
+        <div class="vault-actions">
+          <button type="button" class="primary" id="vault-start" data-i18n="Start a chat">
+            Start a chat
+          </button>
+          <button
+            type="button"
+            class="secondary"
+            id="vault-restore"
+            data-i18n="Restore an existing chat"
+          >
+            Restore an existing chat
+          </button>
+        </div>
+      </div>
       <form id="vault-form" novalidate>
-        <div data-vault-modes="create">
+        <div data-vault-modes="words">
           <p
             data-i18n="Write these 24 words on paper, in order. They are your private key. Never send them to anyone or use an existing cryptocurrency wallet phrase."
           >
@@ -1430,31 +1388,6 @@ Hello from the other side. سلام! 👋</textarea>
             The words restore your identity. To restore conversations and contacts, keep an
             encrypted backup file too.
           </p>
-          <div class="vault-two-fields">
-            <label for="confirm-word-four" data-i18n="Word 4">Word 4</label
-            ><input
-              id="confirm-word-four"
-              type="text"
-              autocomplete="off"
-              autocapitalize="none"
-              spellcheck="false"
-              dir="ltr"
-            /><label for="confirm-word-twenty" data-i18n="Word 20">Word 20</label
-            ><input
-              id="confirm-word-twenty"
-              type="text"
-              autocomplete="off"
-              autocapitalize="none"
-              spellcheck="false"
-              dir="ltr"
-            />
-          </div>
-          <label class="check-label"
-            ><input id="vault-words-saved" type="checkbox" /><span
-              data-i18n="I wrote down my recovery words and will keep them private."
-              >I wrote down my recovery words and will keep them private.</span
-            ></label
-          >
         </div>
         <div data-vault-modes="restore recover">
           <label for="vault-recovery-input" data-i18n="24 recovery words">24 recovery words</label
@@ -1491,7 +1424,14 @@ Hello from the other side. سلام! 👋</textarea>
             words restore the identity with an empty conversation list.
           </p>
         </div>
-        <div data-vault-modes="change">
+        <div data-vault-modes="backup">
+          <p
+            data-i18n="Choose a password for this backup file. This does not add a password to your app."
+          >
+            Choose a password for this backup file. This does not add a password to your app.
+          </p>
+        </div>
+        <div id="vault-current-password-section">
           <label for="vault-current-password" data-i18n="Current password">Current password</label
           ><input
             id="vault-current-password"
@@ -1500,7 +1440,7 @@ Hello from the other side. سلام! 👋</textarea>
             maxlength="1024"
           />
         </div>
-        <div data-vault-modes="create unlock recover restore change">
+        <div data-vault-modes="unlock recover restore password backup">
           <label id="vault-password-label" for="vault-password"></label
           ><input
             id="vault-password"
@@ -1509,7 +1449,7 @@ Hello from the other side. سلام! 👋</textarea>
             autocomplete="new-password"
           />
         </div>
-        <div data-vault-modes="create recover restore change">
+        <div data-vault-modes="recover restore password backup">
           <label for="vault-confirm-password" data-i18n="Confirm new password"
             >Confirm new password</label
           ><input
@@ -1519,13 +1459,30 @@ Hello from the other side. سلام! 👋</textarea>
             maxlength="1024"
           />
           <p
+            id="vault-password-note"
             data-i18n="Use a password of at least 12 characters. A long, unique passphrase is best."
           >
             Use a password of at least 12 characters. A long, unique passphrase is best.
           </p>
         </div>
+        <div data-vault-modes="restore">
+          <p
+            data-i18n="Leave the local password empty to open chats directly on this device. You can add one later."
+          >
+            Leave the local password empty to open chats directly on this device. You can add one
+            later.
+          </p>
+        </div>
         <div id="vault-manage-protected" hidden>
           <p
+            id="vault-device-note"
+            data-i18n="Password protection is off. This browser can open your chats automatically. Anyone using this browser profile can read them."
+          >
+            Password protection is off. This browser can open your chats automatically. Anyone using
+            this browser profile can read them.
+          </p>
+          <p
+            id="vault-protected-note"
             data-i18n="Your keys, contacts, and chat history are encrypted at rest. Lock now when sharing your device. Sealed locks after one minute in the background; the privacy curtain hides messages immediately."
           >
             Your keys, contacts, and chat history are encrypted at rest. Lock now when sharing your
@@ -1534,66 +1491,72 @@ Hello from the other side. سلام! 👋</textarea>
           </p>
           <div class="vault-actions">
             <button
+              id="vault-change-password"
               type="button"
+              class="secondary"
+              data-i18n="Add password protection"
+            >
+              Add password protection</button
+            ><button
+              id="vault-show-words"
+              type="button"
+              class="secondary"
+              data-i18n="Back up recovery words"
+            >
+              Back up recovery words</button
+            ><button
               id="vault-export"
+              type="button"
               class="secondary"
               data-i18n="Download encrypted backup"
             >
               Download encrypted backup</button
             ><button
-              type="button"
               id="vault-import"
+              type="button"
               class="secondary"
               data-i18n="Import encrypted backup"
             >
               Import encrypted backup</button
-            ><button
-              type="button"
-              id="vault-change-password"
-              class="secondary"
-              data-i18n="Change password"
-            >
-              Change password</button
-            ><button type="button" id="vault-lock" class="secondary" data-i18n="Lock now">
+            ><button id="vault-lock" type="button" class="secondary" data-i18n="Lock now">
               Lock now
             </button>
           </div>
           <input id="vault-import-file" type="file" accept=".json,application/json" hidden />
           <p
-            data-i18n="Recovery words can unlock your backups. Losing both your password and recovery words means losing access. Clearing browser data also removes conversations unless you saved a backup."
+            data-i18n="These options are optional. Without a backup, clearing browser data or losing this device can lose your chats."
           >
-            Recovery words can unlock your backups. Losing both your password and recovery words
-            means losing access. Clearing browser data also removes conversations unless you saved a
-            backup.
+            These options are optional. Without a backup, clearing browser data or losing this
+            device can lose your chats.
           </p>
         </div>
         <button type="submit" id="vault-submit" class="primary wide"></button>
       </form>
       <div class="vault-actions">
         <button
-          type="button"
           id="vault-recover-button"
+          type="button"
           class="text-button"
           data-i18n="Forgot password? Use recovery words"
         >
           Forgot password? Use recovery words</button
         ><button
-          type="button"
           id="vault-create-new"
+          type="button"
           class="secondary"
           data-i18n="Create a recoverable identity"
         >
           Create a recoverable identity</button
         ><button
-          type="button"
           id="vault-switch-protected"
+          type="button"
           class="secondary"
           data-i18n="Open protected space"
         >
           Open protected space</button
         ><button
-          type="button"
           id="vault-open-legacy"
+          type="button"
           class="text-button"
           data-i18n="Open older workspace"
         >
