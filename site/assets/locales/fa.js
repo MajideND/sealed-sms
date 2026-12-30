@@ -1,4 +1,15 @@
 export default {
+  Chats: 'گفتگوها',
+  'Back to chats': 'بازگشت به گفتگوها',
+  'Choose emoji': 'انتخاب ایموجی',
+  Faces: 'چهره‌ها',
+  Gestures: 'اشاره‌ها',
+  Hearts: 'قلب‌ها',
+  Nature: 'طبیعت',
+  Food: 'خوراکی‌ها',
+  Activities: 'فعالیت‌ها',
+  'Message too long. Remove some text first.':
+    'پیام خیلی طولانی است. ابتدا کمی از متن را حذف کنید.',
   'Update now': 'به‌روزرسانی اکنون',
   Later: 'بعداً',
   'Check for updates': 'بررسی به‌روزرسانی‌ها',
@@ -38,6 +49,8 @@ export default {
   'Saved on this browser': 'ذخیره در همین مرورگر',
   'Made by Majid Jalilian': 'ساختهٔ مجید جلیلیان',
   'Open contacts': 'باز کردن مخاطبان',
+  'Open menu': 'باز کردن منو',
+  'Close menu': 'بستن منو',
   'A little space for private words': 'فضایی کوچک برای حرف‌های خصوصی',
   'On your device': 'روی دستگاه شما',
   'Hide chat': 'پنهان کردن گفتگو',
@@ -208,9 +221,13 @@ export default {
   'Moving from Majid’s original tool?': 'از ابزار قبلی مجید می‌آیید؟',
   'Existing Sealed identities and messages are kept. Older apps can read the original AES-256-GCM and AES-128-GCM formats; new profiles require an updated app. Private keys cannot move between sites. Keep the original site data to read its old messages.':
     'هویت‌ها و پیام‌های قبلی Sealed حفظ می‌شوند. نسخه‌های قدیمی قالب‌های اصلی AES-256-GCM و AES-128-GCM را می‌خوانند؛ روش‌های جدید به برنامهٔ به‌روز نیاز دارند. کلید خصوصی بین سایت‌ها منتقل نمی‌شود. داده‌های سایت قبلی را برای پیام‌های قدیمی نگه دارید.',
-  'Android SMS': 'پیامک در اندروید',
-  'We check only the browser’s platform hint to show an SMS shortcut on Android. No device fingerprint is collected. Save a contact’s international phone number, then open a sealed outgoing message to use the shortcut. It opens a draft; it never sends automatically.':
-    'فقط نشانهٔ سیستم‌عامل مرورگر را بررسی می‌کنیم تا میان‌بر پیامک در اندروید نمایش داده شود. اثر انگشت دستگاه جمع‌آوری نمی‌شود. شمارهٔ بین‌المللی مخاطب را ذخیره و پیام خروجی رمزگذاری‌شده را باز کنید. میان‌بر فقط پیش‌نویس می‌سازد و خودکار ارسال نمی‌کند.',
+  'Encrypt and open SMS draft': 'رمزگذاری و باز کردن پیش‌نویس پیامک',
+  'Encrypt without opening SMS': 'رمزگذاری بدون باز کردن پیامک',
+  'If the draft is empty, copy and paste the encrypted text.':
+    'اگر پیش‌نویس خالی است، متن رمزگذاری‌شده را کپی و جای‌گذاری کنید.',
+  'SMS drafts': 'پیش‌نویس پیامک',
+  'Save an international number. On Android and iOS, the arrow encrypts and opens an SMS draft. The lock lets you copy instead. If the draft is empty, paste the encrypted text. Check the recipient and send it yourself.':
+    'شمارهٔ مخاطب را با کد کشور ذخیره کنید. در اندروید و iOS، دکمهٔ پیکان پیام را رمزگذاری می‌کند و پیش‌نویس پیامک را باز می‌کند. برای کپی کردن متن از دکمهٔ قفل استفاده کنید. اگر پیش‌نویس خالی بود، متن رمزگذاری‌شده را جای‌گذاری کنید. گیرنده را بررسی کنید و خودتان پیام را بفرستید.',
   'QR scanning': 'اسکن QR',
   'QR generation works locally. Reading QR images or camera frames uses native browser support where available. If your browser doesn’t support it, paste the public key instead. Camera access is optional and stops when the scanner closes.':
     'ساخت QR محلی است. خواندن تصویر یا دوربین در صورت پشتیبانی با قابلیت داخلی مرورگر انجام می‌شود. در غیر این صورت کلید عمومی را بچسبانید. دسترسی دوربین اختیاری است و با بستن اسکنر قطع می‌شود.',

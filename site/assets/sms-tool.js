@@ -11,10 +11,16 @@ import {
   smsEstimate,
   MAX_MESSAGE_BYTES,
 } from './sms-crypto.js';
-import { isAndroid, normalizePhone, encryptedShareText, androidSmsLink } from './sms-sharing.js';
+import {
+  smsPlatform,
+  normalizePhone,
+  encryptedShareText,
+  outgoingSmsDraft,
+} from './sms-sharing.js';
 import { openWorkspaceStore } from './workspace-store.js';
 import { setupVault } from './vault-controller.js';
 import { setupPwa } from './pwa-controller.js';
+import { setupEmojiPicker } from './emoji-picker.js';
 import { QrCode } from './qrcodegen-1.8.0.js';
 import {
   DEFAULT_PREFERENCES,
@@ -28,6 +34,8 @@ import { initializeLanguage, setLanguage, getLanguage, t, number, errorText } fr
 initializeLanguage();
 
 const $ = (id) => document.getElementById(id);
+const phone = matchMedia('(max-width: 760px)');
+const platform = smsPlatform();
 const state = {
   store: null,
   identity: null,
@@ -56,16 +64,28 @@ const node = (tag, className = '', text = '') => {
   element.textContent = text;
   return element;
 };
+const statusTimers = new Map();
 function report(message, error = false, target = 'sms-status') {
   const element = $(target);
   element.textContent = t(message);
   element.dataset.message = message;
   element.dataset.state = error ? 'error' : 'ok';
+  if (target === 'sms-status' || target === 'chat-status') {
+    clearTimeout(statusTimers.get(target));
+    statusTimers.delete(target);
+    if (state.identity && message && !error) {
+      statusTimers.set(
+        target,
+        setTimeout(() => report('', false, target), 5500),
+      );
+    }
+  }
 }
 function openDialog(id) {
   if (!$(id).open) $(id).showModal();
 }
 function resetWorkspace() {
+  showThread(false);
   state.identity = null;
   state.contacts = [];
   state.active = null;
@@ -85,6 +105,7 @@ function resetWorkspace() {
   $('empty-chat').hidden = false;
   $('outbox').close();
   document.body.classList.remove('has-identity', 'privacy-curtain');
+  arrangeChat();
   $('identity-panel').hidden = true;
   $('sidebar-intro').hidden = false;
   $('hide-workspace').hidden = true;
@@ -160,11 +181,12 @@ function fillSettings() {
   $('setting-hide').disabled = state.store?.kind === 'vault';
   $('setting-verified').checked = preferences.requireVerified;
 }
-$('open-settings').addEventListener('click', () => {
+function openSettings() {
   fillSettings();
   report('', false, 'settings-status');
   vaultController.openSettings();
-});
+}
+$('open-settings').addEventListener('click', openSettings);
 $('settings-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   try {
@@ -246,11 +268,13 @@ async function activateIdentity() {
   $('welcome-panel').hidden = true;
   $('sms-workspace').hidden = false;
   document.body.classList.add('has-identity');
+  arrangeChat();
   $('identity-panel').hidden = false;
   $('sidebar-intro').hidden = true;
   $('hide-workspace').hidden = false;
   await refreshContacts();
-  if (!state.active && state.contacts.length) await chooseContact(state.contacts[0].id);
+  if (!phone.matches && !state.active && state.contacts.length)
+    await chooseContact(state.contacts[0].id);
 }
 async function refreshContacts() {
   state.contacts = (await state.store.contacts()).sort((a, b) => a.name.localeCompare(b.name));
@@ -267,6 +291,7 @@ async function refreshContacts() {
       Array.from(contact.name)[0]?.toUpperCase() || '•',
     );
     avatar.setAttribute('aria-hidden', 'true');
+    avatar.dataset.tone = String(contact.id.charCodeAt(0) % 6);
     const text = node('span', 'contact-row-text');
     const name = node('strong', '', contact.name);
     name.dir = 'auto';
@@ -275,9 +300,14 @@ async function refreshContacts() {
       node('small', '', t(contact.verifiedAt ? 'Code compared' : 'Not verified yet')),
     );
     button.append(avatar, text);
-    button.addEventListener('click', () =>
-      chooseContact(contact.id).catch((error) => report(errorText(error), true)),
-    );
+    button.addEventListener('click', () => {
+      if (state.active?.id === contact.id && phone.matches) {
+        showThread(true);
+        $('chat-log').scrollTop = $('chat-log').scrollHeight;
+        return;
+      }
+      chooseContact(contact.id).catch((error) => report(errorText(error), true));
+    });
     list.append(button);
   }
   $('no-contacts').hidden = state.contacts.length > 0;
@@ -293,6 +323,7 @@ async function chooseContact(id) {
   updateMessageSize();
   report('', false, 'chat-status');
   $('active-chat').hidden = !state.active;
+  showThread(Boolean(state.active));
   $('empty-chat').hidden = Boolean(state.active);
   if (!state.active) {
     state.render++;
@@ -311,9 +342,18 @@ async function chooseContact(id) {
 }
 function refreshContactHeader() {
   if (!state.active) return;
+  const canText = Boolean(platform && state.active.phone);
+  $('seal-only').hidden = !canText;
+  const action = canText ? 'Encrypt and open SMS draft' : 'Seal message';
+  const send = $('encrypt-message');
+  send.dataset.i18nAriaLabel = action;
+  send.dataset.i18nTitle = action;
+  send.setAttribute('aria-label', t(action));
+  send.title = t(action);
   $('contact-title').textContent = state.active.name;
   $('contact-title').dir = 'auto';
   $('contact-avatar').textContent = Array.from(state.active.name)[0]?.toUpperCase() || '•';
+  $('contact-avatar').dataset.tone = String(state.active.id.charCodeAt(0) % 6);
   $('verify-contact').textContent = t(
     state.active.verifiedAt ? '✓ Verification code compared' : '◇ Compare verification code',
   );
@@ -361,7 +401,14 @@ async function renderConversation() {
     );
     log.append(empty);
   }
+  let lastDate = '';
   for (const { record, decrypted, error } of messages) {
+    const date = new Date(record.createdAt);
+    const day = date.toLocaleDateString(getLanguage(), { dateStyle: 'medium' });
+    if (preferences.showTimestamps && day !== lastDate) {
+      log.append(node('time', 'chat-day', day));
+      lastDate = day;
+    }
     const bubble = node(
       'article',
       `message-bubble ${error ? 'message-error' : decrypted.direction}`,
@@ -389,7 +436,20 @@ async function renderConversation() {
         `${t(decrypted.direction === 'outgoing' ? 'Created here' : 'Added here')}${preferences.showTimestamps ? ` · ${time}` : ''}`,
       ),
     );
-    const share = node('button', 'text-button', t('View encrypted text'));
+    if (preferences.showTimestamps) {
+      footer.append(
+        node(
+          'time',
+          'chat-time',
+          date.toLocaleTimeString(getLanguage(), { hour: '2-digit', minute: '2-digit' }),
+        ),
+      );
+    }
+    const share = node('button', 'text-button');
+    share.append(node('span', '', t('View encrypted text')));
+    share.append($('seal-only').querySelector('svg').cloneNode(true));
+    share.title = t('View encrypted text');
+    share.setAttribute('aria-label', t('View encrypted text'));
     share.type = 'button';
     share.addEventListener('click', () =>
       showOutbox(record.envelope, contact.id, decrypted.direction),
@@ -401,12 +461,14 @@ async function renderConversation() {
   log.scrollTop = log.scrollHeight;
 }
 function setComposer(mode) {
+  emojiPicker.close();
   for (const key of ['compose', 'receive']) {
     const selected = key === mode;
     $(`${key}-panel`).hidden = !selected;
     $(`${key}-tab`).setAttribute('aria-selected', String(selected));
     $(`${key}-tab`).tabIndex = selected ? 0 : -1;
   }
+  if (mode === 'compose') resizeComposer();
 }
 for (const mode of ['compose', 'receive']) {
   $(`${mode}-tab`).addEventListener('click', () => setComposer(mode));
@@ -433,6 +495,14 @@ function updateMessageSize() {
     limit: number(MAX_MESSAGE_BYTES),
   });
   $('message-size').dataset.over = String(bytes > MAX_MESSAGE_BYTES);
+  $('message-size').classList.toggle('near-limit', bytes >= MAX_MESSAGE_BYTES - 256);
+  resizeComposer();
+}
+function resizeComposer() {
+  const field = $('plain-message');
+  if (!field.clientWidth) return;
+  field.style.height = 'auto';
+  field.style.height = field.scrollHeight + 'px';
 }
 $('plain-message').addEventListener('input', updateMessageSize);
 $('plain-message').addEventListener('keydown', (event) => {
@@ -444,7 +514,7 @@ $('plain-message').addEventListener('keydown', (event) => {
     (event.ctrlKey || event.metaKey || preferences.enterToEncrypt)
   ) {
     event.preventDefault();
-    $('compose-panel').requestSubmit();
+    $('compose-panel').requestSubmit($('encrypt-message'));
   }
 });
 
@@ -472,9 +542,11 @@ async function showPublicKey() {
         context.fillRect((x + border) * scale, (y + border) * scale, scale, scale);
   openDialog('key-dialog');
 }
-$('show-my-key').addEventListener('click', () =>
-  showPublicKey().catch((error) => report(errorText(error), true)),
-);
+for (const button of [$('show-my-key'), $('mobile-key')]) {
+  button.addEventListener('click', () =>
+    showPublicKey().catch((error) => report(errorText(error), true)),
+  );
+}
 $('copy-public-key').addEventListener('click', (event) =>
   clipboard($('my-public-key').value, event.currentTarget, 'key-status', $('my-public-key')),
 );
@@ -587,16 +659,19 @@ $('save-verification').addEventListener('click', async () => {
 });
 $('compose-panel').addEventListener('submit', async (event) => {
   event.preventDefault();
+  emojiPicker.close();
   if (state.busy || !state.active || !event.currentTarget.reportValidity()) return;
   const contact = state.active,
     identity = state.identity,
     text = $('plain-message').value;
+  const openDraft = event.submitter === $('encrypt-message') && Boolean(platform && contact.phone);
   if (preferences.requireVerified && !contact.verifiedAt) {
     report('Verify this contact before encrypting, as required in Settings.', true, 'chat-status');
     return;
   }
   state.busy = true;
   $('encrypt-message').disabled = true;
+  $('seal-only').disabled = true;
   report('Encrypting on this device…', false, 'chat-status');
   try {
     const packet = await encryptMessage(
@@ -614,12 +689,27 @@ $('compose-panel').addEventListener('submit', async (event) => {
       },
       identity.id,
     );
-    if (state.active?.id === contact.id) {
+    if (
+      state.active?.id === contact.id &&
+      state.identity === identity &&
+      !document.hidden &&
+      !$('curtain-dialog').open
+    ) {
       if ($('plain-message').value === text) $('plain-message').value = '';
       updateMessageSize();
-      await renderConversation();
       showOutbox(packet.compact, contact.id);
-      report('Encrypted and saved locally. Copy and send it yourself.', false, 'chat-status');
+      if (
+        openDraft &&
+        state.active.phone === contact.phone &&
+        !$('open-sms').hidden &&
+        document.body.classList.contains('thread-open')
+      ) {
+        report('', false, 'chat-status');
+        $('open-sms').click();
+      } else {
+        report('Encrypted and saved locally. Copy and send it yourself.', false, 'chat-status');
+      }
+      await renderConversation();
     }
     announceChange();
   } catch (error) {
@@ -627,6 +717,9 @@ $('compose-panel').addEventListener('submit', async (event) => {
   } finally {
     state.busy = false;
     $('encrypt-message').disabled = false;
+    $('seal-only').disabled = false;
+    if (document.hidden && (preferences.hideOnLeave || state.store?.kind === 'vault'))
+      hideWorkspace();
   }
 });
 $('receive-panel').addEventListener('submit', async (event) => {
@@ -707,16 +800,18 @@ $('copy-encrypted').addEventListener('click', (event) => {
 });
 
 function updateSmsLink() {
-  const link = $('android-sms');
+  const link = $('open-sms');
   link.hidden = true;
   link.removeAttribute('href');
   $('sms-link-help').hidden = true;
   report('', false, 'sms-link-status');
-  if (!isAndroid() || state.outbox?.direction !== 'outgoing') return;
-  $('sms-link-help').hidden = false;
   try {
-    link.href = androidSmsLink(state.active?.phone || '', state.outbox.compact);
+    const uri = outgoingSmsDraft(state.active, state.outbox, platform);
+    if (!uri) return;
+    $('sms-link-help').hidden = false;
+    link.href = uri;
     link.hidden = false;
+    report('If the draft is empty, copy and paste the encrypted text.', false, 'sms-link-status');
   } catch (error) {
     report(errorText(error), true, 'sms-link-status');
   }
@@ -725,7 +820,7 @@ $('outbox').addEventListener('close', () => {
   if ($('outbox').open) return;
   state.outbox = null;
   $('encrypted-output').value = '';
-  $('android-sms').removeAttribute('href');
+  $('open-sms').removeAttribute('href');
 });
 $('request-persistence').addEventListener('click', async () => {
   try {
@@ -796,7 +891,8 @@ $('confirm-action').addEventListener('click', async () => {
       await state.store.clearConversation(action.contactId, action.mode === 'contact');
       $('confirm-dialog').close();
       await refreshContacts();
-      await chooseContact(action.mode === 'contact' ? state.contacts[0]?.id : action.contactId);
+      const nextContact = phone.matches ? null : state.contacts[0]?.id;
+      await chooseContact(action.mode === 'contact' ? nextContact : action.contactId);
       report('Local data removed.');
     }
     announceChange();
@@ -834,11 +930,16 @@ channel?.addEventListener('message', async (event) => {
     const activeId = state.active?.id;
     await refreshContacts();
     if (activeId && !state.contacts.some((contact) => contact.id === activeId))
-      await chooseContact(state.contacts[0]?.id);
-    else if (!activeId && state.contacts.length) await chooseContact(state.contacts[0].id);
+      await chooseContact(phone.matches ? null : state.contacts[0]?.id);
+    else if (!activeId && state.contacts.length && !phone.matches)
+      await chooseContact(state.contacts[0].id);
     else {
       state.active = state.contacts.find((contact) => contact.id === activeId) || null;
       refreshContactHeader();
+      if (state.outbox) {
+        updateOutboxRecipient();
+        updateSmsLink();
+      }
       await renderConversation();
     }
   } catch (error) {
@@ -881,9 +982,82 @@ $('mobile-contacts').addEventListener('click', () =>
   setSidebar(!document.body.classList.contains('sidebar-open')),
 );
 $('sidebar-backdrop').addEventListener('click', () => setSidebar(false));
-matchMedia('(max-width: 760px)').addEventListener('change', () => setSidebar(false));
+function showThread(open) {
+  document.body.classList.toggle('thread-open', open);
+  if (open && !phone.matches) {
+    $('chat-menu').before($('topbar-actions'));
+  } else {
+    $('topbar').append($('topbar-actions'));
+  }
+  emojiPicker.close();
+  document.querySelector('.chat-menu').open = false;
+  if (open && phone.matches) {
+    $('back-to-chats').focus({ preventScroll: true });
+    resizeComposer();
+  }
+}
+function arrangeChat() {
+  setSidebar(false);
+  $('topbar').append($('topbar-actions'));
+  if (phone.matches && state.identity) {
+    $('mobile-list').append($('identity-panel'));
+    $('sidebar-bottom').before($('language-picker'), $('theme-picker'));
+  } else {
+    $('sidebar-bottom').before($('identity-panel'));
+    $('topbar-actions').append($('language-picker'), $('theme-picker'));
+    if (state.active) showThread(true);
+  }
+  fitChat();
+  resizeComposer();
+}
+phone.addEventListener('change', arrangeChat);
+$('back-to-chats').addEventListener('click', () => {
+  showThread(false);
+  $('contact-list').querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+});
+$('focus-chats').addEventListener('click', () => $('contact-search').focus());
+$('mobile-settings').addEventListener('click', openSettings);
+$('thread-settings').addEventListener('click', () => {
+  document.querySelector('.chat-menu').open = false;
+  openSettings();
+});
+$('thread-hide').addEventListener('click', hideWorkspace);
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('.chat-menu')) document.querySelector('.chat-menu').open = false;
+});
+function fitChat() {
+  const viewport = window.visualViewport;
+  if (!phone.matches || !viewport || viewport.scale !== 1) return;
+  document.documentElement.style.setProperty('--chat-height', viewport.height + 'px');
+  document.documentElement.style.setProperty('--chat-top', viewport.offsetTop + 'px');
+}
+window.visualViewport?.addEventListener('resize', fitChat);
+window.visualViewport?.addEventListener('scroll', fitChat);
+if ('ResizeObserver' in window) {
+  const log = $('chat-log');
+  let atBottom = true;
+  log.addEventListener('scroll', () => {
+    atBottom = log.scrollHeight - log.clientHeight - log.scrollTop < 36;
+  });
+  new ResizeObserver(() => {
+    if (atBottom) log.scrollTop = log.scrollHeight;
+  }).observe(log);
+}
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') setSidebar(false);
+  if (
+    (event.ctrlKey || event.metaKey) &&
+    event.key.toLowerCase() === 'k' &&
+    !event.altKey &&
+    !event.shiftKey &&
+    !phone.matches &&
+    state.identity &&
+    !document.querySelector('dialog[open]')
+  ) {
+    event.preventDefault();
+    $('contact-search').focus();
+    $('contact-search').select();
+  }
 });
 $('empty-share-key').addEventListener('click', () =>
   showPublicKey().catch((error) => report(errorText(error), true)),
@@ -967,6 +1141,7 @@ $('rename-form').addEventListener('submit', async (event) => {
 function hideWorkspace() {
   if (!state.identity || state.busy || $('curtain-dialog').open) return;
   stopQrCamera();
+  emojiPicker.close();
   setSidebar(false);
   state.render++;
   state.outbox = null;
@@ -993,6 +1168,7 @@ document.addEventListener('visibilitychange', () => {
     hideWorkspace();
 });
 
+const emojiPicker = setupEmojiPicker({ $, report });
 const vaultController = setupVault({
   $,
   getStore: () => state.store,
@@ -1029,7 +1205,8 @@ $('settings-dialog').addEventListener('close', () =>
   $('settings-form').removeAttribute('data-dirty'),
 );
 
-setSidebar(false);
+$('search-shortcut').textContent = /Macintosh/.test(navigator.userAgent) ? '⌘ K' : 'Ctrl K';
+arrangeChat();
 updateMessageSize();
 report('Opening on this device…');
 initialize();

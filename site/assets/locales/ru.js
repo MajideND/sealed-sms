@@ -1,4 +1,14 @@
 export default {
+  Chats: 'Чаты',
+  'Back to chats': 'Назад к чатам',
+  'Choose emoji': 'Выбрать эмодзи',
+  Faces: 'Лица',
+  Gestures: 'Жесты',
+  Hearts: 'Сердца',
+  Nature: 'Природа',
+  Food: 'Еда',
+  Activities: 'Занятия',
+  'Message too long. Remove some text first.': 'Сообщение слишком длинное. Удалите часть текста.',
   'Update now': 'Обновить сейчас',
   Later: 'Позже',
   'Check for updates': 'Проверить обновления',
@@ -38,6 +48,8 @@ export default {
   'Saved on this browser': 'Сохранено в этом браузере',
   'Made by Majid Jalilian': 'Автор — Маджид Джалилиан',
   'Open contacts': 'Открыть контакты',
+  'Open menu': 'Открыть меню',
+  'Close menu': 'Закрыть меню',
   'A little space for private words': 'Небольшое пространство для личных слов',
   'On your device': 'На вашем устройстве',
   'Hide chat': 'Скрыть чат',
@@ -208,9 +220,13 @@ export default {
   'Moving from Majid’s original tool?': 'Переходите с исходного инструмента Маджида?',
   'Existing Sealed identities and messages are kept. Older apps can read the original AES-256-GCM and AES-128-GCM formats; new profiles require an updated app. Private keys cannot move between sites. Keep the original site data to read its old messages.':
     'Существующие личности и сообщения Sealed сохраняются. Старые приложения читают исходные форматы AES-256-GCM и AES-128-GCM; новым профилям нужно обновление. Закрытые ключи нельзя перенести между сайтами. Сохраните данные исходного сайта для старых сообщений.',
-  'Android SMS': 'SMS на Android',
-  'We check only the browser’s platform hint to show an SMS shortcut on Android. No device fingerprint is collected. Save a contact’s international phone number, then open a sealed outgoing message to use the shortcut. It opens a draft; it never sends automatically.':
-    'Мы проверяем только указание платформы браузера, чтобы показать SMS-ссылку на Android. Отпечаток устройства не собирается. Сохраните международный номер контакта и откройте исходящее зашифрованное сообщение. Ссылка открывает черновик и никогда не отправляет его автоматически.',
+  'Encrypt and open SMS draft': 'Зашифровать и открыть черновик СМС',
+  'Encrypt without opening SMS': 'Зашифровать, не открывая СМС',
+  'If the draft is empty, copy and paste the encrypted text.':
+    'Если черновик пуст, скопируйте и вставьте зашифрованный текст.',
+  'SMS drafts': 'Черновики СМС',
+  'Save an international number. On Android and iOS, the arrow encrypts and opens an SMS draft. The lock lets you copy instead. If the draft is empty, paste the encrypted text. Check the recipient and send it yourself.':
+    'Сохраните номер с кодом страны. На Android и iOS кнопка со стрелкой шифрует сообщение и открывает черновик СМС. Чтобы скопировать текст, нажмите на замок. Если черновик пуст, вставьте зашифрованный текст. Проверьте получателя и отправьте сообщение самостоятельно.',
   'QR scanning': 'Сканирование QR',
   'QR generation works locally. Reading QR images or camera frames uses native browser support where available. If your browser doesn’t support it, paste the public key instead. Camera access is optional and stops when the scanner closes.':
     'QR создаются локально. Для чтения изображений и камеры используются встроенные возможности браузера, если они доступны. Иначе вставьте открытый ключ. Камера необязательна и отключается при закрытии сканера.',

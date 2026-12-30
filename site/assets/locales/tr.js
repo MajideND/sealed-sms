@@ -1,4 +1,14 @@
 export default {
+  Chats: 'Sohbetler',
+  'Back to chats': 'Sohbetlere dön',
+  'Choose emoji': 'Emoji seç',
+  Faces: 'Yüzler',
+  Gestures: 'Hareketler',
+  Hearts: 'Kalpler',
+  Nature: 'Doğa',
+  Food: 'Yiyecekler',
+  Activities: 'Etkinlikler',
+  'Message too long. Remove some text first.': 'Mesaj çok uzun. Önce birkaç karakter silin.',
   'Update now': 'Şimdi güncelle',
   Later: 'Daha sonra',
   'Check for updates': 'Güncellemeleri denetle',
@@ -38,6 +48,8 @@ export default {
   'Saved on this browser': 'Bu tarayıcıda kayıtlı',
   'Made by Majid Jalilian': 'Geliştiren: Majid Jalilian',
   'Open contacts': 'Kişileri aç',
+  'Open menu': 'Menüyü aç',
+  'Close menu': 'Menüyü kapat',
   'A little space for private words': 'Özel sözleriniz için küçük bir alan',
   'On your device': 'Cihazınızda',
   'Hide chat': 'Sohbeti gizle',
@@ -209,9 +221,13 @@ export default {
   'Moving from Majid’s original tool?': 'Majid’in önceki aracından mı geçiyorsunuz?',
   'Existing Sealed identities and messages are kept. Older apps can read the original AES-256-GCM and AES-128-GCM formats; new profiles require an updated app. Private keys cannot move between sites. Keep the original site data to read its old messages.':
     'Mevcut Sealed kimlikleri ve mesajları korunur. Eski uygulamalar orijinal AES-256-GCM ve AES-128-GCM biçimlerini okuyabilir; yeni profiller güncelleme gerektirir. Özel anahtarlar siteler arasında taşınamaz. Eski mesajlar için önceki sitenin verilerini saklayın.',
-  'Android SMS': 'Android’de SMS',
-  'We check only the browser’s platform hint to show an SMS shortcut on Android. No device fingerprint is collected. Save a contact’s international phone number, then open a sealed outgoing message to use the shortcut. It opens a draft; it never sends automatically.':
-    'Android’de SMS kısayolunu göstermek için yalnızca tarayıcının platform ipucuna bakarız. Cihaz parmak izi toplanmaz. Kişinin uluslararası numarasını kaydedip şifreli bir giden mesajı açın. Kısayol taslak açar, otomatik göndermez.',
+  'Encrypt and open SMS draft': 'Şifrele ve SMS taslağını aç',
+  'Encrypt without opening SMS': 'SMS uygulamasını açmadan şifrele',
+  'If the draft is empty, copy and paste the encrypted text.':
+    'Taslak boşsa şifreli metni kopyalayıp yapıştırın.',
+  'SMS drafts': 'SMS taslakları',
+  'Save an international number. On Android and iOS, the arrow encrypts and opens an SMS draft. The lock lets you copy instead. If the draft is empty, paste the encrypted text. Check the recipient and send it yourself.':
+    'Numarayı ülke koduyla kaydedin. Android ve iOS’ta ok düğmesi mesajı şifreler ve bir SMS taslağı açar. Metni kopyalamak için kilit düğmesini kullanın. Taslak boşsa şifreli metni yapıştırın. Alıcıyı kontrol edip mesajı kendiniz gönderin.',
   'QR scanning': 'QR tarama',
   'QR generation works locally. Reading QR images or camera frames uses native browser support where available. If your browser doesn’t support it, paste the public key instead. Camera access is optional and stops when the scanner closes.':
     'QR üretimi yereldir. Görsel ve kamera okuma, varsa tarayıcının yerel desteğini kullanır. Destek yoksa açık anahtarı yapıştırın. Kamera erişimi isteğe bağlıdır ve QR tarayıcısı kapatılınca durur.',

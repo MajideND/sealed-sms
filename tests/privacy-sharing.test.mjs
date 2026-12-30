@@ -17,9 +17,10 @@ import {
   openContact,
 } from '../site/assets/contact-privacy.js';
 import {
-  androidSmsLink,
+  smsDraftLink,
+  outgoingSmsDraft,
   encryptedShareText,
-  isAndroid,
+  smsPlatform,
   normalizePhone,
   MAX_SMS_URI_LENGTH,
 } from '../site/assets/sms-sharing.js';
@@ -101,16 +102,15 @@ test('contact names and phones are encrypted with a non-exportable storage key a
 });
 
 test('platform detection uses only browser hints and phone parsing accepts international numbers only', () => {
-  assert.equal(isAndroid({ userAgentData: { platform: 'Android' } }), true);
-  assert.equal(isAndroid({ userAgent: 'Mozilla/5.0 (Linux; Android 15)' }), true);
-  assert.equal(
-    isAndroid({
-      userAgentData: { platform: 'Windows' },
-      userAgent: 'Mozilla/5.0',
-    }),
-    false,
-  );
-  assert.equal(isAndroid({ userAgent: 'iPhone' }), false);
+  assert.equal(smsPlatform({ userAgentData: { platform: 'Android' } }), 'android');
+  assert.equal(smsPlatform({ userAgent: 'Mozilla/5.0 (Linux; Android 15)' }), 'android');
+  for (const device of ['iPhone', 'iPad', 'iPod']) {
+    assert.equal(smsPlatform({ userAgent: device }), 'ios');
+  }
+  assert.equal(smsPlatform({ userAgentData: { platform: 'iOS' } }), 'ios');
+  assert.equal(smsPlatform({ userAgent: 'Mozilla/5.0 (Macintosh)', maxTouchPoints: 5 }), 'ios');
+  assert.equal(smsPlatform({ userAgent: 'Mozilla/5.0 (Macintosh)', maxTouchPoints: 0 }), null);
+  assert.equal(smsPlatform({ userAgentData: { platform: 'Windows' } }), null);
   assert.equal(normalizePhone('+1 (202) 555-0147'), '+12025550147');
   assert.equal(normalizePhone(''), '');
   for (const phone of [
@@ -126,23 +126,54 @@ test('platform detection uses only browser hints and phone parsing accepts inter
   }
 });
 
-test('all export paths accept ciphertext only and Android receives a complete compact encrypted draft', async () => {
+test('the SMS action requires an outgoing message for the current contact', async () => {
+  const { compact } = await encryptMessage(alice, bob.publicKeyText, 'Hello 👋');
+  const contact = { id: 'recipient', phone: '+12025550147' };
+  const outbox = { contactId: contact.id, compact, direction: 'outgoing' };
+  for (const platform of ['android', 'ios']) {
+    assert.equal(
+      outgoingSmsDraft(contact, outbox, platform),
+      smsDraftLink(contact.phone, compact, platform),
+    );
+    assert.equal(outgoingSmsDraft(contact, { ...outbox, direction: 'incoming' }, platform), null);
+    assert.equal(outgoingSmsDraft({ ...contact, id: 'different' }, outbox, platform), null);
+    assert.equal(outgoingSmsDraft(contact, null, platform), null);
+    assert.equal(outgoingSmsDraft(null, outbox, platform), null);
+  }
+  assert.equal(outgoingSmsDraft(contact, outbox, null), null);
+});
+
+test('mobile drafts contain only compact ciphertext for a validated number', async () => {
   const plaintext = 'Never send this plaintext!';
   const packet = await encryptMessage(alice, bob.publicKeyText, plaintext, 'xchacha20-poly1305');
   const words = encodeMessage(packet.bytes, 'persian');
-  const link = androidSmsLink('+374 12 345678', words);
-  assert.ok(link.length <= MAX_SMS_URI_LENGTH);
-  assert.ok(link.startsWith('sms:+37412345678?body='));
-  assert.equal(decodeURIComponent(link.split('?body=')[1]), encodeSharedMessage(packet.bytes));
-  assert.ok(!link.includes(plaintext));
+  for (const [platform, separator] of [
+    ['android', '?'],
+    ['ios', '&'],
+  ]) {
+    const link = smsDraftLink('+374 12 345678', words, platform);
+    assert.ok(link.length <= MAX_SMS_URI_LENGTH);
+    assert.equal(
+      link,
+      `sms:+37412345678${separator}body=${encodeURIComponent(encodeSharedMessage(packet.bytes))}`,
+    );
+    assert.ok(!link.includes(plaintext));
+  }
+  assert.equal(smsDraftLink('+37412345678', words, null), null);
   assert.equal(encryptedShareText(words), encodeSharedMessage(packet.bytes));
   assert.equal(
     encryptedShareText(packet.compact, 'persian'),
     encodeSharedMessage(packet.bytes, 'persian'),
   );
   assert.throws(() => encryptedShareText(plaintext));
-  assert.throws(() => androidSmsLink('+37412345678', plaintext));
-  assert.throws(() => androidSmsLink('', packet.compact), /phone number/);
   const long = await encryptMessage(alice, bob.publicKeyText, 'x'.repeat(MAX_MESSAGE_BYTES));
-  assert.throws(() => androidSmsLink('+37412345678', long.compact), /too long/);
+  for (const platform of ['android', 'ios']) {
+    assert.throws(() => smsDraftLink('+37412345678', plaintext, platform));
+    assert.throws(() => smsDraftLink('', packet.compact, platform), /phone number/);
+    assert.throws(
+      () => smsDraftLink('+37412345678&body=unsafe', packet.compact, platform),
+      /country code/,
+    );
+    assert.throws(() => smsDraftLink('+37412345678', long.compact, platform), /too long/);
+  }
 });

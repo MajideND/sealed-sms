@@ -1,4 +1,14 @@
 export default {
+  Chats: 'Chats',
+  'Back to chats': 'Back to chats',
+  'Choose emoji': 'Choose emoji',
+  Faces: 'Faces',
+  Gestures: 'Gestures',
+  Hearts: 'Hearts',
+  Nature: 'Nature',
+  Food: 'Food',
+  Activities: 'Activities',
+  'Message too long. Remove some text first.': 'Message too long. Remove some text first.',
   'Update now': 'Update now',
   Later: 'Later',
   'Check for updates': 'Check for updates',
@@ -37,6 +47,8 @@ export default {
   'Saved on this browser': 'Saved on this browser',
   'Made by Majid Jalilian': 'Made by Majid Jalilian',
   'Open contacts': 'Open contacts',
+  'Open menu': 'Open menu',
+  'Close menu': 'Close menu',
   'A little space for private words': 'A little space for private words',
   'On your device': 'On your device',
   'Hide chat': 'Hide chat',
@@ -207,9 +219,13 @@ export default {
   'Moving from Majid’s original tool?': 'Moving from Majid’s original tool?',
   'Existing Sealed identities and messages are kept. Older apps can read the original AES-256-GCM and AES-128-GCM formats; new profiles require an updated app. Private keys cannot move between sites. Keep the original site data to read its old messages.':
     'Existing Sealed identities and messages are kept. Older apps can read the original AES-256-GCM and AES-128-GCM formats; new profiles require an updated app. Private keys cannot move between sites. Keep the original site data to read its old messages.',
-  'Android SMS': 'Android SMS',
-  'We check only the browser’s platform hint to show an SMS shortcut on Android. No device fingerprint is collected. Save a contact’s international phone number, then open a sealed outgoing message to use the shortcut. It opens a draft; it never sends automatically.':
-    'We check only the browser’s platform hint to show an SMS shortcut on Android. No device fingerprint is collected. Save a contact’s international phone number, then open a sealed outgoing message to use the shortcut. It opens a draft; it never sends automatically.',
+  'Encrypt and open SMS draft': 'Encrypt and open SMS draft',
+  'Encrypt without opening SMS': 'Encrypt without opening SMS',
+  'If the draft is empty, copy and paste the encrypted text.':
+    'If the draft is empty, copy and paste the encrypted text.',
+  'SMS drafts': 'SMS drafts',
+  'Save an international number. On Android and iOS, the arrow encrypts and opens an SMS draft. The lock lets you copy instead. If the draft is empty, paste the encrypted text. Check the recipient and send it yourself.':
+    'Save an international number. On Android and iOS, the arrow encrypts and opens an SMS draft. The lock lets you copy instead. If the draft is empty, paste the encrypted text. Check the recipient and send it yourself.',
   'QR scanning': 'QR scanning',
   'QR generation works locally. Reading QR images or camera frames uses native browser support where available. If your browser doesn’t support it, paste the public key instead. Camera access is optional and stops when the scanner closes.':
     'QR generation works locally. Reading QR images or camera frames uses native browser support where available. If your browser doesn’t support it, paste the public key instead. Camera access is optional and stops when the scanner closes.',

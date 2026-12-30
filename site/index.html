@@ -3,7 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="sealed-build" content="dev" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'none'; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
@@ -212,6 +215,7 @@
 
     <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
     <link rel="stylesheet" href="./assets/app.css" />
+    <link rel="stylesheet" href="./assets/chat.css" />
     <script type="module" src="./assets/sms-tool.js"></script>
   </head>
   <body>
@@ -285,7 +289,8 @@
               autocomplete="off"
               data-i18n-aria-label="Find a contact"
               data-i18n-placeholder="Find a contact"
-          /></label>
+            /><kbd aria-hidden="true" id="search-shortcut">Ctrl K</kbd></label
+          >
           <div
             id="contact-list"
             class="contact-list"
@@ -303,9 +308,12 @@
             No matching contacts.
           </p>
         </div>
-        <div class="sidebar-bottom">
-          <button type="button" id="open-install" class="nav-button" data-i18n="Install app">
-            Install app
+        <div class="sidebar-bottom" id="sidebar-bottom">
+          <button type="button" id="open-install" class="nav-button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+            </svg>
+            <span data-i18n="Install app">Install app</span>
           </button>
           <p class="sidebar-note" id="offline-status" role="status"></p>
           <button type="button" id="open-guide" class="nav-button">
@@ -336,23 +344,24 @@
         </div>
       </aside>
       <div class="main-column">
-        <header class="topbar">
+        <header class="topbar" id="topbar">
           <div class="topbar-start">
             <button
               id="mobile-contacts"
               class="icon-button mobile-only"
               type="button"
-              aria-label="Open contacts"
+              aria-label="Open menu"
               aria-expanded="false"
-              data-i18n-aria-label="Open contacts"
+              data-i18n-aria-label="Open menu"
             >
-              ☰
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18" /></svg>
             </button>
+            <strong class="mobile-brand" dir="ltr">sealed<span>.</span></strong>
             <span class="topbar-title" data-i18n="A little space for private words"
               >A little space for private words</span
             >
           </div>
-          <div class="topbar-actions">
+          <div class="topbar-actions" id="topbar-actions">
             <span class="privacy-pill"
               ><svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="5" y="10" width="14" height="11" rx="3"></rect>
@@ -368,7 +377,7 @@
             >
               Hide chat
             </button>
-            <label class="language-picker"
+            <label class="language-picker" id="language-picker"
               ><span class="sr-only" data-i18n="Language">Language</span
               ><select id="language-choice" aria-label="Language" data-i18n-aria-label="Language">
                 <option value="en">English</option>
@@ -380,7 +389,7 @@
                 <option value="ru">Русский</option>
               </select></label
             >
-            <label class="theme-picker"
+            <label class="theme-picker" id="theme-picker"
               ><span class="sr-only" data-i18n="Color theme">Color theme</span
               ><select id="sms-theme" aria-label="Color theme" data-i18n-aria-label="Color theme">
                 <option value="system" data-i18n="Auto theme">Auto theme</option>
@@ -521,6 +530,38 @@
             aria-label="Encrypted message workspace"
             data-i18n-aria-label="Encrypted message workspace"
           >
+            <div id="mobile-inbox">
+              <div id="mobile-list"></div>
+              <nav
+                class="chat-navigation"
+                aria-label="Conversations"
+                data-i18n-aria-label="Conversations"
+              >
+                <button id="focus-chats" type="button" aria-current="page">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M21 11a9 8 0 0 1-9 8 10 10 0 0 1-4-.8L3 20l1.5-4A8 8 0 0 1 3 11a9 8 0 0 1 18 0Z"
+                    />
+                    <path d="M8 10h8m-8 4h5" />
+                  </svg>
+                  <span data-i18n="Chats">Chats</span>
+                </button>
+                <button id="mobile-key" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM21 14v7h-5" />
+                  </svg>
+                  <span data-i18n="My public key">My public key</span>
+                </button>
+                <button id="mobile-settings" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 7h3m6 0h9M3 17h9m6 0h3" />
+                    <circle cx="9" cy="7" r="3" />
+                    <circle cx="15" cy="17" r="3" />
+                  </svg>
+                  <span data-i18n="Settings">Settings</span>
+                </button>
+              </nav>
+            </div>
             <div id="empty-chat" class="empty-chat">
               <div class="empty-art" aria-hidden="true">
                 <span>☺</span>
@@ -560,6 +601,17 @@
             </div>
             <div id="active-chat" hidden>
               <header class="conversation-header">
+                <button
+                  id="back-to-chats"
+                  type="button"
+                  class="icon-button mobile-only"
+                  aria-label="Back to chats"
+                  data-i18n-aria-label="Back to chats"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 12H4m7-7-7 7 7 7" />
+                  </svg>
+                </button>
                 <div class="contact-avatar" id="contact-avatar" aria-hidden="true"></div>
                 <div class="contact-heading">
                   <h1 id="contact-title"></h1>
@@ -567,7 +619,7 @@
                     Compare verification code
                   </button>
                 </div>
-                <details class="chat-menu">
+                <details class="chat-menu" id="chat-menu">
                   <summary
                     aria-label="Conversation options"
                     data-i18n-aria-label="Conversation options"
@@ -575,6 +627,22 @@
                     •••
                   </summary>
                   <div>
+                    <button
+                      id="thread-hide"
+                      type="button"
+                      class="mobile-only"
+                      data-i18n="Hide chat"
+                    >
+                      Hide chat
+                    </button>
+                    <button
+                      id="thread-settings"
+                      type="button"
+                      class="mobile-only"
+                      data-i18n="Settings"
+                    >
+                      Settings
+                    </button>
                     <button type="button" id="rename-contact" data-i18n="Edit contact">
                       Edit contact
                     </button>
@@ -637,6 +705,20 @@
                   </button>
                 </div>
                 <form id="compose-panel" role="tabpanel" aria-labelledby="compose-tab">
+                  <button
+                    type="button"
+                    id="emoji-toggle"
+                    class="icon-button"
+                    aria-expanded="false"
+                    aria-controls="emoji-picker"
+                    aria-label="Choose emoji"
+                    data-i18n-aria-label="Choose emoji"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M8 14a4.5 4.5 0 0 0 8 0M9 9v1m6-1v1" />
+                    </svg>
+                  </button>
                   <label class="sr-only" for="plain-message" data-i18n="Your message"
                     >Your message</label
                   >
@@ -644,26 +726,71 @@
                     id="plain-message"
                     dir="auto"
                     maxlength="2048"
-                    rows="3"
+                    rows="1"
                     autocomplete="off"
                     autocapitalize="sentences"
                     spellcheck="false"
-                    placeholder="A few words, just between you two…"
+                    placeholder="Your message"
                     required
-                    data-i18n-placeholder="A few words, just between you two…"
+                    data-i18n-placeholder="Your message"
                   ></textarea>
                   <div class="composer-footer">
                     <span
                       ><span id="message-size">0 / 2,048 UTF-8 bytes</span
                       ><small id="compose-shortcut">Ctrl / ⌘ + Enter to encrypt</small></span
                     >
-                    <button class="primary" id="encrypt-message" type="submit">
-                      <span data-i18n="Seal message">Seal message</span
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <button
+                      class="icon-button"
+                      id="seal-only"
+                      type="submit"
+                      hidden
+                      aria-label="Encrypt without opening SMS"
+                      data-i18n-aria-label="Encrypt without opening SMS"
+                      data-i18n-title="Encrypt without opening SMS"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
                         <rect x="5" y="10" width="14" height="11" rx="3"></rect>
                         <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
                       </svg>
                     </button>
+                    <button
+                      class="primary"
+                      id="encrypt-message"
+                      type="submit"
+                      aria-label="Seal message"
+                      data-i18n-aria-label="Seal message"
+                      data-i18n-title="Seal message"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M3 4.5a1 1 0 0 1 1.4-1L22 11.1a1 1 0 0 1 0 1.8L4.4 20.5a1 1 0 0 1-1.4-1L5 13l10-1-10-1Z"
+                          fill="currentColor"
+                          stroke="none"
+                        />
+                      </svg>
+                      <span aria-hidden="true" dir="ltr">SMS</span>
+                    </button>
+                  </div>
+                  <div
+                    id="emoji-picker"
+                    hidden
+                    role="group"
+                    aria-label="Choose emoji"
+                    data-i18n-aria-label="Choose emoji"
+                  >
+                    <div class="emoji-bar">
+                      <div id="emoji-categories"></div>
+                      <button
+                        type="button"
+                        class="icon-button"
+                        id="emoji-close"
+                        aria-label="Close"
+                        data-i18n-aria-label="Close"
+                      >
+                        ×
+                      </button>
+                    </div>
+                    <div id="emoji-grid"></div>
                   </div>
                 </form>
                 <form id="receive-panel" role="tabpanel" aria-labelledby="receive-tab" hidden>
@@ -731,10 +858,10 @@
     <button
       id="sidebar-backdrop"
       class="sidebar-backdrop"
-      aria-label="Close contacts"
+      aria-label="Close menu"
       type="button"
       hidden
-      data-i18n-aria-label="Close contacts"
+      data-i18n-aria-label="Close menu"
     ></button>
     <dialog id="outbox" aria-labelledby="outbox-title">
       <div class="dialog-header">
@@ -785,7 +912,7 @@
         <button type="button" class="secondary" id="download-message" data-i18n="Save text file">
           Save text file
         </button>
-        <a class="secondary" id="android-sms" hidden data-i18n="Open SMS app">Open SMS app</a>
+        <a class="secondary" id="open-sms" hidden data-i18n="Open SMS app">Open SMS app</a>
       </div>
       <p
         class="field-note"
@@ -1455,13 +1582,13 @@
           AES-256-GCM and AES-128-GCM formats; new profiles require an updated app. Private keys
           cannot move between sites. Keep the original site data to read its old messages.
         </p>
-        <h3 data-i18n="Android SMS">Android SMS</h3>
+        <h3 data-i18n="SMS drafts">SMS drafts</h3>
         <p
-          data-i18n="We check only the browser’s platform hint to show an SMS shortcut on Android. No device fingerprint is collected. Save a contact’s international phone number, then open a sealed outgoing message to use the shortcut. It opens a draft; it never sends automatically."
+          data-i18n="Save an international number. On Android and iOS, the arrow encrypts and opens an SMS draft. The lock lets you copy instead. If the draft is empty, paste the encrypted text. Check the recipient and send it yourself."
         >
-          We check only the browser’s platform hint to show an SMS shortcut on Android. No device
-          fingerprint is collected. Save a contact’s international phone number, then open a sealed
-          outgoing message to use the shortcut. It opens a draft; it never sends automatically.
+          Save an international number. On Android and iOS, the arrow encrypts and opens an SMS
+          draft. The lock lets you copy instead. If the draft is empty, paste the encrypted text.
+          Check the recipient and send it yourself.
         </p>
         <h3 data-i18n="QR scanning">QR scanning</h3>
         <p
@@ -1557,7 +1684,15 @@
     <dialog id="install-dialog" aria-labelledby="install-title">
       <div class="dialog-header">
         <h2 id="install-title" data-i18n="Sealed, anywhere.">Sealed, anywhere.</h2>
-        <button class="icon-button" type="button" data-close-dialog data-i18n="Close">Close</button>
+        <button
+          class="icon-button"
+          type="button"
+          data-close-dialog
+          aria-label="Close"
+          data-i18n-aria-label="Close"
+        >
+          ×
+        </button>
       </div>
       <p id="install-state"></p>
       <button type="button" id="install-action" class="primary wide" data-i18n="Install Sealed">

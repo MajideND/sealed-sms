@@ -1,4 +1,14 @@
 export default {
+  Chats: 'المحادثات',
+  'Back to chats': 'العودة إلى المحادثات',
+  'Choose emoji': 'اختيار رمز تعبيري',
+  Faces: 'الوجوه',
+  Gestures: 'الإيماءات',
+  Hearts: 'القلوب',
+  Nature: 'الطبيعة',
+  Food: 'الطعام',
+  Activities: 'الأنشطة',
+  'Message too long. Remove some text first.': 'الرسالة طويلة جدًا. احذف بعض النص أولًا.',
   'Update now': 'تحديث الآن',
   Later: 'لاحقًا',
   'Check for updates': 'التحقق من وجود تحديثات',
@@ -36,6 +46,8 @@ export default {
   'Saved on this browser': 'محفوظ في هذا المتصفح',
   'Made by Majid Jalilian': 'من تطوير مجيد جليليان',
   'Open contacts': 'فتح جهات الاتصال',
+  'Open menu': 'فتح القائمة',
+  'Close menu': 'إغلاق القائمة',
   'A little space for private words': 'مساحة صغيرة لكلماتك الخاصة',
   'On your device': 'على جهازك',
   'Hide chat': 'إخفاء المحادثة',
@@ -204,9 +216,13 @@ export default {
   'Moving from Majid’s original tool?': 'هل تنتقل من أداة مجيد الأصلية؟',
   'Existing Sealed identities and messages are kept. Older apps can read the original AES-256-GCM and AES-128-GCM formats; new profiles require an updated app. Private keys cannot move between sites. Keep the original site data to read its old messages.':
     'تُحفظ هويات Sealed ورسائله الحالية. تقرأ التطبيقات القديمة صيغتي AES-256-GCM وAES-128-GCM الأصليتين؛ وتتطلب الأنماط الجديدة تحديث التطبيق. لا تنتقل المفاتيح الخاصة بين المواقع. احتفظ ببيانات الموقع الأصلي لقراءة رسائله القديمة.',
-  'Android SMS': 'الرسائل القصيرة على أندرويد',
-  'We check only the browser’s platform hint to show an SMS shortcut on Android. No device fingerprint is collected. Save a contact’s international phone number, then open a sealed outgoing message to use the shortcut. It opens a draft; it never sends automatically.':
-    'نفحص فقط إشارة منصة المتصفح لإظهار اختصار الرسائل على أندرويد. لا نجمع بصمة الجهاز. احفظ رقم جهة الاتصال بالصيغة الدولية، ثم افتح رسالة صادرة مشفرة. يفتح الاختصار مسودة ولا يرسل تلقائيًا أبدًا.',
+  'Encrypt and open SMS draft': 'تشفير وفتح مسودة رسالة نصية',
+  'Encrypt without opening SMS': 'تشفير دون فتح تطبيق الرسائل',
+  'If the draft is empty, copy and paste the encrypted text.':
+    'إذا كانت المسودة فارغة، فانسخ النص المشفّر والصقه فيها.',
+  'SMS drafts': 'مسودات الرسائل النصية',
+  'Save an international number. On Android and iOS, the arrow encrypts and opens an SMS draft. The lock lets you copy instead. If the draft is empty, paste the encrypted text. Check the recipient and send it yourself.':
+    'احفظ الرقم مع رمز البلد. في Android وiOS، يشفّر زر السهم رسالتك ويفتح مسودة رسالة نصية. استخدم زر القفل لنسخ النص بدلًا من ذلك. إذا كانت المسودة فارغة، فالصق النص المشفّر فيها. تحقّق من المستلم وأرسل الرسالة بنفسك.',
   'QR scanning': 'مسح رموز QR',
   'QR generation works locally. Reading QR images or camera frames uses native browser support where available. If your browser doesn’t support it, paste the public key instead. Camera access is optional and stops when the scanner closes.':
     'تُنشأ الرموز محليًا. تُقرأ الصور والكاميرا باستخدام دعم المتصفح الأصلي عند توفره. وإلا، ألصق المفتاح العام. الوصول إلى الكاميرا اختياري ويتوقف عند إغلاق الماسح.',

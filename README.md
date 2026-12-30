@@ -21,12 +21,24 @@ The interface starts in a supported device language and remembers your selection
 1. Both people open [Sealed](https://majidend.github.io/sealed-sms/) and choose **Start a chat**. A local identity is created immediately. You can skip passwords, recovery words, and backups entirely.
 2. Exchange **public keys** by text or QR; add the other person's key as a contact. Never share a private key.
 3. Compare every group of the shared verification code in person or over a trusted call. Mark the connection verified. This is required by default for new preferences; existing choices are preserved.
-4. Write a message and select **Seal message**. Copy, share, or download its encrypted text from the popup.
-5. Send that text yourself. The other person pastes it into **Open a received message** in your conversation.
+4. Write a message and tap the **send arrow**. Sealed encrypts it locally. When the arrow says **SMS**, it also tries to open a draft addressed to your contact. Otherwise, copy, share, or download the encrypted text from the popup.
+5. Review the recipient and send the encrypted text yourself. The other person pastes it into **Open a received message** in your conversation.
 
-You can store an optional international phone number, such as `+374 12 345678`, when adding or editing a contact. On Android, the encrypted-message popup offers **Open SMS app** for outgoing messages with a saved number. It opens a draft containing only the compact ciphertext; **it never sends automatically**. Review the recipient in your SMS app. Very long messages use the copy fallback instead of risking a truncated SMS link. Browser and SMS-app support can vary.
+### SMS shortcut on Android and iOS
 
-Only the browser's platform hint or user-agent string is checked locally for the Android shortcut. No device fingerprint or address book is collected. Native sharing remains available where supported.
+Save an international phone number in **Edit contact**, for example `+374 12 345678`. With a saved number on a supported phone, the **SMS** arrow prepares a draft containing only compact ciphertext. The **lock** beside it opens the encrypted copy and share options without launching SMS. Neither action sends a message automatically.
+
+If the browser blocks the handoff, tap **Open SMS app** in the encrypted message popup. Some apps, especially on iOS, open just the recipient. If the body is empty, return to Sealed, tap the lock beside the saved message, copy the encrypted text and paste it into the draft. Very long drafts use the copy fallback to avoid truncation. Your carrier may bill for multiple SMS parts.
+
+Platform detection uses local browser hints, including touch support for iPads using desktop mode. Sealed does not read your address book. Your SMS app sees the recipient and ciphertext.
+
+### Chats and emoji
+
+On a phone, use **Chats** to find a contact or tap **+** to add one. Open a conversation to write, then use the back arrow to return to the list. Reopening the same conversation keeps your unsent draft in memory. Switching contacts or reloading clears it.
+
+Tap the smiley beside your draft to choose an emoji. The picker works offline and inserts at the cursor or replaces selected text. Tap the text field or press Escape to return to typing. Emoji count toward the 2,048-byte message limit. The picker never saves a separate history of your choices.
+
+On desktop, **Ctrl+K** or **⌘K** focuses contact search. **Ctrl+Enter** or **⌘Enter** runs the same action as the send arrow. If you enable **Enter to seal** in Settings, use **Shift+Enter** for a new line. To reopen a saved message’s encrypted text, click its small lock.
 
 ### Encryption choices
 
@@ -48,7 +60,7 @@ New exports require Sealed 1.3 or later at both ends, including profiles 1–2. 
 
 ### Optional password, recovery words, and encrypted backups
 
-Open **Settings** (on a phone, tap **☰** first). **Password & backups** is the first section. Choose an action directly in that section; password fields and recovery words appear in place. If you have not created an identity yet, start a chat or restore an existing one from this screen. Opening settings alone never creates a key.
+Open **Settings** from the bottom of the mobile chat list, the conversation menu, or the sidebar. Before your first chat on a phone, tap **☰** first. **Password & backups** is the first section. Choose an action there to show the password fields or recovery words. Opening settings alone never creates a key.
 
 **No password is required to start.** By default, this browser saves a non-exportable local device key and opens your chats automatically. Records remain encrypted, but anyone using this browser profile can access them. This is not a password lock.
 
@@ -122,7 +134,7 @@ node scripts/serve.mjs --dist --storage-test
 | `site/assets/sms-tool.js`                                                                    | Application state and UI orchestration                                                       |
 | `site/assets/sms-crypto.js`                                                                  | Versioned message envelopes and established cryptographic APIs                               |
 | `site/assets/sms-store.js`, `contact-privacy.js`                                             | IndexedDB, local contact encryption, migration                                               |
-| `site/assets/sms-sharing.js`                                                                 | Validated ciphertext exports, phone validation, Android SMS links                            |
+| `site/assets/sms-sharing.js`                                                                 | Validated ciphertext exports, phone validation, Android and iOS SMS links                    |
 | `site/assets/qr-controller.js`, `sms-qr.js`                                                  | Native QR scanning, offline decoder fallback, and camera lifecycle                           |
 | `site/assets/message-words.js`                                                               | Fixed single-word presentation dictionaries; original dictionaries remain in `sms-crypto.js` |
 | `site/assets/i18n.js`, `locales/`                                                            | Device-language selection, translated copy, error messages                                   |

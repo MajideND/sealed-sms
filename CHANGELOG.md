@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.2 — 2026-12-30
+
+- Use the send arrow to encrypt and try opening an addressed SMS draft on Android and iOS. The lock opens copy and share options. Review and send in the SMS app.
+- Keep contacts and the active conversation side by side on desktop, with independent scrolling and a pinned composer. Press Ctrl+K or ⌘K to find a contact.
+
+- Open chats in a full-screen mobile view with search, back navigation, date dividers, message times and a growing composer. Access your public key and Settings from the chat list.
+- Choose emoji from six offline categories in all seven interface languages. Insert at the cursor or replace selected text within the existing message size limit.
+- Show an × in the Install app dialog and keep its translated close label for screen readers.
+- Existing keys, encrypted messages and backups work without migration. No new dependencies.
+
 ## 1.3.1 — 2026-12-30
 
 - Show a translated release notice, Update now and Later, plus a manual check and current version in Settings. Updating one tab does not reload other tabs or clear local storage.

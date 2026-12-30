@@ -1,4 +1,15 @@
 export default {
+  Chats: 'Discussions',
+  'Back to chats': 'Retour aux discussions',
+  'Choose emoji': 'Choisir un émoji',
+  Faces: 'Visages',
+  Gestures: 'Gestes',
+  Hearts: 'Cœurs',
+  Nature: 'Nature',
+  Food: 'Cuisine',
+  Activities: 'Activités',
+  'Message too long. Remove some text first.':
+    'Message trop long. Supprimez un peu de texte avant de continuer.',
   'Update now': 'Mettre à jour',
   Later: 'Plus tard',
   'Check for updates': 'Rechercher des mises à jour',
@@ -37,6 +48,8 @@ export default {
   'Saved on this browser': 'Enregistré dans ce navigateur',
   'Made by Majid Jalilian': 'Créé par Majid Jalilian',
   'Open contacts': 'Ouvrir les contacts',
+  'Open menu': 'Ouvrir le menu',
+  'Close menu': 'Fermer le menu',
   'A little space for private words': 'Un petit espace pour vos mots privés',
   'On your device': 'Sur votre appareil',
   'Hide chat': 'Masquer la discussion',
@@ -209,9 +222,13 @@ export default {
   'Moving from Majid’s original tool?': 'Vous venez de l’outil original de Majid ?',
   'Existing Sealed identities and messages are kept. Older apps can read the original AES-256-GCM and AES-128-GCM formats; new profiles require an updated app. Private keys cannot move between sites. Keep the original site data to read its old messages.':
     'Les identités et messages Sealed existants sont conservés. Les anciennes applications lisent les formats AES-256-GCM et AES-128-GCM d’origine ; les nouveaux profils exigent une mise à jour. Les clés privées ne passent pas d’un site à l’autre. Gardez les données du site original pour relire ses messages.',
-  'Android SMS': 'SMS sur Android',
-  'We check only the browser’s platform hint to show an SMS shortcut on Android. No device fingerprint is collected. Save a contact’s international phone number, then open a sealed outgoing message to use the shortcut. It opens a draft; it never sends automatically.':
-    'Seule l’indication de plateforme du navigateur sert à afficher le raccourci SMS sur Android. Aucune empreinte d’appareil n’est collectée. Enregistrez le numéro international d’un contact puis ouvrez un message sortant chiffré. Le raccourci crée un brouillon ; il n’envoie jamais automatiquement.',
+  'Encrypt and open SMS draft': 'Chiffrer et ouvrir un brouillon de SMS',
+  'Encrypt without opening SMS': 'Chiffrer sans ouvrir les SMS',
+  'If the draft is empty, copy and paste the encrypted text.':
+    'Si le brouillon est vide, copiez et collez le texte chiffré.',
+  'SMS drafts': 'Brouillons de SMS',
+  'Save an international number. On Android and iOS, the arrow encrypts and opens an SMS draft. The lock lets you copy instead. If the draft is empty, paste the encrypted text. Check the recipient and send it yourself.':
+    'Enregistrez le numéro avec son indicatif international. Sur Android et iOS, la flèche chiffre le message et ouvre un brouillon de SMS. Pour copier le texte, utilisez le cadenas. Si le brouillon est vide, collez le texte chiffré. Vérifiez le destinataire et envoyez le message vous-même.',
   'QR scanning': 'Lecture des QR',
   'QR generation works locally. Reading QR images or camera frames uses native browser support where available. If your browser doesn’t support it, paste the public key instead. Camera access is optional and stops when the scanner closes.':
     'La création de QR est locale. La lecture d’images ou de la caméra utilise les fonctions natives du navigateur lorsqu’elles existent. Sinon, collez la clé publique. La caméra est facultative et s’arrête à la fermeture du lecteur.',
